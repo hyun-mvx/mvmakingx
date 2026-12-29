@@ -1,0 +1,4051 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyun — 영상 제작 포트폴리오 &amp; 견적 안내</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. 컬러 팔레트 & 디자인 토큰 (Light / Ivory & Navy-Blue Theme)
+       ========================================================================== */
+    :root {
+      --bg-base: #F2F2ED;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #E7E7E0;
+      --accent-blue: #118AB2;
+      --accent-blue-hover: #0E7394;
+      --accent-navy: #464B71;
+      --accent-mint: #7CD5C7;
+      --accent-mint-soft: rgba(124, 213, 199, 0.22);
+      --text-primary: #222638;
+      --text-secondary: #5A5F7D;
+      --text-muted: #7C819D;
+      --border-color: #DCDCD4;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    /* ==========================================================================
+       2. 상단 네비게이션 (최상단 고정)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(242, 242, 237, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 10px rgba(70, 75, 113, 0.06);
+      transition: transform 0.12s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+      width: 100%;
+      min-width: 320px;
+    }
+
+    html[lang="ja"] body {
+      font-family: 'Inter', 'Noto Sans JP', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* ==========================================================================
+       2-1. 상단 네비게이션 내부 레이아웃
+       ========================================================================== */
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent-navy);
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--accent-navy);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .mobile-menu-toggle:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--accent-blue);
+    }
+
+    .hamburger-bars {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      width: 18px;
+      height: 18px;
+    }
+
+    .hamburger-bars span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background-color: var(--accent-navy);
+      border-radius: 2px;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .mobile-menu-toggle.is-open .hamburger-bars span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.is-open .hamburger-bars span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-menu-toggle.is-open .hamburger-bars span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 88px;
+      height: 34px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      text-align: center;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--bg-subtle);
+      color: var(--accent-navy);
+    }
+
+    .nav-links a.active {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .nav-links a.active:hover {
+      background-color: var(--accent-blue-hover);
+      color: #FFFFFF;
+    }
+
+    .nav-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-left-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .site-lang-btn {
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .site-lang-btn.active {
+      background-color: var(--accent-navy);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       3. 공통 레이아웃 & 섹션 헤더
+       ========================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-color);
+      scroll-margin-top: 64px;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .notice-warning-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 7px 14px;
+      background-color: #FFF2F2;
+      border: 1.5px solid #E5484D;
+      border-radius: var(--radius-sm);
+      color: #C92A2A;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    /* ==========================================================================
+       4. SECTION 1: INTRO (1920x700 풀-와이드 배경 슬라이더 + 디졸브 전환)
+       ========================================================================== */
+    .intro-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1920 / 700;
+      min-height: 0;
+      max-height: none;
+      margin-top: 64px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background-color: #181B28;
+    }
+
+    .intro-slider-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .intro-slider-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .intro-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #181B28;
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 1.1s ease-in-out;
+      will-change: opacity;
+    }
+
+    .intro-slide.active {
+      opacity: 1;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    .intro-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .intro-bg-dim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(16, 19, 30, 0.34) 0%,
+        rgba(16, 19, 30, 0.48) 50%,
+        rgba(16, 19, 30, 0.58) 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .intro-overlay-content {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slider-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background-color: rgba(20, 24, 36, 0.45);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .slider-nav-btn:hover {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .slider-prev {
+      left: 20px;
+    }
+
+    .slider-next {
+      right: 20px;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: rgba(20, 24, 36, 0.48);
+      backdrop-filter: blur(4px);
+      z-index: 5;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background-color: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .slider-dot.active {
+      width: 24px;
+      background-color: var(--accent-mint);
+    }
+
+    .intro-title {
+      font-size: clamp(26px, 4.4vw, 44px);
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 34px;
+      text-shadow:
+        0 3px 14px rgba(0, 0, 0, 0.9),
+        0 1px 4px rgba(0, 0, 0, 0.95);
+    }
+
+    .intro-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      background-color: var(--bg-card);
+      color: var(--accent-navy);
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--accent-navy);
+    }
+
+    /* ==========================================================================
+       5. SECTION 2: PORTFOLIO
+       ========================================================================== */
+    .portfolio-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .latest-guide {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--accent-mint-soft);
+      color: var(--accent-navy);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-mint);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 108px;
+      height: 38px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .portfolio-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-blue);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #222638;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .thumb-type-badges {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .thumb-type-badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      color: #FFFFFF;
+      background-color: rgba(24, 27, 40, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .thumb-type-badge.badge-full {
+      background-color: rgba(17, 138, 178, 0.92);
+      border-color: rgba(124, 213, 199, 0.55);
+    }
+
+    .thumb-type-badge.badge-type-b {
+      background-color: rgba(70, 75, 113, 0.92);
+    }
+
+    .thumb-type-badge.badge-copy {
+      background-color: rgba(34, 38, 56, 0.9);
+      color: var(--accent-mint);
+      border-color: rgba(124, 213, 199, 0.45);
+    }
+
+    .portfolio-card:hover .thumb-wrap img {
+      transform: scale(1.03);
+    }
+
+    .play-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(70, 75, 113, 0.22);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .portfolio-card:hover .play-badge {
+      opacity: 1;
+    }
+
+    .play-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .portfolio-body {
+      padding: 14px 16px;
+    }
+
+    .portfolio-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-navy);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       6. SECTION 3: PRICE & TYPE
+       ========================================================================== */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .price-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--accent-blue);
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      color: var(--accent-navy);
+      margin-left: 0;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .price-card.featured .type-badge {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .type-price {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.35;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      color: var(--accent-blue);
+      padding-left: 4px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .type-price .price-second-line {
+      letter-spacing: -0.01em;
+    }
+
+    .type-price .price-or {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    .type-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .type-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .type-features li::before {
+      content: "•";
+      color: var(--accent-blue);
+      font-weight: 800;
+    }
+
+    .type-select-link {
+      width: 100%;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-base);
+      color: var(--accent-navy);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .type-select-link:hover {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       7. SECTION 4: ESTIMATE CALCULATOR
+       ========================================================================== */
+    .calc-wrapper {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .calc-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .calc-step {
+      margin-bottom: 24px;
+    }
+
+    .calc-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .calc-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-navy);
+      margin-bottom: 10px;
+    }
+
+    .type-radio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .type-option-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-base);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .type-option-btn:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .type-option-btn.active {
+      background-color: var(--accent-mint-soft);
+      border-color: var(--accent-blue);
+    }
+
+    .type-option-btn .opt-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-navy);
+    }
+
+    .type-option-btn .opt-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* 인원수 선택 박스 */
+    .headcount-box {
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .headcount-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .headcount-btn {
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--accent-navy);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .headcount-btn.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .hc-group-sub {
+      display: inline;
+    }
+
+    .extra-members-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+      display: none;
+    }
+
+    .extra-members-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    #memberCountTrigger {
+      background-color: var(--bg-card);
+    }
+
+    /* 커스텀 드롭다운 (영상 길이 1분~10분 30초 단위) */
+    .custom-dropdown {
+      position: relative;
+      width: 100%;
+    }
+
+    .dropdown-trigger {
+      width: 100%;
+      padding: 14px 16px;
+      background-color: var(--bg-base);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-navy);
+      cursor: pointer;
+      transition: border-color 0.18s;
+    }
+
+    .dropdown-trigger:hover,
+    .custom-dropdown.open .dropdown-trigger {
+      border-color: var(--accent-blue);
+    }
+
+    .dropdown-arrow {
+      font-size: 12px;
+      transition: transform 0.2s;
+    }
+
+    .custom-dropdown.open .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      max-height: 240px;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      z-index: 50;
+      display: none;
+    }
+
+    .custom-dropdown.open .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-item {
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      border-bottom: 1px solid var(--bg-base);
+    }
+
+    .dropdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--bg-base);
+    }
+
+    .dropdown-item.selected {
+      background-color: var(--accent-mint-soft);
+      color: var(--accent-blue);
+      font-weight: 800;
+    }
+
+    .dropdown-item .extra-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* 우측 견적 결과 패널 */
+    .result-panel {
+      background-color: var(--accent-navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+    }
+
+    .result-badge {
+      display: inline-block;
+      background-color: var(--accent-mint);
+      color: var(--accent-navy);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14px;
+    }
+
+    .result-row span:first-child {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .result-row strong {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .result-total-box {
+      margin-top: 20px;
+      padding-top: 16px;
+    }
+
+    .result-total-label {
+      font-size: 13px;
+      color: var(--accent-mint);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .result-total-price {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .result-disclaimer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.5;
+    }
+
+    .btn-apply-calc {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-apply-calc:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    /* ==========================================================================
+       8. SECTION 5: NOTICE
+       ========================================================================== */
+    .notice-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .notice-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent-navy);
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .notice-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .notice-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background-color: var(--accent-mint-soft);
+      color: var(--accent-blue);
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    /* ==========================================================================
+       9. SECTION 6: APPLICATION FORM
+       ========================================================================== */
+    .form-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .sync-banner {
+      background-color: var(--accent-mint-soft);
+      border: 1px solid var(--accent-mint);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sync-banner-text {
+      font-size: 13px;
+      color: var(--accent-navy);
+    }
+
+    .btn-sync-load {
+      padding: 8px 14px;
+      background-color: var(--accent-navy);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-sync-load:hover {
+      opacity: 0.9;
+    }
+
+    .contact-email-box {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 9px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--accent-navy);
+    }
+
+    .contact-email-box strong {
+      font-weight: 800;
+      color: var(--accent-blue);
+      user-select: all;
+    }
+
+    .btn-copy-email {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-base);
+      color: var(--accent-navy);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn-copy-email:hover {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-open-gmail {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--accent-blue);
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background-color 0.18s, border-color 0.18s;
+    }
+
+    .btn-open-gmail:hover {
+      background-color: var(--accent-blue-hover);
+      border-color: var(--accent-blue-hover);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-grid-2 .form-group {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-navy);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--accent-navy);
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.18s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-blue);
+      background-color: #FFFFFF;
+    }
+
+    textarea.form-control {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .form-card .dropdown-trigger {
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 400;
+      border-width: 1px;
+    }
+
+    .form-card .dropdown-item {
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .lang-toggle-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .lang-btn {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-base);
+      color: var(--accent-navy);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent-mint-soft);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy-submit {
+      flex: 1;
+      min-width: 220px;
+      padding: 15px 24px;
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-copy-submit:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .btn-reset-form {
+      padding: 15px 20px;
+      background-color: var(--bg-base);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .btn-reset-form:hover {
+      background-color: var(--bg-subtle);
+      color: var(--accent-navy);
+    }
+
+    /* 신청 양식 내 선택 타입 가격/작업기간 안내 박스 */
+    .form-type-summary {
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 24px;
+      font-size: 13.5px;
+      color: var(--accent-navy);
+    }
+
+    .form-type-summary-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-type-summary-label {
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .form-type-summary-value {
+      color: var(--accent-blue);
+      font-weight: 800;
+    }
+
+    .form-type-summary-note {
+      width: 100%;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    /* ==========================================================================
+       10. 모달 & 토스트 메시지
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(34, 38, 56, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: min(92vw, calc((100vh - 140px) * 16 / 9), 960px);
+      max-width: 960px;
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 12px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .modal-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #000000;
+    }
+
+    .modal-video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      display: flex;
+      justify-content: flex-end;
+      background-color: var(--bg-base);
+    }
+
+    .modal-yt-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--accent-navy);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       11. 반응형 레이아웃 (태블릿: 768px~1023px / 모바일: 767px 이하)
+       ========================================================================== */
+
+    /* [태블릿 환경: 768px ~ 1023px] */
+    @media (max-width: 1023px) and (min-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .nav-container {
+        padding: 12px 24px;
+      }
+
+      .nav-links a {
+        min-width: 78px;
+        padding: 0 10px;
+        font-size: 12.5px;
+      }
+
+      .intro-section {
+        aspect-ratio: 1920 / 700;
+        min-height: 0;
+        max-height: none;
+        margin-top: 60px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .price-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .calc-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* [모바일 환경: 767px 이하 — 세로 스크롤 축소 & 2열 고밀도 배치] */
+    @media (max-width: 767px) {
+      /* 1. 전체 여백 & 섹션 수직 간격 압축 */
+      .container {
+        padding: 0 16px;
+      }
+
+      section {
+        padding: 28px 0;
+      }
+
+      .section-header {
+        margin-bottom: 14px;
+      }
+
+      .section-eyebrow {
+        font-size: 10.5px;
+        margin-bottom: 2px;
+      }
+
+      .section-title {
+        font-size: clamp(20px, 5.4vw, 23px);
+        line-height: 1.25;
+        word-break: keep-all;
+      }
+
+      .section-desc {
+        font-size: 12.5px;
+        line-height: 1.45;
+        margin-top: 4px;
+        word-break: keep-all;
+      }
+
+      .notice-warning-pill {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 12px;
+        padding: 6px 10px;
+        margin-top: 8px;
+        word-break: keep-all;
+      }
+
+      /* 2. 모바일 헤더 & 슬림 햄버거 메뉴 */
+      .nav-container {
+        padding: 8px 16px;
+        flex-wrap: wrap;
+      }
+
+      .nav-left-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 18px;
+        min-height: 36px;
+      }
+
+      .mobile-menu-toggle {
+        display: inline-flex;
+        width: 36px;
+        height: 36px;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        padding-top: 8px;
+        margin-top: 6px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .nav-links.is-open {
+        display: grid;
+      }
+
+      .nav-links a {
+        width: 100%;
+        min-width: 0;
+        height: 38px;
+        justify-content: center;
+        padding: 0 10px;
+        font-size: 13px;
+        border-radius: var(--radius-sm);
+      }
+
+      /* 3. 메인 인트로 화면 */
+      .intro-section {
+        aspect-ratio: auto;
+        min-height: 230px;
+        max-height: none;
+        margin-top: 52px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .intro-slide img {
+        object-position: center center;
+      }
+
+      .intro-bg-dim {
+        background: linear-gradient(
+          180deg,
+          rgba(16, 19, 30, 0.44) 0%,
+          rgba(16, 19, 30, 0.58) 50%,
+          rgba(16, 19, 30, 0.68) 100%
+        );
+      }
+
+      .intro-overlay-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 42px 44px;
+        margin: 0 auto;
+      }
+
+      .intro-title {
+        font-size: clamp(18px, 5vw, 23px);
+        line-height: 1.32;
+        margin-bottom: 16px;
+        word-break: keep-all;
+      }
+
+      .intro-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        width: auto;
+        max-width: 100%;
+        margin: 0 auto;
+        gap: 8px;
+      }
+
+      .intro-actions .btn-primary,
+      .intro-actions .btn-secondary {
+        width: auto;
+        min-height: 32px;
+        padding: 6px 12px;
+        font-size: 11px;
+        border-radius: 8px;
+        white-space: nowrap;
+      }
+
+      .slider-nav-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
+      }
+
+      .slider-prev {
+        left: 8px;
+      }
+
+      .slider-next {
+        right: 8px;
+      }
+
+      .slider-dots {
+        bottom: 10px;
+        gap: 5px;
+        padding: 4px 9px;
+      }
+
+      .slider-dot {
+        width: 5px;
+        height: 5px;
+      }
+
+      .slider-dot.active {
+        width: 14px;
+      }
+
+      /* 4. 포트폴리오 (360px 포함 모든 모바일 2열 그리드 유지) */
+      .portfolio-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .latest-guide {
+        justify-content: center;
+        text-align: center;
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      .filter-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .filter-btn {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        min-height: 38px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        font-size: clamp(9.5px, 2.5vw, 11px);
+        line-height: 1.15;
+        padding: 4px 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-align: center;
+        letter-spacing: -0.03em;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .portfolio-card {
+        border-radius: 10px;
+      }
+
+      .portfolio-card:hover {
+        transform: none;
+      }
+
+      .thumb-wrap {
+        aspect-ratio: 16 / 9;
+      }
+
+      .portfolio-body {
+        padding: 8px 9px;
+      }
+
+      .portfolio-title {
+        font-size: 12px;
+        line-height: 1.35;
+        -webkit-line-clamp: 2;
+      }
+
+      .play-badge {
+        opacity: 1;
+        background-color: rgba(20, 24, 36, 0.14);
+      }
+
+      .play-circle {
+        width: 30px;
+        height: 30px;
+        font-size: 11px;
+      }
+
+      .thumb-type-badges {
+        top: 5px;
+        right: 5px;
+        gap: 3px;
+      }
+
+      .thumb-type-badge {
+        padding: 2px 5px;
+        font-size: 9px;
+        border-radius: 4px;
+      }
+
+      /* 5. 가격 및 제작 타입 */
+      .price-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .price-card {
+        padding: 13px 12px;
+        border-radius: var(--radius-md);
+      }
+
+      .type-badge {
+        font-size: 11.5px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        margin-bottom: 8px;
+      }
+
+      .type-price {
+        min-height: 44px;
+        font-size: 16px;
+        line-height: 1.25;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 1px;
+        padding-left: 0;
+        margin-bottom: 9px;
+        padding-bottom: 9px;
+      }
+
+      .type-price .price-or {
+        font-size: 11.5px;
+        margin-right: 3px;
+      }
+
+      .type-features {
+        font-size: 11.5px;
+        line-height: 1.4;
+        gap: 4px;
+        margin-bottom: 10px;
+        word-break: keep-all;
+      }
+
+      .type-features li {
+        gap: 5px;
+        letter-spacing: -0.03em;
+      }
+
+      .type-features li .feature-line {
+        white-space: nowrap;
+      }
+
+      .type-select-link {
+        min-height: 34px;
+        padding: 7px 6px;
+        font-size: 11.5px;
+      }
+
+      /* 6. 견적 계산기 */
+      .calc-wrapper {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .calc-panel,
+      .result-panel {
+        padding: 15px 14px;
+        border-radius: var(--radius-md);
+      }
+
+      .calc-step {
+        margin-bottom: 14px;
+      }
+
+      .calc-label {
+        font-size: 12.5px;
+        margin-bottom: 7px;
+        word-break: keep-all;
+      }
+
+      .type-radio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+      }
+
+      .type-option-btn {
+        min-height: 46px;
+        padding: 9px 10px;
+        border-radius: 9px;
+      }
+
+      .type-option-btn .opt-title {
+        font-size: 13px;
+      }
+
+      .type-option-btn .opt-sub {
+        font-size: 10.5px;
+        line-height: 1.3;
+        margin-top: 2px;
+      }
+
+      .headcount-box {
+        padding: 10px 11px;
+        margin-bottom: 14px;
+      }
+
+      .headcount-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .headcount-btn {
+        min-height: 36px;
+        padding: 7px 4px;
+        font-size: 11.5px;
+      }
+
+      .hc-group-sub {
+        display: block;
+      }
+
+      .extra-members-wrap {
+        margin-top: 9px;
+        padding-top: 9px;
+      }
+
+      .extra-members-label {
+        font-size: 11.5px;
+        margin-bottom: 6px;
+      }
+
+      .dropdown-trigger {
+        min-height: 40px;
+        padding: 9px 12px;
+        font-size: 13px;
+        border-radius: 9px;
+      }
+
+      .dropdown-item {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+
+      .result-badge {
+        font-size: 10.5px;
+        padding: 3px 8px;
+        margin-bottom: 8px;
+      }
+
+      .result-row {
+        padding: 7px 0;
+        gap: 10px;
+        font-size: 12.5px;
+      }
+
+      .result-row strong {
+        font-size: 13px;
+        text-align: right;
+        word-break: keep-all;
+      }
+
+      .result-total-box {
+        margin-top: 10px;
+        padding-top: 10px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .result-total-label {
+        font-size: 12.5px;
+        margin-bottom: 0;
+      }
+
+      .result-total-price {
+        font-size: 22px;
+      }
+
+      .result-disclaimer {
+        margin-top: 8px;
+        font-size: 11px;
+        line-height: 1.4;
+        word-break: keep-all;
+      }
+
+      .btn-apply-calc {
+        min-height: 42px;
+        margin-top: 12px;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+
+      /* 7. 필독사항 */
+      .notice-box {
+        padding: 15px 14px;
+        border-radius: var(--radius-md);
+      }
+
+      .notice-list {
+        gap: 8px;
+      }
+
+      .notice-list li {
+        gap: 8px;
+        font-size: 12.5px;
+        line-height: 1.48;
+        padding-bottom: 8px;
+        word-break: keep-all;
+      }
+
+      .notice-num {
+        min-width: 19px;
+        height: 19px;
+        font-size: 11px;
+        margin-top: 1px;
+      }
+
+      /* 8. 신청 양식 */
+      .form-card {
+        padding: 15px 14px;
+        border-radius: var(--radius-md);
+      }
+
+      .sync-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 11px;
+        margin-bottom: 12px;
+      }
+
+      .sync-banner-text {
+        font-size: 11.5px;
+        line-height: 1.38;
+        word-break: keep-all;
+      }
+
+      .btn-sync-load {
+        width: auto;
+        flex-shrink: 0;
+        min-height: 32px;
+        padding: 6px 10px;
+        font-size: 11.5px;
+        white-space: nowrap;
+      }
+
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .form-group {
+        margin-bottom: 10px;
+      }
+
+      .form-label {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      .form-control {
+        min-height: 38px;
+        padding: 8px 11px;
+        font-size: 12.5px;
+        line-height: 1.4;
+        border-radius: 9px;
+      }
+
+      .form-control::placeholder {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      textarea.form-control {
+        min-height: 68px;
+        padding: 8px 11px;
+        font-size: 12.5px;
+        line-height: 1.42;
+      }
+
+      .form-card .dropdown-trigger {
+        min-height: 38px;
+        padding: 8px 11px;
+        font-size: 12.5px;
+        font-weight: 400;
+        line-height: 1.4;
+        border-radius: 9px;
+      }
+
+      .form-card .dropdown-item {
+        min-height: 36px;
+        padding: 8px 11px;
+        font-size: 12.5px;
+        font-weight: 400;
+      }
+
+      .lang-toggle-group {
+        gap: 8px;
+      }
+
+      .lang-btn {
+        min-height: 38px;
+        padding: 8px;
+        font-size: 12.5px;
+        border-radius: 9px;
+      }
+
+      .form-actions {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .btn-copy-submit {
+        width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        padding: 10px 14px;
+        font-size: 13.5px;
+      }
+
+      .btn-reset-form {
+        width: auto;
+        min-width: 72px;
+        min-height: 42px;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+
+      .form-type-summary {
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        gap: 6px 14px;
+        font-size: 12px;
+        border-radius: 9px;
+      }
+
+      .form-type-summary-note {
+        display: none !important;
+      }
+
+      /* 9. 모달 & 토스트 */
+      .modal-backdrop {
+        padding: 12px;
+      }
+
+      .modal-dialog {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .modal-header {
+        padding: 10px 14px;
+      }
+
+      .modal-title {
+        font-size: 13px;
+        padding-right: 8px;
+        word-break: keep-all;
+      }
+
+      .modal-close {
+        min-width: 32px;
+        min-height: 32px;
+      }
+
+      .toast-msg {
+        width: calc(100% - 32px);
+        max-width: 380px;
+        text-align: center;
+        font-size: 12.5px;
+        padding: 10px 14px;
+        word-break: keep-all;
+      }
+    }
+
+    /* [초소형 스마트폰: 360px 이하 — 2열 그리드 유지 및 미세 여백 보정] */
+    @media (max-width: 360px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-container {
+        padding: 8px 16px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .portfolio-body {
+        padding: 7px 8px;
+      }
+
+      .portfolio-title {
+        font-size: 11.5px;
+      }
+
+      .price-grid {
+        gap: 8px;
+      }
+
+      .price-card {
+        padding: 11px 10px;
+      }
+
+      .type-price {
+        font-size: 15px;
+      }
+
+      .type-features li {
+        font-size: 10.5px;
+        letter-spacing: -0.04em;
+      }
+
+      .result-total-price {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left-group">
+        <a href="#intro" class="brand">Hyun</a>
+        <div class="site-lang-switcher" role="group" aria-label="언어 전환">
+          <button type="button" class="site-lang-btn active" data-site-lang="ko" onclick="setSiteLanguage('ko')">KR</button>
+          <button type="button" class="site-lang-btn" data-site-lang="ja" onclick="setSiteLanguage('ja')">JP</button>
+        </div>
+      </div>
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="topNavLinks">
+        <span class="hamburger-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+      <nav class="nav-links" id="topNavLinks">
+        <a href="#intro" data-i18n="nav_home">홈</a>
+        <a href="#portfolio" data-i18n="nav_portfolio">포트폴리오</a>
+        <a href="#pricing" data-i18n="nav_pricing">타입 &amp; 가격</a>
+        <a href="#calculator" data-i18n="nav_calc">견적 계산기</a>
+        <a href="#notice" data-i18n="nav_notice">필독사항</a>
+        <a href="#apply" data-i18n="nav_apply">신청 양식</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SECTION 1: INTRO -->
+  <section id="intro" class="intro-section">
+    <!-- 1920x700 비율 풀-와이드 배경 슬라이더 (slide1.png ~ slide8.png) -->
+    <div class="intro-slider-bg" id="introSliderWrap">
+      <div class="intro-slider-track" id="introSliderTrack">
+        <div class="intro-slide">
+          <img src="slide1.png" data-slide-num="1" alt="대표 작업물 배경 1" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide2.png" data-slide-num="2" alt="대표 작업물 배경 2" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide3.png" data-slide-num="3" alt="대표 작업물 배경 3" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide4.png" data-slide-num="4" alt="대표 작업물 배경 4" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide5.png" data-slide-num="5" alt="대표 작업물 배경 5" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide6.png" data-slide-num="6" alt="대표 작업물 배경 6" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide7.png" data-slide-num="7" alt="대표 작업물 배경 7" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide8.png" data-slide-num="8" alt="대표 작업물 배경 8" />
+        </div>
+      </div>
+      <div class="intro-bg-dim"></div>
+    </div>
+
+    <!-- 배경 슬라이드 위 중앙 오버레이 타이틀 & 버튼 -->
+    <div class="intro-overlay-content">
+      <h1 class="intro-title" data-i18n="intro_title">곡에 몰입할 수 있는 영상을 디자인합니다</h1>
+      <div class="intro-actions">
+        <a href="#portfolio" class="btn-primary" data-i18n="intro_btn_portfolio">포트폴리오 보러가기 ↓</a>
+        <a href="#calculator" class="btn-secondary" data-i18n="intro_btn_calc">실시간 견적 계산기</a>
+      </div>
+    </div>
+
+    <!-- 좌우 화살표 & 하단 인디케이터 -->
+    <button type="button" class="slider-nav-btn slider-prev" id="sliderPrevBtn" aria-label="이전 슬라이드">‹</button>
+    <button type="button" class="slider-nav-btn slider-next" id="sliderNextBtn" aria-label="다음 슬라이드">›</button>
+    <div class="slider-dots" id="sliderDots"></div>
+  </section>
+
+  <!-- SECTION 2: PORTFOLIO -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Portfolio</span>
+        <h2 class="section-title" data-i18n="portfolio_title">포트폴리오</h2>
+      </div>
+
+      <div class="portfolio-toolbar">
+        <div class="latest-guide" data-i18n="portfolio_guide">↓ 왼쪽 상단일수록 최신 영상입니다! ↓</div>
+        <div class="filter-group" id="portfolioFilterGroup">
+          <button type="button" class="filter-btn active" data-filter="ALL" data-i18n="filter_all">전체 보기</button>
+          <button type="button" class="filter-btn" data-filter="TYPE_A">TYPE A</button>
+          <button type="button" class="filter-btn" data-filter="TYPE_B">TYPE B</button>
+          <button type="button" class="filter-btn" data-filter="FULL"><span>FULL</span> <span>QUALITY</span></button>
+          <button type="button" class="filter-btn" data-filter="COPY" data-i18n="filter_copy">원본 카피</button>
+        </div>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PRICE & TYPE -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Price &amp; Type</span>
+        <h2 class="section-title" data-i18n="pricing_title">제작 타입 및 가격 안내</h2>
+        <p class="section-desc" data-i18n="pricing_desc">모든 타입은 기본 4분 기준이며, 4분 초과 시 30초 단위로 추가 요금이 발생합니다. (전체 타입 공통: 무료 수정 2회 제공, 초과 시 회당 +5,000원)</p>
+      </div>
+
+      <div class="price-grid">
+        <!-- TYPE A -->
+        <div class="price-card">
+          <div>
+            <span class="type-badge">TYPE A</span>
+            <div class="type-price">
+              40,000
+            </div>
+            <ul class="type-features">
+              <li><span data-i18n="type_a_feat1">자막 + 간단한 효과</span></li>
+              <li><span class="feature-line" data-i18n-html="type_a_days">작업 기간: <strong>5일</strong></span></li>
+            </ul>
+          </div>
+          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('TYPE_A')" data-i18n="btn_calc_type">이 타입으로 견적 계산 →</button>
+        </div>
+
+        <!-- TYPE B -->
+        <div class="price-card">
+          <div>
+            <span class="type-badge">TYPE B</span>
+            <div class="type-price">
+              <span>150,000</span>
+              <span class="price-second-line"><span class="price-or">or</span>200,000</span>
+            </div>
+            <ul class="type-features">
+              <li><span data-i18n="type_b_feat1">간단한 카메라 촬영 + 연출 추가</span></li>
+              <li><span class="feature-line" data-i18n-html="type_b_days">작업 기간: <strong>14일</strong></span></li>
+            </ul>
+          </div>
+          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('TYPE_B')" data-i18n="btn_calc_type">이 타입으로 견적 계산 →</button>
+        </div>
+
+        <!-- FULL QUALITY -->
+        <div class="price-card featured">
+          <div>
+            <span class="type-badge">FULL QUALITY</span>
+            <div class="type-price">
+              <span>225,000</span>
+              <span class="price-second-line"><span class="price-or">or</span>300,000</span>
+            </div>
+            <ul class="type-features">
+              <li><span data-i18n="type_full_feat1">다양한 연출 + 모션 등 추가</span></li>
+              <li><span class="feature-line" data-i18n-html="type_full_days">작업 기간: <strong>30일</strong></span></li>
+            </ul>
+          </div>
+          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('FULL')" data-i18n="btn_calc_type">이 타입으로 견적 계산 →</button>
+        </div>
+
+        <!-- ORIGINAL COPY -->
+        <div class="price-card">
+          <div>
+            <span class="type-badge" data-i18n="type_copy_badge">원본 카피</span>
+            <div class="type-price" data-i18n="type_copy_price">
+              별도 문의
+            </div>
+            <ul class="type-features">
+              <li><span data-i18n="type_copy_feat1">원곡 PV 연출 및 모션 재현</span></li>
+              <li><span class="feature-line" data-i18n-html="type_copy_days">작업 기간: <strong>협의 후 안내</strong></span></li>
+            </ul>
+          </div>
+          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('COPY')" data-i18n="btn_select_copy">원본 카피 선택하기 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: ESTIMATE CALCULATOR -->
+  <section id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Estimate Calculator</span>
+        <h2 class="section-title" data-i18n="calc_title">견적 계산기</h2>
+        <p class="section-desc" data-i18n="calc_desc">원하시는 제작 타입과 영상 길이를 선택하시면 예상 견적이 자동으로 계산됩니다.</p>
+      </div>
+
+      <div class="calc-wrapper">
+        <!-- 좌측 옵션 선택 -->
+        <div class="calc-panel">
+          <div class="calc-step">
+            <label class="calc-label" data-i18n="calc_step1">1. 제작 타입</label>
+            <div class="type-radio-grid" id="calcTypeGrid">
+              <button type="button" class="type-option-btn active" data-type="TYPE_A">
+                <span class="opt-title">TYPE A</span>
+                <span class="opt-sub" data-i18n="calc_opt_a">40,000원 · 작업 5일</span>
+              </button>
+              <button type="button" class="type-option-btn" data-type="TYPE_B">
+                <span class="opt-title">TYPE B</span>
+                <span class="opt-sub" data-i18n="calc_opt_b">150,000 or 200,000원 · 작업 14일</span>
+              </button>
+              <button type="button" class="type-option-btn" data-type="FULL">
+                <span class="opt-title">FULL QUALITY</span>
+                <span class="opt-sub" data-i18n="calc_opt_full">225,000 or 300,000원 · 작업 30일</span>
+              </button>
+              <button type="button" class="type-option-btn" data-type="COPY">
+                <span class="opt-title" data-i18n="type_copy_badge">원본 카피</span>
+                <span class="opt-sub" data-i18n="calc_opt_copy">별도 문의 · 개별 견적</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TYPE B / FULL QUALITY 인원 선택 -->
+          <div class="headcount-box" id="headcountBox" style="display: none;">
+            <label class="calc-label" data-i18n="calc_step2_hc">2. 참여 인원 구성 (단체곡 4인 초과 시 인당 추가금)</label>
+            <div class="headcount-grid">
+              <button type="button" class="headcount-btn active" data-hc="SOLO_DUET" data-i18n="hc_solo">개인/듀엣</button>
+              <button type="button" class="headcount-btn" data-hc="GROUP" data-i18n-html="hc_group">단체곡 <span class="hc-group-sub">(3~4인)</span></button>
+              <button type="button" class="headcount-btn" data-hc="OVER_4" data-i18n="hc_over4">4인 초과</button>
+            </div>
+
+            <!-- 4인 초과 선택 시 노출되는 5~15인 드롭다운 -->
+            <div class="extra-members-wrap" id="extraMembersWrap">
+              <span class="extra-members-label" data-i18n="hc_extra_label">총 참여 인원수 (5인 ~ 최대 15인)</span>
+              <div class="custom-dropdown" id="memberCountDropdown">
+                <button type="button" class="dropdown-trigger" id="memberCountTrigger">
+                  <span id="selectedMemberCountText">5인</span>
+                  <span class="dropdown-arrow">▼</span>
+                </button>
+                <div class="dropdown-menu" id="memberCountMenu"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 영상 길이 드롭다운 -->
+          <div class="calc-step">
+            <label class="calc-label" id="durationStepLabel">2. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)</label>
+            <div class="custom-dropdown" id="durationDropdown">
+              <button type="button" class="dropdown-trigger" id="durationTrigger">
+                <span id="selectedDurationText">4분 00초</span>
+                <span class="dropdown-arrow">▼</span>
+              </button>
+              <div class="dropdown-menu" id="durationMenu"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 견적 요약 패널 -->
+        <div class="result-panel">
+          <span class="result-badge">ESTIMATE SUMMARY</span>
+          <div class="result-row">
+            <span data-i18n="res_label_type">선택 제작 타입</span>
+            <strong id="resTypeName">TYPE A</strong>
+          </div>
+          <div class="result-row">
+            <span data-i18n="res_label_base">기본 금액 (4분 기준)</span>
+            <strong id="resBasePrice">40,000원</strong>
+          </div>
+          <div class="result-row" id="resMemberExtraRow" style="display: none;">
+            <span data-i18n="res_label_member">단체곡 인원 추가금</span>
+            <strong id="resMemberExtraPrice">5인 (+10,000원)</strong>
+          </div>
+          <div class="result-row">
+            <span data-i18n="res_label_duration">영상 길이 / 추가 요금</span>
+            <strong id="resExtraPrice">4분 00초 (+0원)</strong>
+          </div>
+          <div class="result-row">
+            <span data-i18n="res_label_days">예상 작업 기간</span>
+            <strong id="resDurationDays">5일</strong>
+          </div>
+          <div class="result-row">
+            <span data-i18n="res_label_revisions">무료 수정 횟수</span>
+            <strong data-i18n="res_val_revisions">2회</strong>
+          </div>
+
+          <div class="result-total-box">
+            <div class="result-total-label" data-i18n="res_total_label">예상 최종 견적 금액</div>
+            <div class="result-total-price" id="resTotalPrice">40,000원</div>
+          </div>
+
+          <p class="result-disclaimer" data-i18n="res_disclaimer">
+            ※ 위 금액은 기본 기준 예상 견적이며, 연출 난이도 및 특수 요청 사항에 따라 상담 후 최종 금액이 안내됩니다.
+          </p>
+
+          <button type="button" class="btn-apply-calc" onclick="applyCalcToForm(true)" data-i18n="btn_apply_calc">
+            이 견적으로 신청양식 채우기 ↓
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: NOTICE -->
+  <section id="notice">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Notice</span>
+        <h2 class="section-title" data-i18n="notice_title">필독사항</h2>
+        <div class="notice-warning-pill" data-i18n="notice_warning">읽지 않아 발생하는 문제는 책임지지 않습니다</div>
+      </div>
+
+      <div class="notice-box">
+        <ul class="notice-list">
+          <li>
+            <span class="notice-num">1</span>
+            <span data-i18n-html="notice_1">모든 작업물의 저작권은 작업자 <strong>Hyun</strong>에게 있습니다!</span>
+          </li>
+          <li>
+            <span class="notice-num">2</span>
+            <span data-i18n="notice_2">작업물은 포트폴리오 및 SNS 홍보용으로 업로드될 수 있습니다! (비공개 요청 시 미리 말씀해주세요!)</span>
+          </li>
+          <li>
+            <span class="notice-num">3</span>
+            <span data-i18n="notice_3">작업 시작 후 단순 변심으로 인한 환불은 불가능합니다!</span>
+          </li>
+          <li>
+            <span class="notice-num">4</span>
+            <span data-i18n-html="notice_4">작업 기간은 <strong>입금 완료일 다음 날</strong>부터 카운트됩니다!<br>(단, 일러스트 및 음원 등 작업 자료 전달이 지연될 경우 일정이 조정될 수 있습니다.)</span>
+          </li>
+          <li>
+            <span class="notice-num">5</span>
+            <span data-i18n-html="notice_5">일러스트는 반드시 <strong>배경 투명화 PNG</strong> 또는 <strong>파츠 분리가 완료된 PSD 파일</strong>로 전달해주세요!</span>
+          </li>
+          <li>
+            <span class="notice-num">6</span>
+            <span data-i18n-html="notice_6">무료 수정은 <strong>2회</strong>까지 제공되며, 초과 시 회당 <strong>5,000원</strong>의 추가금이 발생합니다!<br>(단, 자막 오타 등 제작자 실수로 인한 수정은 횟수에 포함되지 않습니다!)</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: APPLICATION FORM -->
+  <section id="apply">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Application Form</span>
+        <h2 class="section-title" data-i18n="apply_title">신청 양식</h2>
+        <p class="section-desc" data-i18n="apply_desc">아래 항목을 작성하신 뒤 복사 버튼을 눌러 메일로 전송해주세요.</p>
+        <div class="contact-email-box">
+          <span>📧 <span data-i18n="apply_email_label">의뢰 문의</span> : <strong>hyunconnect1@gmail.com</strong></span>
+          <button type="button" class="btn-copy-email" onclick="copyEmailAddress()" data-i18n="btn_copy_email">이메일 복사</button>
+          <button type="button" class="btn-open-gmail" onclick="openGmailWithForm()" data-i18n="btn_open_gmail">Gmail로 바로 보내기 ↗</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="sync-banner">
+          <div class="sync-banner-text">
+            <span data-i18n="sync_prefix">현재 계산기 선택값:</span> <strong id="syncStatusText">TYPE A / 4분 00초 (예상 40,000원)</strong>
+          </div>
+          <button type="button" class="btn-sync-load" onclick="applyCalcToForm(false)" data-i18n="btn_sync_load">계산기 선택값 불러오기</button>
+        </div>
+
+        <!-- 1. 채널 활동명 -->
+        <div class="form-group">
+          <label class="form-label" for="inputChannel" data-i18n="form_label_1">1. 채널 활동명</label>
+          <input type="text" id="inputChannel" class="form-control" data-i18n-placeholder="form_ph_1" placeholder="활동명을 입력해주세요." />
+        </div>
+
+        <!-- 2. 원곡 주소 -->
+        <div class="form-group">
+          <label class="form-label" for="inputSongUrl" data-i18n="form_label_2">2. 원곡 주소 (YouTube 링크)</label>
+          <input type="url" id="inputSongUrl" class="form-control" placeholder="https://youtu.be/..." />
+        </div>
+
+        <!-- 3. 제작 타입 (커스텀 드롭다운) -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_label_3">3. 제작 타입</label>
+          <div class="custom-dropdown" id="formTypeDropdown">
+            <button type="button" class="dropdown-trigger" id="formTypeTrigger">
+              <span id="formSelectedTypeText">TYPE A</span>
+              <span class="dropdown-arrow">▼</span>
+            </button>
+            <div class="dropdown-menu" id="formTypeMenu">
+              <div class="dropdown-item selected" data-type="TYPE A"><span>TYPE A</span></div>
+              <div class="dropdown-item" data-type="TYPE B"><span>TYPE B</span></div>
+              <div class="dropdown-item" data-type="FULL QUALITY"><span>FULL QUALITY</span></div>
+              <div class="dropdown-item" data-type="원본 카피"><span data-i18n="type_copy_badge">원본 카피</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 영상 길이 (커스텀 드롭다운) -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_label_4">4. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)</label>
+          <div class="custom-dropdown" id="formDurationDropdown">
+            <button type="button" class="dropdown-trigger" id="formDurationTrigger">
+              <span id="formSelectedDurationText">4분 00초</span>
+              <span class="dropdown-arrow">▼</span>
+            </button>
+            <div class="dropdown-menu" id="formDurationMenu"></div>
+          </div>
+        </div>
+
+        <!-- 5. 인원수 (버튼 형식) -->
+        <div class="form-group" id="formHeadcountGroup">
+          <label class="form-label" data-i18n="form_label_5">5. 인원수</label>
+          <div class="headcount-grid" id="formHeadcountGrid">
+            <button type="button" class="headcount-btn active" data-hc="SOLO_DUET" data-i18n="hc_solo">개인/듀엣</button>
+            <button type="button" class="headcount-btn" data-hc="GROUP" data-i18n-html="hc_group">단체곡 <span class="hc-group-sub">(3~4인)</span></button>
+            <button type="button" class="headcount-btn" data-hc="OVER_4" data-i18n="hc_over4">4인 초과</button>
+          </div>
+          <div class="extra-members-wrap" id="formExtraMembersWrap" style="margin-top: 10px; padding-top: 10px;">
+            <span class="extra-members-label" data-i18n="hc_extra_label">총 참여 인원수 (5인 ~ 최대 15인)</span>
+            <div class="custom-dropdown" id="formMemberCountDropdown">
+              <button type="button" class="dropdown-trigger" id="formMemberCountTrigger">
+                <span id="formSelectedMemberCountText">5인</span>
+                <span class="dropdown-arrow">▼</span>
+              </button>
+              <div class="dropdown-menu" id="formMemberCountMenu"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. 선택한 조건의 예상 견적 및 작업 기간 안내 -->
+        <div class="form-type-summary" id="formTypeSummary" aria-live="polite">
+          <div class="form-type-summary-item">
+            <span class="form-type-summary-label" data-i18n="form_sum_price">예상 견적:</span>
+            <span class="form-type-summary-value" id="formSummaryPrice">40,000원</span>
+          </div>
+          <div class="form-type-summary-item">
+            <span class="form-type-summary-label" data-i18n="form_sum_days">작업 기간:</span>
+            <span class="form-type-summary-value" id="formSummaryDays">5일</span>
+          </div>
+        </div>
+
+        <!-- 7. 레퍼런스 -->
+        <div class="form-group">
+          <label class="form-label" for="inputRef" data-i18n="form_label_7">7. 레퍼런스 (참고 영상 링크 또는 분위기 설명)</label>
+          <input type="text" id="inputRef" class="form-control" data-i18n-placeholder="form_ph_7" placeholder="원하시는 연출 느낌의 참고 영상 URL이나 분위기를 적어주세요." />
+        </div>
+
+        <!-- 8. 자막 언어 -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_label_8">8. 자막 언어</label>
+          <div class="lang-toggle-group" id="langToggleGroup">
+            <button type="button" class="lang-btn active" data-lang="한국어" data-i18n="lang_ko">한국어</button>
+            <button type="button" class="lang-btn" data-lang="일본어" data-i18n="lang_ja">일본어</button>
+          </div>
+        </div>
+
+        <!-- 9. 라인업 -->
+        <div class="form-group">
+          <label class="form-label" for="inputLineup" data-i18n="form_label_9">9. 라인업 (보컬 / 믹싱 / 일러 등)</label>
+          <textarea id="inputLineup" class="form-control" data-i18n-placeholder="form_ph_9" placeholder="영상 크레딧에 들어갈 작업자분들의 활동명을 자유롭게 적어주세요.&#10;예) Vocal: OOO / Mix: OOO / Illust: OOO / Movie: Hyun"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-copy-submit" onclick="copyApplicationForm()" data-i18n="btn_copy_submit">신청양식 복사하기</button>
+          <button type="button" class="btn-reset-form" onclick="resetApplicationForm()" data-i18n="btn_reset_form">초기화</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 포트폴리오 영상 재생 모달 -->
+  <div class="modal-backdrop" id="videoModal" onclick="handleModalBackdropClick(event)">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="modalVideoTitle" data-i18n="modal_title">포트폴리오 영상</div>
+        <button type="button" class="modal-close" onclick="closeVideoModal()">✕</button>
+      </div>
+      <div class="modal-video-wrap">
+        <iframe id="modalVideoFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="modal-footer">
+        <a id="modalYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="modal-yt-link" data-i18n="modal_yt_link">YouTube 새 창에서 열기 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 알림 토스트 -->
+  <div class="toast-msg" id="toastMsg">신청양식이 복사되었습니다!</div>
+
+  <script>
+    /* ==========================================================================
+       [다국어(한국어 / 일본어) 번역 데이터]
+       ========================================================================== */
+    let siteLang = "ko";
+
+    const I18N = {
+      ko: {
+        nav_home: "홈",
+        nav_portfolio: "포트폴리오",
+        nav_pricing: "타입 & 가격",
+        nav_calc: "견적 계산기",
+        nav_notice: "필독사항",
+        nav_apply: "신청 양식",
+        intro_title: "곡에 몰입할 수 있는 영상을 디자인합니다",
+        intro_btn_portfolio: "포트폴리오 보러가기 ↓",
+        intro_btn_calc: "실시간 견적 계산기",
+        portfolio_title: "포트폴리오",
+        portfolio_guide: "↓ 왼쪽 상단일수록 최신 영상입니다! ↓",
+        filter_all: "전체 보기",
+        filter_copy: "원본 카피",
+        pricing_title: "제작 타입 및 가격 안내",
+        pricing_desc: "모든 타입은 기본 4분 기준이며, 4분 초과 시 30초 단위로 추가 요금이 발생합니다. (전체 타입 공통: 무료 수정 2회 제공, 초과 시 회당 +5,000원)",
+        type_a_feat1: "자막 + 간단한 효과",
+        type_a_days: "작업 기간: <strong>5일</strong>",
+        type_b_feat1: "간단한 카메라 촬영 + 연출 추가",
+        type_b_days: "작업 기간: <strong>14일</strong>",
+        type_full_feat1: "다양한 연출 + 모션 등 추가",
+        type_full_days: "작업 기간: <strong>30일</strong>",
+        type_copy_badge: "원본 카피",
+        type_copy_price: "별도 문의",
+        type_copy_feat1: "원곡 PV 연출 및 모션 재현",
+        type_copy_days: "작업 기간: <strong>협의 후 안내</strong>",
+        btn_calc_type: "이 타입으로 견적 계산 →",
+        btn_select_copy: "원본 카피 선택하기 →",
+        calc_title: "견적 계산기",
+        calc_desc: "원하시는 제작 타입과 영상 길이를 선택하시면 예상 견적이 자동으로 계산됩니다.",
+        calc_step1: "1. 제작 타입",
+        calc_opt_a: "40,000원 · 작업 5일",
+        calc_opt_b: "150,000 or 200,000원 · 작업 14일",
+        calc_opt_full: "225,000 or 300,000원 · 작업 30일",
+        calc_opt_copy: "별도 문의 · 개별 견적",
+        calc_step2_hc: "2. 참여 인원 구성 (단체곡 4인 초과 시 인당 추가금)",
+        hc_solo: "개인/듀엣",
+        hc_group: '단체곡 <span class="hc-group-sub">(3~4인)</span>',
+        hc_over4: "4인 초과",
+        hc_extra_label: "총 참여 인원수 (5인 ~ 최대 15인)",
+        calc_dur_step2: "2. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)",
+        calc_dur_step3: "3. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)",
+        res_label_type: "선택 제작 타입",
+        res_label_base: "기본 금액 (4분 기준)",
+        res_label_member: "단체곡 인원 추가금",
+        res_label_duration: "영상 길이 / 추가 요금",
+        res_label_days: "예상 작업 기간",
+        res_label_revisions: "무료 수정 횟수",
+        res_val_revisions: "2회",
+        res_total_label: "예상 최종 견적 금액",
+        res_disclaimer: "※ 위 금액은 기본 기준 예상 견적이며, 연출 난이도 및 특수 요청 사항에 따라 상담 후 최종 금액이 안내됩니다.",
+        btn_apply_calc: "이 견적으로 신청양식 채우기 ↓",
+        notice_title: "필독사항",
+        notice_warning: "읽지 않아 발생하는 문제는 책임지지 않습니다",
+        notice_1: "모든 작업물의 저작권은 작업자 <strong>Hyun</strong>에게 있습니다!",
+        notice_2: "작업물은 포트폴리오 및 SNS 홍보용으로 업로드될 수 있습니다! (비공개 요청 시 미리 말씀해주세요!)",
+        notice_3: "작업 시작 후 단순 변심으로 인한 환불은 불가능합니다!",
+        notice_4: "작업 기간은 <strong>입금 완료일 다음 날</strong>부터 카운트됩니다!<br>(단, 일러스트 및 음원 등 작업 자료 전달이 지연될 경우 일정이 조정될 수 있습니다.)",
+        notice_5: "일러스트는 반드시 <strong>배경 투명화 PNG</strong> 또는 <strong>파츠 분리가 완료된 PSD 파일</strong>로 전달해주세요!",
+        notice_6: "무료 수정은 <strong>2회</strong>까지 제공되며, 초과 시 회당 <strong>5,000원</strong>의 추가금이 발생합니다!<br>(단, 자막 오타 등 제작자 실수로 인한 수정은 횟수에 포함되지 않습니다!)",
+        apply_title: "신청 양식",
+        apply_desc: "아래 항목을 작성하신 뒤 복사 버튼을 눌러 메일로 전송해주세요.",
+        apply_email_label: "의뢰 문의",
+        btn_copy_email: "이메일 복사",
+        btn_open_gmail: "Gmail로 바로 보내기 ↗",
+        gmail_subject_prefix: "[영상 제작 의뢰]",
+        toast_gmail_opened: "신청양식이 복사되었으며 Gmail 작성창이 열립니다!",
+        sync_prefix: "현재 계산기 선택값:",
+        btn_sync_load: "계산기 선택값 불러오기",
+        form_label_1: "1. 채널 활동명",
+        form_ph_1: "활동명을 입력해주세요.",
+        form_label_2: "2. 원곡 주소 (YouTube 링크)",
+        form_label_3: "3. 제작 타입",
+        form_label_4: "4. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)",
+        form_label_5: "5. 인원수",
+        form_sum_price: "예상 견적:",
+        form_sum_days: "작업 기간:",
+        form_label_7: "7. 레퍼런스 (참고 영상 링크 또는 분위기 설명)",
+        form_ph_7: "원하시는 연출 느낌의 참고 영상 URL이나 분위기를 적어주세요.",
+        form_label_8: "8. 자막 언어",
+        lang_ko: "한국어",
+        lang_ja: "일본어",
+        form_label_9: "9. 라인업 (보컬 / 믹싱 / 일러 등)",
+        form_ph_9: "영상 크레딧에 들어갈 작업자분들의 활동명을 자유롭게 적어주세요.\n예) Vocal: OOO / Mix: OOO / Illust: OOO / Movie: Hyun",
+        btn_copy_submit: "신청양식 복사하기",
+        btn_reset_form: "초기화",
+        modal_title: "포트폴리오 영상",
+        modal_yt_link: "YouTube 새 창에서 열기 ↗",
+        toast_form_copied: "신청양식이 복사되었습니다!",
+        toast_email_copied: "이메일 주소가 복사되었습니다!",
+        toast_calc_applied: "견적 계산기 선택값이 신청양식에 반영되었습니다!",
+        toast_form_reset: "신청양식이 초기화되었습니다.",
+        toast_copy_fail: "복사에 실패했습니다. 직접 복사해 주세요.",
+        unit_won: "원",
+        unit_min: "분",
+        unit_sec: "초",
+        unit_person: "인",
+        unit_days: "일",
+        tag_base_fee: "기본 요금",
+        tag_over_sec: "초 초과",
+        inquiry_text: "별도 문의",
+        separate_calc: "별도 산출",
+        consult_days: "협의 후 안내",
+        est_prefix: "예상 ",
+        hc_solo_label: "개인/듀엣",
+        hc_group_label: "단체곡",
+        hc_group_34: "단체곡 (3~4인)",
+        hc_over4_prefix: "4인 초과",
+        form_header: "[신청 양식]",
+        f_channel: "채널 활동명",
+        f_song: "원곡 주소",
+        f_type: "제작 타입",
+        f_duration: "영상 길이",
+        f_members: "인원수",
+        f_price: "예상 견적",
+        f_days: "작업 기간",
+        f_ref: "레퍼런스",
+        f_lang: "자막 언어",
+        f_lineup: "라인업"
+      },
+      ja: {
+        nav_home: "ホーム",
+        nav_portfolio: "ポートフォリオ",
+        nav_pricing: "タイプ & 料金",
+        nav_calc: "見積もり計算",
+        nav_notice: "必読事項",
+        nav_apply: "依頼フォーム",
+        intro_title: "楽曲に没入できる映像をデザインします",
+        intro_btn_portfolio: "ポートフォリオを見る ↓",
+        intro_btn_calc: "リアルタイム見積もり",
+        portfolio_title: "ポートフォリオ",
+        portfolio_guide: "↓ 左上にあるほど最新の映像です！ ↓",
+        filter_all: "すべて見る",
+        filter_copy: "本家再現",
+        pricing_title: "制作タイプ & 料金案内",
+        pricing_desc: "すべてのタイプは基本4分基準で、4分超過時は30秒単位で追加料金が発生します。（全タイプ共通：無料修正2回まで、超過時は1回につき+5,000ウォン）",
+        type_a_feat1: "字幕 + シンプルなエフェクト",
+        type_a_days: "作業期間：<strong>5日</strong>",
+        type_b_feat1: "シンプルなカメラワーク + 演出追加",
+        type_b_days: "作業期間：<strong>14日</strong>",
+        type_full_feat1: "多彩な演出 + モーション等の追加",
+        type_full_days: "作業期間：<strong>30日</strong>",
+        type_copy_badge: "本家再現",
+        type_copy_price: "別途お問い合わせ",
+        type_copy_feat1: "原曲MVの演出 & モーション再現",
+        type_copy_days: "作業期間：<strong>ご相談の上ご案内</strong>",
+        btn_calc_type: "このタイプで見積もり計算 →",
+        btn_select_copy: "本家再現を選択する →",
+        calc_title: "見積もり計算機",
+        calc_desc: "ご希望の制作タイプと映像の長さを選択すると、予想見積もりが自動で計算されます。",
+        calc_step1: "1. 制作タイプ",
+        calc_opt_a: "40,000ウォン · 作業 5日",
+        calc_opt_b: "150,000 or 200,000ウォン · 作業 14日",
+        calc_opt_full: "225,000 or 300,000ウォン · 作業 30日",
+        calc_opt_copy: "別途お問い合わせ · 個別見積もり",
+        calc_step2_hc: "2. 参加人数構成（合唱4名超過時は1名ごとに追加料金）",
+        hc_solo: "ソロ/デュエット",
+        hc_group: '合唱 <span class="hc-group-sub">(3~4名)</span>',
+        hc_over4: "4名超過",
+        hc_extra_label: "総参加人数（5名 ~ 最大15名）",
+        calc_dur_step2: "2. 映像の長さ（基本4分 / 超過時は30秒単位で追加）",
+        calc_dur_step3: "3. 映像の長さ（基本4分 / 超過時は30秒単位で追加）",
+        res_label_type: "選択制作タイプ",
+        res_label_base: "基本料金（4分基準）",
+        res_label_member: "合唱人数追加料金",
+        res_label_duration: "映像の長さ / 追加料金",
+        res_label_days: "予想作業期間",
+        res_label_revisions: "無料修正回数",
+        res_val_revisions: "2回",
+        res_total_label: "予想最終見積もり金額",
+        res_disclaimer: "※ 上記の金額は基本基準の予想見積もりであり、演出の難易度や特別なご要望に応じてご相談後に最終金額をご案内いたします。",
+        btn_apply_calc: "この見積もりで依頼フォームに入力 ↓",
+        notice_title: "必読事項",
+        notice_warning: "お読みにならずに発生した問題については責任を負いかねます",
+        notice_1: "すべての制作物の著作権は制作者 <strong>Hyun</strong> に帰属します！",
+        notice_2: "制作物はポートフォリオおよびSNS広報用として公開される場合があります！（非公開をご希望の場合は事前にお伝えください！）",
+        notice_3: "作業開始後の自己都合による返金はいたしかねます！",
+        notice_4: "作業期間は<strong>ご入金完了日の翌日</strong>からカウントされます！<br>（ただし、イラストや音源などの作業素材の提出が遅れた場合、スケジュールが調整されることがあります。）",
+        notice_5: "イラストは必ず<strong>背景透過PNG</strong>または<strong>パーツ分けが完了したPSDファイル</strong>でお送りください！",
+        notice_6: "無料修正は<strong>2回</strong>まで提供され、超過時は1回につき<strong>5,000ウォン</strong>の追加料金が発生します！<br>（ただし、字幕の誤字など制作者側のミスによる修正は回数に含まれません！）",
+        apply_title: "依頼フォーム",
+        apply_desc: "以下の項目をご記入のうえ、コピーボタンを押してメールにてお送りください。",
+        apply_email_label: "ご依頼・お問い合わせ",
+        btn_copy_email: "メールをコピー",
+        btn_open_gmail: "Gmailで直接送る ↗",
+        gmail_subject_prefix: "[映像制作のご依頼]",
+        toast_gmail_opened: "依頼フォームがコピーされ、Gmail作成画面が開きます！",
+        sync_prefix: "現在の計算機選択値：",
+        btn_sync_load: "計算機の選択値を反映",
+        form_label_1: "1. チャンネル活動名",
+        form_ph_1: "活動名をご入力ください。",
+        form_label_2: "2. 原曲URL（YouTubeリンク）",
+        form_label_3: "3. 制作タイプ",
+        form_label_4: "4. 映像の長さ（基本4分 / 超過時は30秒単位で追加）",
+        form_label_5: "5. 人数",
+        form_sum_price: "予想見積もり：",
+        form_sum_days: "作業期間：",
+        form_label_7: "7. リファレンス（参考映像リンクまたは雰囲気の説明）",
+        form_ph_7: "ご希望の演出イメージに近い参考映像のURLや雰囲気をご記入ください。",
+        form_label_8: "8. 字幕言語",
+        lang_ko: "韓国語",
+        lang_ja: "日本語",
+        form_label_9: "9. ラインナップ（ボーカル / MIX / イラスト等）",
+        form_ph_9: "映像のクレジットに記載する制作者様の活動名をご自由にご記入ください。\n例）Vocal: OOO / Mix: OOO / Illust: OOO / Movie: Hyun",
+        btn_copy_submit: "依頼フォームをコピーする",
+        btn_reset_form: "リセット",
+        modal_title: "ポートフォリオ映像",
+        modal_yt_link: "YouTubeを新しいタブで開く ↗",
+        toast_form_copied: "依頼フォームをコピーしました！",
+        toast_email_copied: "メールアドレスをコピーしました！",
+        toast_calc_applied: "見積もり計算機の選択値がフォームに反映されました！",
+        toast_form_reset: "依頼フォームがリセットされました。",
+        toast_copy_fail: "コピーに失敗しました。手動でコピーしてください。",
+        unit_won: "ウォン",
+        unit_min: "分",
+        unit_sec: "秒",
+        unit_person: "名",
+        unit_days: "日",
+        tag_base_fee: "基本料金",
+        tag_over_sec: "秒超過",
+        inquiry_text: "別途お問い合わせ",
+        separate_calc: "別途算出",
+        consult_days: "ご相談の上ご案内",
+        est_prefix: "予想 ",
+        hc_solo_label: "ソロ/デュエット",
+        hc_group_label: "合唱",
+        hc_group_34: "合唱 (3~4名)",
+        hc_over4_prefix: "4名超過",
+        form_header: "[依頼フォーム]",
+        f_channel: "チャンネル活動名",
+        f_song: "原曲URL",
+        f_type: "制作タイプ",
+        f_duration: "映像の長さ",
+        f_members: "人数",
+        f_price: "予想見積もり",
+        f_days: "作業期間",
+        f_ref: "リファレンス",
+        f_lang: "字幕言語",
+        f_lineup: "ラインナップ"
+      }
+    };
+
+    function t(key) {
+      return (I18N[siteLang] && I18N[siteLang][key]) || I18N.ko[key] || key;
+    }
+
+    function setSiteLanguage(lang) {
+      siteLang = lang === "ja" ? "ja" : "ko";
+      document.documentElement.lang = siteLang;
+
+      document.querySelectorAll(".site-lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-site-lang") === siteLang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        el.innerHTML = t(key);
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        el.setAttribute("placeholder", t(key));
+      });
+
+      renderPortfolio();
+      refreshDropdownLabels();
+      calculateEstimate();
+      updateFormEstimateUI();
+    }
+
+    function refreshDropdownLabels() {
+      const durMenu = document.getElementById("durationMenu");
+      if (durMenu) {
+        durMenu.querySelectorAll(".dropdown-item").forEach(item => {
+          const sec = parseInt(item.getAttribute("data-sec"), 10);
+          const isBase = sec <= 240;
+          const extraUnits = isBase ? 0 : Math.ceil((sec - 240) / 30);
+          const tagText = isBase ? t("tag_base_fee") : `+${extraUnits * 30}${t("tag_over_sec")}`;
+          const spans = item.querySelectorAll("span");
+          if (spans[0]) spans[0].textContent = formatTimeLabel(sec);
+          if (spans[1]) spans[1].textContent = tagText;
+        });
+      }
+      const selDurText = document.getElementById("selectedDurationText");
+      if (selDurText) selDurText.textContent = formatTimeLabel(calcState.durationSec);
+
+      const memMenu = document.getElementById("memberCountMenu");
+      if (memMenu) {
+        memMenu.querySelectorAll(".dropdown-item").forEach(item => {
+          const count = parseInt(item.getAttribute("data-count"), 10);
+          const span = item.querySelector("span");
+          if (span) span.textContent = `${count}${t("unit_person")}`;
+        });
+      }
+      const selMemText = document.getElementById("selectedMemberCountText");
+      if (selMemText) selMemText.textContent = `${calcState.memberCount}${t("unit_person")}`;
+
+      const formTypeText = document.getElementById("formSelectedTypeText");
+      if (formTypeText) {
+        formTypeText.textContent = formSelectedType === "원본 카피" ? t("type_copy_badge") : formSelectedType;
+      }
+
+      const formDurMenu = document.getElementById("formDurationMenu");
+      if (formDurMenu) {
+        formDurMenu.querySelectorAll(".dropdown-item").forEach(item => {
+          const sec = parseInt(item.getAttribute("data-sec"), 10);
+          const isBase = sec <= 240;
+          const extraUnits = isBase ? 0 : Math.ceil((sec - 240) / 30);
+          const tagText = isBase ? t("tag_base_fee") : `+${extraUnits * 30}${t("tag_over_sec")}`;
+          const spans = item.querySelectorAll("span");
+          if (spans[0]) spans[0].textContent = formatTimeLabel(sec);
+          if (spans[1]) spans[1].textContent = tagText;
+        });
+      }
+      const formDurText = document.getElementById("formSelectedDurationText");
+      if (formDurText) formDurText.textContent = formatTimeLabel(formDurationSec);
+
+      const formMemMenu = document.getElementById("formMemberCountMenu");
+      if (formMemMenu) {
+        formMemMenu.querySelectorAll(".dropdown-item").forEach(item => {
+          const count = parseInt(item.getAttribute("data-count"), 10);
+          const span = item.querySelector("span");
+          if (span) span.textContent = `${count}${t("unit_person")}`;
+        });
+      }
+      const formMemText = document.getElementById("formSelectedMemberCountText");
+      if (formMemText) formMemText.textContent = `${formMemberCount}${t("unit_person")}`;
+    }
+
+    /* ==========================================================================
+       [포트폴리오 데이터 설정]
+       ========================================================================== */
+    const PORTFOLIO_ITEMS = [
+      {
+        title: "【Anthelia】一二三 - Penthouse COVER",
+        youtubeId: "-J_HvmrstOw",
+        url: "https://youtu.be/-J_HvmrstOw",
+        types: ["TYPE_B"]
+      },
+      {
+        title: "Booo! Cover | 지우너×김오월×유나스타×넵튜나이프",
+        youtubeId: "0lWYAVV39rQ",
+        url: "https://youtu.be/0lWYAVV39rQ",
+        types: ["FULL"]
+      },
+      {
+        title: "ネバーフィクション (Never Fiction) ｜ A2DUCK X AKURU COVER",
+        youtubeId: "6qVmPIw0fig",
+        url: "https://youtu.be/6qVmPIw0fig",
+        types: ["TYPE_A", "COPY"]
+      },
+      {
+        title: "전생사과 Cover | 보라멜×소랑×시아×유나스타×시안",
+        youtubeId: "5Tr6-JwybjA",
+        url: "https://youtu.be/5Tr6-JwybjA",
+        types: ["TYPE_B"]
+      },
+      {
+        title: "붉은 노을 Cover | 퓨마×앙금×김날쥐×유나스타×송한라",
+        youtubeId: "mV7OoiX-GP0",
+        url: "https://youtu.be/mV7OoiX-GP0",
+        types: ["TYPE_B"]
+      },
+      {
+        title: "Supernova Cover | 보라멜×소랑×시안×루나×리야×넵튜나이프",
+        youtubeId: "rJyubVtB6UM",
+        url: "https://youtu.be/rJyubVtB6UM",
+        types: ["FULL"]
+      },
+      {
+        title: "퓨전 Cover | 김날쥐×유나스타×송한라×시안×아인즈×지우너×만아×보라멜",
+        youtubeId: "afrUWvG_r74",
+        url: "https://youtu.be/afrUWvG_r74",
+        types: ["FULL", "COPY"]
+      },
+      {
+        title: "혼돈부기 【混沌ブギ】 ⭐ Cover - YunaStar",
+        youtubeId: "mJRoxRGDSwA",
+        url: "https://youtu.be/mJRoxRGDSwA",
+        types: ["FULL", "COPY"]
+      },
+      {
+        title: "아이돌 「アイドル」 ⭐ cover - YunaStar",
+        youtubeId: "DLp_nRr5V9k",
+        url: "https://youtu.be/DLp_nRr5V9k",
+        types: ["FULL", "COPY"]
+      },
+      {
+        title: "그래도 나 사랑하지 💛 Cover - YunaStar",
+        youtubeId: "R1bORCSX7A4",
+        url: "https://youtu.be/R1bORCSX7A4",
+        types: ["TYPE_A"]
+      }
+    ];
+
+    /* ==========================================================================
+       견적 계산기 상태 및 단가 테이블
+       ========================================================================== */
+    const calcState = {
+      type: "TYPE_A",           // TYPE_A | TYPE_B | FULL | COPY
+      headcount: "SOLO_DUET",   // SOLO_DUET | GROUP | OVER_4
+      memberCount: 5,           // 4인 초과 선택 시 5 ~ 15인
+      durationSec: 240          // 기본 4분 = 240초
+    };
+
+    let currentFilter = "ALL";
+    let selectedLanguage = "한국어";
+
+    function formatKRW(num) {
+      return num.toLocaleString("ko-KR") + t("unit_won");
+    }
+
+    function formatTimeLabel(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${m}${t("unit_min")} ${String(s).padStart(2, "0")}${t("unit_sec")}`;
+    }
+
+    /* ==========================================================================
+       1. 포트폴리오 렌더링 & 필터링
+       ========================================================================== */
+    const TYPE_BADGE_MAP = {
+      TYPE_A: { label: "TYPE A", cls: "badge-type-a" },
+      TYPE_B: { label: "TYPE B", cls: "badge-type-b" },
+      FULL: { label: "FULL QUALITY", cls: "badge-full" },
+      COPY: { label: "원본 카피", cls: "badge-copy" }
+    };
+
+    function renderPortfolio() {
+      const grid = document.getElementById("portfolioGrid");
+      if (!grid) return;
+
+      const filtered = currentFilter === "ALL"
+        ? PORTFOLIO_ITEMS
+        : PORTFOLIO_ITEMS.filter(item => item.types.includes(currentFilter));
+
+      grid.innerHTML = filtered.map((item) => {
+        const thumbUrl = `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`;
+        const badgesHtml = (item.types || []).map(typeKey => {
+          const info = TYPE_BADGE_MAP[typeKey] || { label: typeKey, cls: "" };
+          const labelText = typeKey === "COPY" ? t("type_copy_badge") : info.label;
+          return `<span class="thumb-type-badge ${info.cls}">${labelText}</span>`;
+        }).join("");
+
+        return `
+          <article class="portfolio-card" onclick="openVideoModal('${item.youtubeId}', '${escapeHtml(item.title)}', '${item.url}')">
+            <div class="thumb-wrap">
+              <img src="${thumbUrl}" alt="${escapeHtml(item.title)}" loading="lazy" />
+              <div class="thumb-type-badges">${badgesHtml}</div>
+              <div class="play-badge">
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="portfolio-body">
+              <h3 class="portfolio-title">${escapeHtml(item.title)}</h3>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function setupPortfolioFilters() {
+      const btns = document.querySelectorAll("#portfolioFilterGroup .filter-btn");
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          btns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.getAttribute("data-filter");
+          renderPortfolio();
+        });
+      });
+    }
+
+    /* ==========================================================================
+       2. 영상 재생 모달 제어
+       ========================================================================== */
+    function openVideoModal(youtubeId, title, originalUrl) {
+      const modal = document.getElementById("videoModal");
+      const frame = document.getElementById("modalVideoFrame");
+      const titleEl = document.getElementById("modalVideoTitle");
+      const ytLink = document.getElementById("modalYoutubeLink");
+
+      titleEl.textContent = title;
+      ytLink.href = originalUrl || `https://youtu.be/${youtubeId}`;
+      frame.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`;
+      modal.classList.add("open");
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById("videoModal");
+      const frame = document.getElementById("modalVideoFrame");
+      frame.src = "";
+      modal.classList.remove("open");
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === "videoModal") {
+        closeVideoModal();
+      }
+    }
+
+    /* ==========================================================================
+       3. 견적 계산기 로직
+       ========================================================================== */
+    function initDurationDropdown() {
+      const menu = document.getElementById("durationMenu");
+      const dropdown = document.getElementById("durationDropdown");
+      const trigger = document.getElementById("durationTrigger");
+
+      if (!menu || !dropdown || !trigger) return;
+
+      let html = "";
+      for (let sec = 60; sec <= 600; sec += 30) {
+        const label = formatTimeLabel(sec);
+        const isBase = sec <= 240;
+        const extraUnits = isBase ? 0 : Math.ceil((sec - 240) / 30);
+        const tagText = isBase ? t("tag_base_fee") : `+${extraUnits * 30}${t("tag_over_sec")}`;
+        const selectedClass = sec === calcState.durationSec ? "selected" : "";
+
+        html += `
+          <div class="dropdown-item ${selectedClass}" data-sec="${sec}">
+            <span>${label}</span>
+            <span class="extra-tag">${tagText}</span>
+          </div>
+        `;
+      }
+      menu.innerHTML = html;
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle("open");
+      });
+
+      menu.querySelectorAll(".dropdown-item").forEach(item => {
+        item.addEventListener("click", () => {
+          const sec = parseInt(item.getAttribute("data-sec"), 10);
+          calcState.durationSec = sec;
+
+          menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+          item.classList.add("selected");
+
+          document.getElementById("selectedDurationText").textContent = formatTimeLabel(sec);
+
+          dropdown.classList.remove("open");
+          calculateEstimate();
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove("open");
+        }
+      });
+    }
+
+    function initMemberCountDropdown() {
+      const menu = document.getElementById("memberCountMenu");
+      const dropdown = document.getElementById("memberCountDropdown");
+      const trigger = document.getElementById("memberCountTrigger");
+
+      if (!menu || !dropdown || !trigger) return;
+
+      let html = "";
+      for (let count = 5; count <= 15; count++) {
+        const selectedClass = count === calcState.memberCount ? "selected" : "";
+        html += `
+          <div class="dropdown-item ${selectedClass}" data-count="${count}">
+            <span>${count}${t("unit_person")}</span>
+          </div>
+        `;
+      }
+      menu.innerHTML = html;
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle("open");
+      });
+
+      menu.querySelectorAll(".dropdown-item").forEach(item => {
+        item.addEventListener("click", () => {
+          const count = parseInt(item.getAttribute("data-count"), 10);
+          calcState.memberCount = count;
+
+          menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+          item.classList.add("selected");
+
+          document.getElementById("selectedMemberCountText").textContent = `${count}${t("unit_person")}`;
+
+          dropdown.classList.remove("open");
+          calculateEstimate();
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove("open");
+        }
+      });
+    }
+
+    function setupCalculatorControls() {
+      const typeBtns = document.querySelectorAll("#calcTypeGrid .type-option-btn");
+      typeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          typeBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          calcState.type = btn.getAttribute("data-type");
+          calculateEstimate();
+        });
+      });
+
+      const hcBtns = document.querySelectorAll("#headcountBox .headcount-btn");
+      hcBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          hcBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          calcState.headcount = btn.getAttribute("data-hc");
+          calculateEstimate();
+        });
+      });
+    }
+
+    function calculateEstimate() {
+      const headcountBox = document.getElementById("headcountBox");
+      const extraMembersWrap = document.getElementById("extraMembersWrap");
+      const durationStepLabel = document.getElementById("durationStepLabel");
+      const memberExtraRow = document.getElementById("resMemberExtraRow");
+
+      const showHeadcount = (calcState.type === "TYPE_B" || calcState.type === "FULL" || calcState.type === "COPY");
+      headcountBox.style.display = showHeadcount ? "block" : "none";
+      extraMembersWrap.style.display = (showHeadcount && calcState.headcount === "OVER_4") ? "block" : "none";
+
+      durationStepLabel.textContent = showHeadcount
+        ? t("calc_dur_step3")
+        : t("calc_dur_step2");
+
+      const timeStr = formatTimeLabel(calcState.durationSec);
+      const extraTimeUnits = calcState.durationSec > 240 ? Math.ceil((calcState.durationSec - 240) / 30) : 0;
+
+      let typeDisplay = "";
+      let basePrice = 0;
+      let extraTimePerUnit = 0;
+      let extraMemberTotal = 0;
+      let daysText = "";
+      let formOptionValue = "";
+
+      if (calcState.type === "TYPE_A") {
+        typeDisplay = "TYPE A";
+        basePrice = 40000;
+        extraTimePerUnit = 5000;
+        daysText = `5${t("unit_days")}`;
+        formOptionValue = "TYPE A";
+        memberExtraRow.style.display = "none";
+      } else if (calcState.type === "TYPE_B") {
+        extraTimePerUnit = 10000;
+        daysText = `14${t("unit_days")}`;
+        formOptionValue = "TYPE B";
+        if (calcState.headcount === "SOLO_DUET") {
+          typeDisplay = `TYPE B (${t("hc_solo_label")})`;
+          basePrice = 150000;
+          memberExtraRow.style.display = "none";
+        } else if (calcState.headcount === "GROUP") {
+          typeDisplay = `TYPE B (${t("hc_group_label")})`;
+          basePrice = 200000;
+          memberExtraRow.style.display = "none";
+        } else {
+          const extraPeople = calcState.memberCount - 4;
+          typeDisplay = `TYPE B (${t("hc_group_label")} · ${calcState.memberCount}${t("unit_person")})`;
+          basePrice = 200000;
+          extraMemberTotal = extraPeople * 10000;
+          memberExtraRow.style.display = "flex";
+          document.getElementById("resMemberExtraPrice").textContent = `${calcState.memberCount}${t("unit_person")} (+${formatKRW(extraMemberTotal)})`;
+        }
+      } else if (calcState.type === "FULL") {
+        extraTimePerUnit = 20000;
+        daysText = `30${t("unit_days")}`;
+        formOptionValue = "FULL QUALITY";
+        if (calcState.headcount === "SOLO_DUET") {
+          typeDisplay = `FULL QUALITY (${t("hc_solo_label")})`;
+          basePrice = 225000;
+          memberExtraRow.style.display = "none";
+        } else if (calcState.headcount === "GROUP") {
+          typeDisplay = `FULL QUALITY (${t("hc_group_label")})`;
+          basePrice = 300000;
+          memberExtraRow.style.display = "none";
+        } else {
+          const extraPeople = calcState.memberCount - 4;
+          typeDisplay = `FULL QUALITY (${t("hc_group_label")} · ${calcState.memberCount}${t("unit_person")})`;
+          basePrice = 300000;
+          extraMemberTotal = extraPeople * 20000;
+          memberExtraRow.style.display = "flex";
+          document.getElementById("resMemberExtraPrice").textContent = `${calcState.memberCount}${t("unit_person")} (+${formatKRW(extraMemberTotal)})`;
+        }
+      } else if (calcState.type === "COPY") {
+        daysText = t("consult_days");
+        formOptionValue = "원본 카피";
+        memberExtraRow.style.display = "none";
+        const copyLabel = t("type_copy_badge");
+        if (calcState.headcount === "SOLO_DUET") {
+          typeDisplay = `${copyLabel} (${t("hc_solo_label")})`;
+        } else if (calcState.headcount === "GROUP") {
+          typeDisplay = `${copyLabel} (${t("hc_group_label")})`;
+        } else {
+          typeDisplay = `${copyLabel} (${t("hc_group_label")} · ${calcState.memberCount}${t("unit_person")})`;
+        }
+      }
+
+      document.getElementById("resTypeName").textContent = typeDisplay;
+      document.getElementById("resDurationDays").textContent = daysText;
+
+      if (calcState.type === "COPY") {
+        document.getElementById("resBasePrice").textContent = t("inquiry_text");
+        document.getElementById("resExtraPrice").textContent = `${timeStr} (${t("separate_calc")})`;
+        document.getElementById("resTotalPrice").textContent = t("inquiry_text");
+        document.getElementById("syncStatusText").textContent = `${typeDisplay} / ${timeStr} (${t("inquiry_text")})`;
+      } else {
+        const extraTimeTotal = extraTimeUnits * extraTimePerUnit;
+        const grandTotal = basePrice + extraMemberTotal + extraTimeTotal;
+
+        document.getElementById("resBasePrice").textContent = formatKRW(basePrice);
+        document.getElementById("resExtraPrice").textContent = `${timeStr} (+${formatKRW(extraTimeTotal)})`;
+        document.getElementById("resTotalPrice").textContent = formatKRW(grandTotal);
+        document.getElementById("syncStatusText").textContent = `${typeDisplay} / ${timeStr} (${t("est_prefix")}${formatKRW(grandTotal)})`;
+      }
+
+      return { formOptionValue, typeDisplay, timeStr };
+    }
+
+    function selectTypeAndScroll(typeKey) {
+      calcState.type = typeKey;
+      const typeBtns = document.querySelectorAll("#calcTypeGrid .type-option-btn");
+      typeBtns.forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-type") === typeKey);
+      });
+      calculateEstimate();
+      const calcEl = document.getElementById("calculator");
+      if (calcEl) calcEl.scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* ==========================================================================
+       4. 신청양식 연동 & 클립보드 복사 / Gmail 발송
+       ========================================================================== */
+    let formSelectedType = "TYPE A";
+    let formDurationSec = 240;           // 기본 4분 = 240초
+    let formHeadcountMode = "SOLO_DUET"; // SOLO_DUET | GROUP | OVER_4
+    let formMemberCount = 5;             // 4인 초과 선택 시 5 ~ 15인
+
+    function initFormOptions() {
+      const typeMenu = document.getElementById("formTypeMenu");
+      const typeDropdown = document.getElementById("formTypeDropdown");
+      const typeTrigger = document.getElementById("formTypeTrigger");
+
+      if (typeMenu && typeDropdown && typeTrigger) {
+        typeTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          typeDropdown.classList.toggle("open");
+        });
+
+        typeMenu.querySelectorAll(".dropdown-item").forEach(item => {
+          item.addEventListener("click", () => {
+            const typeVal = item.getAttribute("data-type") || "TYPE A";
+            formSelectedType = typeVal;
+
+            typeMenu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+            item.classList.add("selected");
+
+            const typeTextEl = document.getElementById("formSelectedTypeText");
+            if (typeTextEl) {
+              typeTextEl.textContent = typeVal === "원본 카피" ? t("type_copy_badge") : typeVal;
+            }
+
+            typeDropdown.classList.remove("open");
+            updateFormEstimateUI();
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!typeDropdown.contains(e.target)) {
+            typeDropdown.classList.remove("open");
+          }
+        });
+      }
+
+      const durMenu = document.getElementById("formDurationMenu");
+      const durDropdown = document.getElementById("formDurationDropdown");
+      const durTrigger = document.getElementById("formDurationTrigger");
+
+      if (durMenu && durDropdown && durTrigger) {
+        let durHtml = "";
+        for (let sec = 60; sec <= 600; sec += 30) {
+          const label = formatTimeLabel(sec);
+          const isBase = sec <= 240;
+          const extraUnits = isBase ? 0 : Math.ceil((sec - 240) / 30);
+          const tagText = isBase ? t("tag_base_fee") : `+${extraUnits * 30}${t("tag_over_sec")}`;
+          const selectedClass = sec === formDurationSec ? "selected" : "";
+
+          durHtml += `
+            <div class="dropdown-item ${selectedClass}" data-sec="${sec}">
+              <span>${label}</span>
+              <span class="extra-tag">${tagText}</span>
+            </div>
+          `;
+        }
+        durMenu.innerHTML = durHtml;
+
+        durTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          durDropdown.classList.toggle("open");
+        });
+
+        durMenu.querySelectorAll(".dropdown-item").forEach(item => {
+          item.addEventListener("click", () => {
+            const sec = parseInt(item.getAttribute("data-sec"), 10);
+            formDurationSec = sec;
+
+            durMenu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+            item.classList.add("selected");
+
+            const durTextEl = document.getElementById("formSelectedDurationText");
+            if (durTextEl) {
+              durTextEl.textContent = formatTimeLabel(sec);
+            }
+
+            durDropdown.classList.remove("open");
+            updateFormEstimateUI();
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!durDropdown.contains(e.target)) {
+            durDropdown.classList.remove("open");
+          }
+        });
+      }
+
+      const menu = document.getElementById("formMemberCountMenu");
+      const dropdown = document.getElementById("formMemberCountDropdown");
+      const trigger = document.getElementById("formMemberCountTrigger");
+
+      if (menu && dropdown && trigger) {
+        let memHtml = "";
+        for (let count = 5; count <= 15; count++) {
+          const selectedClass = count === formMemberCount ? "selected" : "";
+          memHtml += `
+            <div class="dropdown-item ${selectedClass}" data-count="${count}">
+              <span>${count}${t("unit_person")}</span>
+            </div>
+          `;
+        }
+        menu.innerHTML = memHtml;
+
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          dropdown.classList.toggle("open");
+        });
+
+        menu.querySelectorAll(".dropdown-item").forEach(item => {
+          item.addEventListener("click", () => {
+            const count = parseInt(item.getAttribute("data-count"), 10);
+            formMemberCount = count;
+
+            menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+            item.classList.add("selected");
+
+            const labelEl = document.getElementById("formSelectedMemberCountText");
+            if (labelEl) labelEl.textContent = `${count}${t("unit_person")}`;
+
+            dropdown.classList.remove("open");
+            updateFormEstimateUI();
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove("open");
+          }
+        });
+      }
+
+      const hcBtns = document.querySelectorAll("#formHeadcountGrid .headcount-btn");
+      hcBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          hcBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          formHeadcountMode = btn.getAttribute("data-hc");
+          updateFormEstimateUI();
+        });
+      });
+
+      const langBtns = document.querySelectorAll("#langToggleGroup .lang-btn");
+      langBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          langBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedLanguage = btn.getAttribute("data-lang") || "한국어";
+        });
+      });
+    }
+
+    function getFormEstimateDetails() {
+      const selectedType = formSelectedType || "TYPE A";
+      const displayType = selectedType === "원본 카피" ? t("type_copy_badge") : selectedType;
+      const durationSec = formDurationSec;
+      const durationText = formatTimeLabel(durationSec);
+      const extraTimeUnits = durationSec > 240 ? Math.ceil((durationSec - 240) / 30) : 0;
+      const over4Count = formMemberCount;
+
+      let memberLabel = t("hc_solo_label");
+      if (formHeadcountMode === "GROUP") {
+        memberLabel = t("hc_group_34");
+      } else if (formHeadcountMode === "OVER_4") {
+        memberLabel = `${t("hc_over4_prefix")} (${over4Count}${t("unit_person")})`;
+      }
+
+      let priceText = "";
+      let daysText = "";
+
+      if (selectedType === "TYPE A") {
+        const total = 40000 + extraTimeUnits * 5000;
+        priceText = formatKRW(total);
+        daysText = `5${t("unit_days")}`;
+      } else if (selectedType === "TYPE B") {
+        const base = formHeadcountMode === "SOLO_DUET" ? 150000 : 200000;
+        const memberExtra = formHeadcountMode === "OVER_4" ? (over4Count - 4) * 10000 : 0;
+        const total = base + memberExtra + extraTimeUnits * 10000;
+        priceText = formatKRW(total);
+        daysText = `14${t("unit_days")}`;
+      } else if (selectedType === "FULL QUALITY") {
+        const base = formHeadcountMode === "SOLO_DUET" ? 225000 : 300000;
+        const memberExtra = formHeadcountMode === "OVER_4" ? (over4Count - 4) * 20000 : 0;
+        const total = base + memberExtra + extraTimeUnits * 20000;
+        priceText = formatKRW(total);
+        daysText = `30${t("unit_days")}`;
+      } else {
+        priceText = t("inquiry_text");
+        daysText = t("consult_days");
+      }
+
+      return {
+        type: displayType,
+        durationSec,
+        durationText,
+        memberLabel,
+        price: priceText,
+        days: daysText
+      };
+    }
+
+    function updateFormEstimateUI() {
+      const { price, days } = getFormEstimateDetails();
+      const extraMembersWrap = document.getElementById("formExtraMembersWrap");
+      const priceEl = document.getElementById("formSummaryPrice");
+      const daysEl = document.getElementById("formSummaryDays");
+
+      if (extraMembersWrap) {
+        extraMembersWrap.style.display = formHeadcountMode === "OVER_4" ? "block" : "none";
+      }
+      if (priceEl) priceEl.textContent = price;
+      if (daysEl) daysEl.textContent = days;
+    }
+
+    function applyCalcToForm(scrollToApply) {
+      const { formOptionValue } = calculateEstimate();
+
+      formSelectedType = formOptionValue;
+      const formTypeTextEl = document.getElementById("formSelectedTypeText");
+      if (formTypeTextEl) {
+        formTypeTextEl.textContent = formOptionValue === "원본 카피" ? t("type_copy_badge") : formOptionValue;
+      }
+      document.querySelectorAll("#formTypeMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", item.getAttribute("data-type") === formOptionValue);
+      });
+
+      formDurationSec = calcState.durationSec;
+      const formDurTextEl = document.getElementById("formSelectedDurationText");
+      if (formDurTextEl) {
+        formDurTextEl.textContent = formatTimeLabel(formDurationSec);
+      }
+      document.querySelectorAll("#formDurationMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", parseInt(item.getAttribute("data-sec"), 10) === formDurationSec);
+      });
+
+      formMemberCount = calcState.memberCount;
+      const formMemberLabel = document.getElementById("formSelectedMemberCountText");
+      if (formMemberLabel) {
+        formMemberLabel.textContent = `${formMemberCount}${t("unit_person")}`;
+      }
+      document.querySelectorAll("#formMemberCountMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", parseInt(item.getAttribute("data-count"), 10) === formMemberCount);
+      });
+
+      formHeadcountMode = calcState.headcount;
+      const hcBtns = document.querySelectorAll("#formHeadcountGrid .headcount-btn");
+      hcBtns.forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-hc") === formHeadcountMode);
+      });
+
+      updateFormEstimateUI();
+      showToast(t("toast_calc_applied"));
+
+      if (scrollToApply) {
+        const applyEl = document.getElementById("apply");
+        if (applyEl) applyEl.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function buildFormattedApplicationText() {
+      const channel = (document.getElementById("inputChannel")?.value || "").trim();
+      const songUrl = (document.getElementById("inputSongUrl")?.value || "").trim();
+      const refText = (document.getElementById("inputRef")?.value || "").trim();
+      const lineupText = (document.getElementById("inputLineup")?.value || "").trim();
+      const { type, durationText, memberLabel, price, days } = getFormEstimateDetails();
+      const langDisplay = selectedLanguage === "일본어" ? t("lang_ja") : t("lang_ko");
+
+      return [
+        t("form_header"),
+        "",
+        `${t("f_channel")} : ${channel}`,
+        `${t("f_song")} : ${songUrl}`,
+        `${t("f_type")} : ${type}`,
+        `${t("f_duration")} : ${durationText}`,
+        `${t("f_members")} : ${memberLabel}`,
+        `${t("f_price")} : ${price}`,
+        `${t("f_days")} : ${days}`,
+        `${t("f_ref")} : ${refText}`,
+        `${t("f_lang")} : ${langDisplay}`,
+        `${t("f_lineup")} : ${lineupText ? "\n" + lineupText : ""}`
+      ].join("\n");
+    }
+
+    function openGmailWithForm() {
+      const channel = (document.getElementById("inputChannel")?.value || "").trim();
+      const formattedText = buildFormattedApplicationText();
+      const subject = channel
+        ? `${t("gmail_subject_prefix")} ${channel}`
+        : t("gmail_subject_prefix");
+
+      copyTextToClipboard(formattedText, t("toast_gmail_opened"));
+
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.location.href = `mailto:hyunconnect1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedText)}`;
+      } else {
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent("hyunconnect1@gmail.com")}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedText)}`;
+        window.open(gmailUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function copyApplicationForm() {
+      const formattedText = buildFormattedApplicationText();
+      copyTextToClipboard(formattedText, t("toast_form_copied"));
+    }
+
+    function copyEmailAddress() {
+      copyTextToClipboard("hyunconnect1@gmail.com", t("toast_email_copied"));
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const msg = successMsg || t("toast_form_copied");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg))
+          .catch(() => fallbackCopyText(text, msg));
+      } else {
+        fallbackCopyText(text, msg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg || t("toast_form_copied"));
+      } catch (err) {
+        showToast(t("toast_copy_fail"));
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function resetApplicationForm() {
+      const channelEl = document.getElementById("inputChannel");
+      const songUrlEl = document.getElementById("inputSongUrl");
+      const refEl = document.getElementById("inputRef");
+      const lineupEl = document.getElementById("inputLineup");
+
+      if (channelEl) channelEl.value = "";
+      if (songUrlEl) songUrlEl.value = "";
+      if (refEl) refEl.value = "";
+      if (lineupEl) lineupEl.value = "";
+
+      formSelectedType = "TYPE A";
+      const formTypeTextEl = document.getElementById("formSelectedTypeText");
+      if (formTypeTextEl) formTypeTextEl.textContent = "TYPE A";
+      document.querySelectorAll("#formTypeMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", item.getAttribute("data-type") === "TYPE A");
+      });
+
+      formDurationSec = 240;
+      const formDurTextEl = document.getElementById("formSelectedDurationText");
+      if (formDurTextEl) formDurTextEl.textContent = formatTimeLabel(240);
+      document.querySelectorAll("#formDurationMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", parseInt(item.getAttribute("data-sec"), 10) === 240);
+      });
+
+      formMemberCount = 5;
+      const formMemberLabel = document.getElementById("formSelectedMemberCountText");
+      if (formMemberLabel) formMemberLabel.textContent = `5${t("unit_person")}`;
+      document.querySelectorAll("#formMemberCountMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", parseInt(item.getAttribute("data-count"), 10) === 5);
+      });
+
+      formHeadcountMode = "SOLO_DUET";
+      document.querySelectorAll("#formHeadcountGrid .headcount-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-hc") === "SOLO_DUET");
+      });
+
+      selectedLanguage = "한국어";
+      document.querySelectorAll("#langToggleGroup .lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === "한국어");
+      });
+
+      updateFormEstimateUI();
+      showToast(t("toast_form_reset"));
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toastMsg");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    /* ==========================================================================
+       5. 인트로 배경 슬라이더 & 네비게이션 초기화
+       ========================================================================== */
+    function initIntroSlider() {
+      const slides = document.querySelectorAll("#introSliderTrack .intro-slide");
+      const dotsWrap = document.getElementById("sliderDots");
+      const prevBtn = document.getElementById("sliderPrevBtn");
+      const nextBtn = document.getElementById("sliderNextBtn");
+
+      if (!slides.length || !dotsWrap) return;
+
+      // 이미지 로드 실패 시 대소문자(.PNG) 자동 재시도 및 폴백 처리 (GitHub Pages Linux 서버 대응)
+      slides.forEach((slide) => {
+        const img = slide.querySelector("img");
+        if (!img) return;
+        img.addEventListener("error", function handleImgError() {
+          const src = this.getAttribute("src") || "";
+          if (src.endsWith(".png")) {
+            this.src = src.replace(/\.png$/, ".PNG");
+          } else {
+            this.removeEventListener("error", handleImgError);
+            this.style.display = "none";
+          }
+        });
+      });
+
+      let currentIndex = 0;
+      let slideTimer = null;
+
+      dotsWrap.innerHTML = Array.from(slides).map((_, idx) =>
+        `<button type="button" class="slider-dot ${idx === 0 ? "active" : ""}" data-idx="${idx}" aria-label="${idx + 1}번 슬라이드"></button>`
+      ).join("");
+
+      const dots = dotsWrap.querySelectorAll(".slider-dot");
+
+      function goToSlide(idx) {
+        currentIndex = (idx + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle("active", i === currentIndex));
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
+      }
+
+      function startAutoSlide() {
+        stopAutoSlide();
+        slideTimer = setInterval(() => {
+          goToSlide(currentIndex + 1);
+        }, 4500);
+      }
+
+      function stopAutoSlide() {
+        if (slideTimer) clearInterval(slideTimer);
+      }
+
+      goToSlide(0);
+      startAutoSlide();
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          goToSlide(currentIndex - 1);
+          startAutoSlide();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          goToSlide(currentIndex + 1);
+          startAutoSlide();
+        });
+      }
+
+      dots.forEach(dot => {
+        dot.addEventListener("click", () => {
+          const idx = parseInt(dot.getAttribute("data-idx"), 10);
+          goToSlide(idx);
+          startAutoSlide();
+        });
+      });
+    }
+
+    function initNavigation() {
+      const toggleBtn = document.getElementById("mobileMenuToggle");
+      const navLinksWrap = document.getElementById("topNavLinks");
+      const navAnchors = document.querySelectorAll("#topNavLinks a");
+
+      if (toggleBtn && navLinksWrap) {
+        toggleBtn.addEventListener("click", () => {
+          const isOpen = navLinksWrap.classList.toggle("is-open");
+          toggleBtn.classList.toggle("is-open", isOpen);
+          toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      navAnchors.forEach(link => {
+        link.addEventListener("click", () => {
+          if (navLinksWrap && toggleBtn) {
+            navLinksWrap.classList.remove("is-open");
+            toggleBtn.classList.remove("is-open");
+            toggleBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+
+      const sections = document.querySelectorAll("section[id]");
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 120;
+        let activeId = "intro";
+        sections.forEach(sec => {
+          if (scrollPos >= sec.offsetTop) {
+            activeId = sec.id;
+          }
+        });
+        navAnchors.forEach(a => {
+          a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`);
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveNav, { passive: true });
+      updateActiveNav();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initIntroSlider();
+      initNavigation();
+      renderPortfolio();
+      setupPortfolioFilters();
+      initDurationDropdown();
+      initMemberCountDropdown();
+      setupCalculatorControls();
+      calculateEstimate();
+      initFormOptions();
+      updateFormEstimateUI();
+    });
+  </script>
+</body>
+</html>
