@@ -794,7 +794,7 @@
     }
 
     .featured-switch-anim {
-      animation: featuredSwitchFade 0.75s var(--ease-smooth) both;
+      animation: featuredSwitchFade 1.25s var(--ease-smooth) both;
     }
 
     .featured-player-placeholder {
@@ -4302,7 +4302,7 @@
 
     function setupFeaturedWorks() {
       const selectorList = document.getElementById("featuredSelectorList");
-      const featuredSection = document.getElementById("featured");
+      const playerFrame = document.getElementById("featuredPlayerFrame");
       if (!selectorList) return;
 
       selectorList.addEventListener("click", (e) => {
@@ -4316,9 +4316,9 @@
         startFeaturedAutoSlide();
       });
 
-      if (featuredSection) {
-        featuredSection.addEventListener("mouseenter", stopFeaturedAutoSlide);
-        featuredSection.addEventListener("mouseleave", startFeaturedAutoSlide);
+      if (playerFrame) {
+        playerFrame.addEventListener("mouseenter", stopFeaturedAutoSlide);
+        playerFrame.addEventListener("mouseleave", startFeaturedAutoSlide);
       }
 
       startFeaturedAutoSlide();
