@@ -794,7 +794,7 @@
     }
 
     .featured-switch-anim {
-      animation: featuredSwitchFade 0.34s var(--ease-smooth) both;
+      animation: featuredSwitchFade 0.75s var(--ease-smooth) both;
     }
 
     .featured-player-placeholder {
@@ -4235,6 +4235,22 @@
     ];
 
     let currentFeaturedIdx = 0;
+    let featuredAutoTimer = null;
+
+    function startFeaturedAutoSlide() {
+      stopFeaturedAutoSlide();
+      featuredAutoTimer = setInterval(() => {
+        currentFeaturedIdx = (currentFeaturedIdx + 1) % FEATURED_ITEMS.length;
+        renderFeaturedWorks(true);
+      }, 5000);
+    }
+
+    function stopFeaturedAutoSlide() {
+      if (featuredAutoTimer) {
+        clearInterval(featuredAutoTimer);
+        featuredAutoTimer = null;
+      }
+    }
 
     function renderFeaturedWorks(animate = false) {
       const selectorList = document.getElementById("featuredSelectorList");
@@ -4286,6 +4302,7 @@
 
     function setupFeaturedWorks() {
       const selectorList = document.getElementById("featuredSelectorList");
+      const featuredSection = document.getElementById("featured");
       if (!selectorList) return;
 
       selectorList.addEventListener("click", (e) => {
@@ -4296,7 +4313,15 @@
           currentFeaturedIdx = idx;
           renderFeaturedWorks(true);
         }
+        startFeaturedAutoSlide();
       });
+
+      if (featuredSection) {
+        featuredSection.addEventListener("mouseenter", stopFeaturedAutoSlide);
+        featuredSection.addEventListener("mouseleave", startFeaturedAutoSlide);
+      }
+
+      startFeaturedAutoSlide();
     }
 
     /* ==========================================================================
