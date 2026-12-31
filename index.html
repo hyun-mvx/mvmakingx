@@ -69,6 +69,8 @@
       color: var(--text-primary);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: geometricPrecision;
       -webkit-text-size-adjust: 100%;
       overflow-x: clip;
       width: 100%;
@@ -791,11 +793,11 @@
     @keyframes featuredSwitchFade {
       0% {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translate3d(0, 8px, 0);
       }
       100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
       }
     }
 
@@ -925,11 +927,11 @@
     @keyframes portfolioItemEnter {
       from {
         opacity: 0;
-        transform: translateY(14px) scale(0.98);
+        transform: translate3d(0, 14px, 0);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: none;
       }
     }
 
@@ -945,49 +947,26 @@
       display: flex;
       flex-direction: column;
       opacity: 0;
-      transform: translateY(14px) scale(0.98);
+      transform: translate3d(0, 14px, 0);
     }
 
     #portfolio.is-visible .portfolio-card {
-      animation: portfolioItemEnter 0.55s var(--ease-smooth) var(--stagger-delay, 0ms) both;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .portfolio-card {
-        opacity: 1 !important;
-        transform: none !important;
-      }
+      animation: portfolioItemEnter 0.55s var(--ease-smooth) var(--stagger-delay, 0ms) forwards;
     }
 
     @media (hover: hover) and (pointer: fine) {
       .portfolio-card:hover {
-        transform: translateY(-3px);
+        transform: translateY(-4px);
         border-color: var(--accent-blue);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
       }
-
-      .portfolio-card:hover .thumb-wrap img {
-        transform: scale(1.035);
-      }
-
-      .portfolio-card:hover .play-badge {
-        opacity: 1;
-      }
-
-      .portfolio-card:hover .play-circle {
-        transform: scale(1);
-      }
-    }
-
-    .portfolio-card:active {
-      transform: scale(0.98);
     }
 
     .thumb-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background-color: #09090B;
+      background-color: var(--bg-subtle);
       overflow: hidden;
     }
 
@@ -996,49 +975,42 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform var(--motion-content) var(--ease-smooth);
+      transition: transform 0.35s var(--ease-smooth);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .portfolio-card:hover .thumb-wrap img {
+        transform: scale(1.04);
+      }
     }
 
     .thumb-type-badges {
       position: absolute;
       top: 8px;
       right: 8px;
-      z-index: 2;
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
       gap: 4px;
-      pointer-events: none;
+      z-index: 2;
     }
 
     .thumb-type-badge {
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 3px 7px;
+      border-radius: 5px;
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.02em;
-      line-height: 1.2;
-      color: #E6E6EB;
-      background-color: rgba(11, 11, 13, 0.86);
-      border: 1px solid rgba(226, 226, 231, 0.22);
+      background-color: rgba(11, 11, 13, 0.84);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
     }
 
     .thumb-type-badge.badge-full {
-      background-color: #FFFFFF;
+      background-color: rgba(226, 226, 231, 0.92);
       color: #0B0B0D;
-      border-color: #FFFFFF;
-    }
-
-    .thumb-type-badge.badge-type-b {
-      background-color: rgba(39, 39, 46, 0.94);
-    }
-
-    .thumb-type-badge.badge-copy {
-      background-color: rgba(11, 11, 13, 0.92);
-      color: #E4E4E7;
-      border-color: rgba(255, 255, 255, 0.45);
+      border-color: transparent;
     }
 
     .play-badge {
@@ -1047,28 +1019,44 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: rgba(0, 0, 0, 0.42);
+      background-color: rgba(11, 11, 13, 0.34);
       opacity: 0;
-      transition: opacity var(--motion-fast) var(--ease-smooth);
+      transition: opacity 0.24s var(--ease-smooth);
+      z-index: 1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .portfolio-card:hover .play-badge {
+        opacity: 1;
+      }
     }
 
     .play-circle {
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background-color: var(--accent-blue);
       color: #0B0B0D;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
-      transform: scale(0.9);
-      transition: transform var(--motion-fast) var(--ease-smooth),
-                  background-color var(--motion-fast) var(--ease-smooth);
+      font-size: 14px;
+      padding-left: 2px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s var(--ease-smooth);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .portfolio-card:hover .play-circle {
+        transform: scale(1.08);
+      }
     }
 
     .portfolio-body {
-      padding: 14px 16px;
+      padding: 13px 15px;
+      flex: 1;
+      display: flex;
+      align-items: center;
     }
 
     .portfolio-title {
@@ -1080,6 +1068,7 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      word-break: keep-all;
     }
 
     /* ==========================================================================
@@ -1089,6 +1078,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
+      align-items: stretch;
     }
 
     .price-card {
@@ -1100,9 +1090,11 @@
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  border-color 0.25s ease;
       opacity: 0;
-      transform: translateY(14px) scale(0.98);
+      transform: translate3d(0, 14px, 0);
     }
 
     #pricing.is-visible .price-card {
@@ -1112,20 +1104,13 @@
     #pricing.is-visible .price-card.is-entered {
       animation: none;
       opacity: 1;
-      transform: scale(1);
+      transform: none;
     }
 
     .price-grid .price-card:nth-child(1) { --stagger-delay: 0ms; }
     .price-grid .price-card:nth-child(2) { --stagger-delay: 140ms; }
     .price-grid .price-card:nth-child(3) { --stagger-delay: 280ms; }
     .price-grid .price-card:nth-child(4) { --stagger-delay: 420ms; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .price-card {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-    }
 
     @media (hover: hover) and (pointer: fine) {
       #pricing.is-visible .price-card.is-entered:hover,
@@ -1213,6 +1198,38 @@
       content: "•";
       color: var(--accent-blue);
       font-weight: 800;
+    }
+
+    .type-hover-detail {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 1px dashed transparent;
+      overflow: hidden;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      word-break: keep-all;
+      transform: translate3d(0, 4px, 0);
+      transition: max-height 0.34s var(--ease-smooth),
+                  opacity 0.28s var(--ease-smooth),
+                  margin-top 0.34s var(--ease-smooth),
+                  padding-top 0.34s var(--ease-smooth),
+                  border-color 0.28s ease,
+                  transform 0.28s var(--ease-smooth);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .price-card:hover .type-hover-detail,
+      .price-card:focus-visible .type-hover-detail {
+        max-height: 120px;
+        opacity: 1;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top-color: var(--border-color);
+        transform: none;
+      }
     }
 
     /* ==========================================================================
@@ -1561,14 +1578,13 @@
     /* 섹션 페이드 인 애니메이션 (최초 1회 등장) */
     .fade-section {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translate3d(0, 18px, 0);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
     }
 
     .fade-section.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1669,18 +1685,18 @@
     @keyframes dialRollDown {
       0% {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translate3d(0, -10px, 0);
       }
       100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
       }
     }
 
     @keyframes dialTotalRollDown {
       0% {
         opacity: 0;
-        transform: translateY(-14px);
+        transform: translate3d(0, -14px, 0);
         color: #A1A1AA;
       }
       65% {
@@ -1688,7 +1704,7 @@
       }
       100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
         color: #FFFFFF;
       }
     }
@@ -2736,6 +2752,10 @@
         white-space: nowrap;
       }
 
+      .type-hover-detail {
+        display: none;
+      }
+
       .intro-sns-links {
         margin-top: 10px;
         gap: 10px;
@@ -3483,9 +3503,10 @@
               40,000
             </div>
             <ul class="type-features">
-              <li><span data-i18n="type_a_feat1">자막 + 간단한 효과</span></li>
+              <li><span data-i18n="type_a_feat1">간단한 자막</span></li>
               <li><span class="feature-line" data-i18n-html="type_a_days">작업 기간: <strong>5일</strong></span></li>
             </ul>
+            <p class="type-hover-detail" data-i18n="type_a_detail">자막과 가벼운 효과만 들어가 깔끔한 입문형 타입입니다. 일러스트 중심의 영상을 원하시는 분께 추천드립니다.</p>
           </div>
         </div>
 
@@ -3498,9 +3519,10 @@
               <span class="price-second-line"><span class="price-or">or</span>200,000</span>
             </div>
             <ul class="type-features">
-              <li><span data-i18n="type_b_feat1">간단한 카메라 촬영 + 연출 추가</span></li>
+              <li><span data-i18n="type_b_feat1">깔끔한 영상 선호</span></li>
               <li><span class="feature-line" data-i18n-html="type_b_days">작업 기간: <strong>14일</strong></span></li>
             </ul>
+            <p class="type-hover-detail" data-i18n="type_b_detail">간단한 카메라워킹과 색보정이 추가된 가벼운 타입입니다. 깔끔한 영상을 원하시는 분께 추천드립니다.</p>
           </div>
         </div>
 
@@ -3513,9 +3535,10 @@
               <span class="price-second-line"><span class="price-or">or</span>300,000</span>
             </div>
             <ul class="type-features">
-              <li><span data-i18n="type_full_feat1">다양한 연출 + 모션 등 추가</span></li>
+              <li><span data-i18n="type_full_feat1">고퀄리티 MV</span></li>
               <li><span class="feature-line" data-i18n-html="type_full_days">작업 기간: <strong>30일</strong></span></li>
             </ul>
+            <p class="type-hover-detail" data-i18n="type_full_detail">Live 2D, 별도의 연출과 모션 등이 추가된 타입입니다. 높은 퀄리티의 영상을 원하시는 분께 추천드립니다.</p>
           </div>
         </div>
 
@@ -3527,9 +3550,10 @@
               별도 문의
             </div>
             <ul class="type-features">
-              <li><span data-i18n="type_copy_feat1">원곡 PV 연출 및 모션 재현</span></li>
+              <li><span data-i18n="type_copy_feat1">원본MV 재현</span></li>
               <li><span class="feature-line" data-i18n-html="type_copy_days">작업 기간: <strong>협의 후 안내</strong></span></li>
             </ul>
+            <p class="type-hover-detail" data-i18n="type_copy_detail">원본MV 재현을 원하시면 해당 메뉴를 선택해주세요.</p>
           </div>
         </div>
       </div>
@@ -3873,16 +3897,20 @@
         filter_copy: "원본 카피",
         pricing_title: "제작 타입 및 가격 안내",
         pricing_desc: "모든 타입은 기본 4분 이하, 초과인원 0명 기준이며, 초과 시 추가금이 발생합니다. (전체 타입 공통: 무료 수정 2회 제공, 초과 시 회당 +5,000원)",
-        type_a_feat1: "자막 + 간단한 효과",
+        type_a_feat1: "간단한 자막",
         type_a_days: "작업 기간: <strong>5일</strong>",
-        type_b_feat1: "간단한 카메라 촬영 + 연출 추가",
+        type_a_detail: "자막과 가벼운 효과만 들어가 깔끔한 입문형 타입입니다. 일러스트 중심의 영상을 원하시는 분께 추천드립니다.",
+        type_b_feat1: "깔끔한 영상 선호",
         type_b_days: "작업 기간: <strong>14일</strong>",
-        type_full_feat1: "다양한 연출 + 모션 등 추가",
+        type_b_detail: "간단한 카메라워킹과 색보정이 추가된 가벼운 타입입니다. 깔끔한 영상을 원하시는 분께 추천드립니다.",
+        type_full_feat1: "고퀄리티 MV",
         type_full_days: "작업 기간: <strong>30일</strong>",
+        type_full_detail: "Live 2D, 별도의 연출과 모션 등이 추가된 타입입니다. 높은 퀄리티의 영상을 원하시는 분께 추천드립니다.",
         type_copy_badge: "원본 카피",
         type_copy_price: "별도 문의",
-        type_copy_feat1: "원곡 PV 연출 및 모션 재현",
+        type_copy_feat1: "원본MV 재현",
         type_copy_days: "작업 기간: <strong>협의 후 안내</strong>",
+        type_copy_detail: "원본MV 재현을 원하시면 해당 메뉴를 선택해주세요.",
         btn_calc_type: "이 타입으로 견적 계산 →",
         btn_select_copy: "원본 카피 선택하기 →",
         calc_title: "견적 계산기",
@@ -4000,16 +4028,20 @@
         filter_copy: "本家再現",
         pricing_title: "制作タイプ & 料金案内",
         pricing_desc: "すべてのタイプは基本4分以下・超過人数0名基準で、超過時は追加料金が発生します。（全タイプ共通：無料修正2回まで、超過時は1回につき+5,000ウォン）",
-        type_a_feat1: "字幕 + シンプルなエフェクト",
+        type_a_feat1: "シンプルな字幕",
         type_a_days: "作業期間：<strong>5日</strong>",
-        type_b_feat1: "シンプルなカメラワーク + 演出追加",
+        type_a_detail: "字幕と軽いエフェクトのみを取り入れたすっきりとした入門向けタイプです。イラスト中心の映像をご希望の方におすすめです。",
+        type_b_feat1: "すっきりとした映像向け",
         type_b_days: "作業期間：<strong>14日</strong>",
-        type_full_feat1: "多彩な演出 + モーション等の追加",
+        type_b_detail: "シンプルなカメラワークと色調補正が加わった軽快なタイプです。すっきりとした映像をご希望の方におすすめです。",
+        type_full_feat1: "ハイクオリティMV",
         type_full_days: "作業期間：<strong>30日</strong>",
+        type_full_detail: "Live 2Dや独自の演出・モーションなどが追加されたタイプです。ハイクオリティな映像をご希望の方におすすめです。",
         type_copy_badge: "本家再現",
         type_copy_price: "別途お問い合わせ",
-        type_copy_feat1: "原曲MVの演出 & モーション再現",
+        type_copy_feat1: "原曲MV再現",
         type_copy_days: "作業期間：<strong>ご相談の上ご案内</strong>",
+        type_copy_detail: "原曲MVの再現をご希望の場合はこちらのメニューをご選択ください。",
         btn_calc_type: "このタイプで見積もり計算 →",
         btn_select_copy: "本家再現を選択する →",
         calc_title: "見積もり計算機",
