@@ -513,6 +513,84 @@
     }
 
     /* ==========================================================================
+       4-0. 초기 진입 로딩 스플래시 오버레이
+       ========================================================================== */
+    .intro-loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 42%, #23283D 0%, #151826 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+      pointer-events: auto;
+    }
+
+    .intro-loader-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-brand {
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #FFFFFF;
+      text-indent: 0.14em;
+      animation: loaderPulse 1.4s ease-in-out infinite;
+    }
+
+    .loader-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-mint);
+      text-indent: 0.24em;
+      opacity: 0.9;
+    }
+
+    .loader-bar-track {
+      width: 148px;
+      height: 3px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .loader-bar-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-mint) 100%);
+      transform-origin: left center;
+      animation: loaderProgress 2.35s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    @keyframes loaderProgress {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+
+    @keyframes loaderPulse {
+      0%, 100% { opacity: 0.88; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-loader-overlay {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
        5. SECTION 2: PORTFOLIO
        ========================================================================== */
     .portfolio-toolbar {
@@ -717,10 +795,25 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
     }
 
-    .price-card.featured {
-      border: 2px solid var(--accent-blue);
+    @media (hover: hover) and (pointer: fine) {
+      .price-card:hover {
+        transform: scale(1.028);
+        border-color: var(--accent-blue);
+        box-shadow: 0 12px 28px rgba(70, 75, 113, 0.13);
+      }
+    }
+
+    .price-card:active {
+      transform: scale(0.99);
+    }
+
+    .price-card:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
     }
 
     .type-badge {
@@ -777,7 +870,7 @@
       gap: 10px;
       font-size: 14px;
       color: var(--text-secondary);
-      margin-bottom: 20px;
+      margin-bottom: 0;
     }
 
     .type-features li {
@@ -790,25 +883,6 @@
       content: "•";
       color: var(--accent-blue);
       font-weight: 800;
-    }
-
-    .type-select-link {
-      width: 100%;
-      padding: 11px;
-      font-size: 13px;
-      font-weight: 700;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-base);
-      color: var(--accent-navy);
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-
-    .type-select-link:hover {
-      background-color: var(--accent-blue);
-      border-color: var(--accent-blue);
-      color: #FFFFFF;
     }
 
     /* ==========================================================================
@@ -1025,6 +1099,86 @@
       font-size: 12px;
       color: var(--text-muted);
       font-weight: 600;
+    }
+
+    .duration-basis-note {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* 홈 개인 SNS 아이콘 메뉴 */
+    .intro-sns-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .intro-sns-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .intro-sns-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .intro-sns-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* 섹션 페이드 인 애니메이션 (최초 1회 등장) */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .fade-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-section {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .price-card {
+        transition: none !important;
+      }
+    }
+
+    /* 최하단 감사 문구 푸터 */
+    .site-closing-footer {
+      padding: 32px 20px 48px;
+      text-align: center;
+      color: var(--accent-navy);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
     /* 우측 견적 결과 패널 */
@@ -1890,7 +2044,7 @@
         font-size: 11.5px;
         line-height: 1.4;
         gap: 4px;
-        margin-bottom: 10px;
+        margin-bottom: 0;
         word-break: keep-all;
       }
 
@@ -1903,10 +2057,29 @@
         white-space: nowrap;
       }
 
-      .type-select-link {
-        min-height: 34px;
-        padding: 7px 6px;
-        font-size: 11.5px;
+      .intro-sns-links {
+        margin-top: 10px;
+        gap: 10px;
+      }
+
+      .intro-sns-btn {
+        width: 36px;
+        height: 36px;
+      }
+
+      .intro-sns-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .duration-basis-note {
+        font-size: 11px;
+        margin-top: 6px;
+      }
+
+      .site-closing-footer {
+        padding: 24px 16px 38px;
+        font-size: 14.5px;
       }
 
       /* 6. 견적 계산기 */
@@ -2230,6 +2403,172 @@
         padding: 10px 14px;
         word-break: keep-all;
       }
+
+      /* ======================================================================
+         10. 일본어(JP) 전용 모바일 UI 최적화 (가독성 / 줄바꿈 / 버튼 규격)
+         ====================================================================== */
+      html[lang="ja"] .section-title,
+      html[lang="ja"] .section-desc,
+      html[lang="ja"] .notice-warning-pill,
+      html[lang="ja"] .intro-title,
+      html[lang="ja"] .type-features,
+      html[lang="ja"] .calc-label,
+      html[lang="ja"] .result-row strong,
+      html[lang="ja"] .result-disclaimer,
+      html[lang="ja"] .notice-list li,
+      html[lang="ja"] .sync-banner-text,
+      html[lang="ja"] .toast-msg {
+        word-break: normal;
+        overflow-wrap: anywhere;
+      }
+
+      html[lang="ja"] .intro-overlay-content {
+        padding: 32px 34px 40px;
+      }
+
+      html[lang="ja"] .intro-title {
+        font-size: clamp(16px, 4.5vw, 21px);
+        line-height: 1.42;
+        margin-bottom: 14px;
+      }
+
+      html[lang="ja"] .intro-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      html[lang="ja"] .intro-actions .btn-primary,
+      html[lang="ja"] .intro-actions .btn-secondary {
+        font-size: 10.5px;
+        padding: 6px 10px;
+        min-height: 32px;
+        white-space: nowrap;
+      }
+
+      html[lang="ja"] .filter-btn {
+        font-size: 9.5px;
+        line-height: 1.2;
+        white-space: normal;
+        padding: 3px 2px;
+        word-break: keep-all;
+      }
+
+      html[lang="ja"] .type-price {
+        font-size: 13.5px;
+        line-height: 1.3;
+        min-height: 44px;
+        word-break: keep-all;
+      }
+
+      html[lang="ja"] .type-features {
+        font-size: 11px;
+        line-height: 1.45;
+      }
+
+      html[lang="ja"] .type-features li .feature-line {
+        white-space: normal;
+        line-height: 1.35;
+      }
+
+      html[lang="ja"] .headcount-btn {
+        font-size: 10.5px;
+        padding: 6px 3px;
+        line-height: 1.25;
+      }
+
+      html[lang="ja"] .result-row {
+        font-size: 11.5px;
+        gap: 8px;
+      }
+
+      html[lang="ja"] .result-row span:first-child {
+        flex-shrink: 0;
+      }
+
+      html[lang="ja"] .result-row strong {
+        font-size: 12px;
+      }
+
+      html[lang="ja"] .result-total-label {
+        font-size: 11.5px;
+      }
+
+      html[lang="ja"] .result-total-price {
+        font-size: 19px;
+      }
+
+      html[lang="ja"] .contact-email-box {
+        width: 100%;
+        padding: 9px 11px;
+        font-size: 12px;
+        gap: 7px;
+      }
+
+      html[lang="ja"] .contact-email-box > span:first-child {
+        width: 100%;
+        display: block;
+      }
+
+      html[lang="ja"] .btn-copy-email,
+      html[lang="ja"] .btn-open-gmail {
+        font-size: 11px;
+        padding: 5px 9px;
+      }
+
+      html[lang="ja"] .sync-banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+      }
+
+      html[lang="ja"] .sync-banner-text {
+        font-size: 11.5px;
+        line-height: 1.45;
+      }
+
+      html[lang="ja"] .btn-sync-load {
+        width: 100%;
+        text-align: center;
+        font-size: 11.5px;
+        padding: 7px 10px;
+      }
+
+      html[lang="ja"] .form-label {
+        font-size: 11.5px;
+        line-height: 1.4;
+      }
+
+      html[lang="ja"] .form-control,
+      html[lang="ja"] .form-card .dropdown-trigger {
+        font-size: 12.5px;
+      }
+
+      html[lang="ja"] .form-control::placeholder {
+        font-size: 11px;
+      }
+
+      html[lang="ja"] .form-type-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        font-size: 11.5px;
+      }
+
+      html[lang="ja"] .form-actions {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+
+      html[lang="ja"] .btn-copy-submit {
+        font-size: 13px;
+      }
+
+      html[lang="ja"] .btn-reset-form {
+        width: 100%;
+        min-height: 38px;
+        font-size: 12px;
+      }
     }
 
     /* [초소형 스마트폰: 360px 이하 — 2열 그리드 유지 및 미세 여백 보정] */
@@ -2275,10 +2614,27 @@
       .result-total-price {
         font-size: 20px;
       }
+
+      html[lang="ja"] .type-price {
+        font-size: 12.5px;
+      }
+
+      html[lang="ja"] .result-total-price {
+        font-size: 17.5px;
+      }
     }
   </style>
 </head>
 <body>
+
+  <!-- 초기 진입 로딩 화면 오버레이 -->
+  <div class="intro-loader-overlay" id="introLoader" aria-hidden="true">
+    <div class="loader-brand">Hyun</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill"></div>
+    </div>
+    <div class="loader-sub">MOVIE DESIGN</div>
+  </div>
 
   <!-- 상단 네비게이션 -->
   <header class="navbar">
@@ -2309,7 +2665,7 @@
   </header>
 
   <!-- SECTION 1: INTRO -->
-  <section id="intro" class="intro-section">
+  <section id="intro" class="intro-section fade-section">
     <!-- 1920x700 비율 풀-와이드 배경 슬라이더 (slide1.png ~ slide8.png) -->
     <div class="intro-slider-bg" id="introSliderWrap">
       <div class="intro-slider-track" id="introSliderTrack">
@@ -2348,6 +2704,19 @@
         <a href="#portfolio" class="btn-primary" data-i18n="intro_btn_portfolio">포트폴리오 보러가기 ↓</a>
         <a href="#calculator" class="btn-secondary" data-i18n="intro_btn_calc">견적 계산기</a>
       </div>
+      <!-- 개인 SNS 연결 아이콘 메뉴 (YouTube / X) -->
+      <div class="intro-sns-links" aria-label="개인 SNS 링크">
+        <a id="snsYoutubeLink" href="#" class="intro-sns-btn" aria-label="YouTube" title="YouTube" onclick="handleSnsClick(event, 'YOUTUBE')">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+        <a id="snsXLink" href="#" class="intro-sns-btn" aria-label="X" title="X" onclick="handleSnsClick(event, 'X')">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </div>
     </div>
 
     <!-- 좌우 화살표 & 하단 인디케이터 -->
@@ -2357,7 +2726,7 @@
   </section>
 
   <!-- SECTION 2: PORTFOLIO -->
-  <section id="portfolio">
+  <section id="portfolio" class="fade-section">
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Portfolio</span>
@@ -2368,9 +2737,9 @@
         <div class="latest-guide" data-i18n="portfolio_guide">↓ 왼쪽 상단일수록 최신 영상입니다! ↓</div>
         <div class="filter-group" id="portfolioFilterGroup">
           <button type="button" class="filter-btn active" data-filter="ALL" data-i18n="filter_all">전체 보기</button>
-          <button type="button" class="filter-btn" data-filter="TYPE_A">TYPE A</button>
-          <button type="button" class="filter-btn" data-filter="TYPE_B">TYPE B</button>
-          <button type="button" class="filter-btn" data-filter="FULL"><span>FULL</span> <span>QUALITY</span></button>
+          <button type="button" class="filter-btn" data-filter="TYPE_A">Simple</button>
+          <button type="button" class="filter-btn" data-filter="TYPE_B">Standard</button>
+          <button type="button" class="filter-btn" data-filter="FULL">Premium</button>
           <button type="button" class="filter-btn" data-filter="COPY" data-i18n="filter_copy">원본 카피</button>
         </div>
       </div>
@@ -2380,19 +2749,19 @@
   </section>
 
   <!-- SECTION 3: PRICE & TYPE -->
-  <section id="pricing">
+  <section id="pricing" class="fade-section">
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Price &amp; Type</span>
         <h2 class="section-title" data-i18n="pricing_title">제작 타입 및 가격 안내</h2>
-        <p class="section-desc" data-i18n="pricing_desc">모든 타입은 기본 4분 기준이며, 4분 초과 시 30초 단위로 추가 요금이 발생합니다. (전체 타입 공통: 무료 수정 2회 제공, 초과 시 회당 +5,000원)</p>
+        <p class="section-desc" data-i18n="pricing_desc">모든 타입은 기본 4분 이하 기준이며, 4분 초과 시 30초 단위로 추가 요금이 발생합니다. (전체 타입 공통: 무료 수정 2회 제공, 초과 시 회당 +5,000원)</p>
       </div>
 
       <div class="price-grid">
-        <!-- TYPE A -->
-        <div class="price-card">
+        <!-- Simple -->
+        <div class="price-card" role="button" tabindex="0" onclick="selectTypeAndScroll('TYPE_A')" onkeydown="handlePriceCardKeydown(event, 'TYPE_A')">
           <div>
-            <span class="type-badge">TYPE A</span>
+            <span class="type-badge">Simple</span>
             <div class="type-price">
               40,000
             </div>
@@ -2401,13 +2770,12 @@
               <li><span class="feature-line" data-i18n-html="type_a_days">작업 기간: <strong>5일</strong></span></li>
             </ul>
           </div>
-          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('TYPE_A')" data-i18n="btn_calc_type">이 타입으로 견적 계산 →</button>
         </div>
 
-        <!-- TYPE B -->
-        <div class="price-card">
+        <!-- Standard -->
+        <div class="price-card" role="button" tabindex="0" onclick="selectTypeAndScroll('TYPE_B')" onkeydown="handlePriceCardKeydown(event, 'TYPE_B')">
           <div>
-            <span class="type-badge">TYPE B</span>
+            <span class="type-badge">Standard</span>
             <div class="type-price">
               <span>150,000</span>
               <span class="price-second-line"><span class="price-or">or</span>200,000</span>
@@ -2417,13 +2785,12 @@
               <li><span class="feature-line" data-i18n-html="type_b_days">작업 기간: <strong>14일</strong></span></li>
             </ul>
           </div>
-          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('TYPE_B')" data-i18n="btn_calc_type">이 타입으로 견적 계산 →</button>
         </div>
 
-        <!-- FULL QUALITY -->
-        <div class="price-card featured">
+        <!-- Premium -->
+        <div class="price-card featured" role="button" tabindex="0" onclick="selectTypeAndScroll('FULL')" onkeydown="handlePriceCardKeydown(event, 'FULL')">
           <div>
-            <span class="type-badge">FULL QUALITY</span>
+            <span class="type-badge">Premium</span>
             <div class="type-price">
               <span>225,000</span>
               <span class="price-second-line"><span class="price-or">or</span>300,000</span>
@@ -2433,11 +2800,10 @@
               <li><span class="feature-line" data-i18n-html="type_full_days">작업 기간: <strong>30일</strong></span></li>
             </ul>
           </div>
-          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('FULL')" data-i18n="btn_calc_type">이 타입으로 견적 계산 →</button>
         </div>
 
         <!-- ORIGINAL COPY -->
-        <div class="price-card">
+        <div class="price-card" role="button" tabindex="0" onclick="selectTypeAndScroll('COPY')" onkeydown="handlePriceCardKeydown(event, 'COPY')">
           <div>
             <span class="type-badge" data-i18n="type_copy_badge">원본 카피</span>
             <div class="type-price" data-i18n="type_copy_price">
@@ -2448,19 +2814,18 @@
               <li><span class="feature-line" data-i18n-html="type_copy_days">작업 기간: <strong>협의 후 안내</strong></span></li>
             </ul>
           </div>
-          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('COPY')" data-i18n="btn_select_copy">원본 카피 선택하기 →</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SECTION 4: ESTIMATE CALCULATOR -->
-  <section id="calculator">
+  <section id="calculator" class="fade-section">
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Estimate Calculator</span>
         <h2 class="section-title" data-i18n="calc_title">견적 계산기</h2>
-        <p class="section-desc" data-i18n="calc_desc">원하시는 제작 타입과 영상 길이를 선택하시면 예상 견적이 자동으로 계산됩니다.</p>
+        <p class="section-desc" data-i18n="calc_desc">원하시는 제작 타입과 음원 길이를 선택하시면 예상 견적이 자동으로 계산됩니다.</p>
       </div>
 
       <div class="calc-wrapper">
@@ -2470,15 +2835,15 @@
             <label class="calc-label" data-i18n="calc_step1">1. 제작 타입</label>
             <div class="type-radio-grid" id="calcTypeGrid">
               <button type="button" class="type-option-btn active" data-type="TYPE_A">
-                <span class="opt-title">TYPE A</span>
+                <span class="opt-title">Simple</span>
                 <span class="opt-sub" data-i18n="calc_opt_a">40,000원 · 작업 5일</span>
               </button>
               <button type="button" class="type-option-btn" data-type="TYPE_B">
-                <span class="opt-title">TYPE B</span>
+                <span class="opt-title">Standard</span>
                 <span class="opt-sub" data-i18n="calc_opt_b">150,000 or 200,000원 · 작업 14일</span>
               </button>
               <button type="button" class="type-option-btn" data-type="FULL">
-                <span class="opt-title">FULL QUALITY</span>
+                <span class="opt-title">Premium</span>
                 <span class="opt-sub" data-i18n="calc_opt_full">225,000 or 300,000원 · 작업 30일</span>
               </button>
               <button type="button" class="type-option-btn" data-type="COPY">
@@ -2488,7 +2853,7 @@
             </div>
           </div>
 
-          <!-- TYPE B / FULL QUALITY 인원 선택 -->
+          <!-- Standard / Premium 인원 선택 -->
           <div class="headcount-box" id="headcountBox" style="display: none;">
             <label class="calc-label" data-i18n="calc_step2_hc">2. 참여 인원 구성 (단체곡 4인 초과 시 인당 추가금)</label>
             <div class="headcount-grid">
@@ -2510,16 +2875,17 @@
             </div>
           </div>
 
-          <!-- 영상 길이 드롭다운 -->
+          <!-- 음원 길이 드롭다운 -->
           <div class="calc-step">
-            <label class="calc-label" id="durationStepLabel">2. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)</label>
+            <label class="calc-label" id="durationStepLabel">2. 음원 길이 (기본 4분 이하 / 초과 시 30초 단위 추가)</label>
             <div class="custom-dropdown" id="durationDropdown">
               <button type="button" class="dropdown-trigger" id="durationTrigger">
-                <span id="selectedDurationText">4분 00초</span>
+                <span id="selectedDurationText">4분 이하</span>
                 <span class="dropdown-arrow">▼</span>
               </button>
               <div class="dropdown-menu" id="durationMenu"></div>
             </div>
+            <p class="duration-basis-note" data-i18n="duration_basis_note">※ 음원 길이에 따른 추가 요금은 편집 영상의 길이가 아닌 원본 음원 길이를 기준으로 산정됩니다.</p>
           </div>
         </div>
 
@@ -2528,10 +2894,10 @@
           <span class="result-badge">ESTIMATE SUMMARY</span>
           <div class="result-row">
             <span data-i18n="res_label_type">선택 제작 타입</span>
-            <strong id="resTypeName">TYPE A</strong>
+            <strong id="resTypeName">Simple</strong>
           </div>
           <div class="result-row">
-            <span data-i18n="res_label_base">기본 금액 (4분 기준)</span>
+            <span data-i18n="res_label_base">기본 금액 (4분 이하 기준)</span>
             <strong id="resBasePrice">40,000원</strong>
           </div>
           <div class="result-row" id="resMemberExtraRow" style="display: none;">
@@ -2539,8 +2905,8 @@
             <strong id="resMemberExtraPrice">5인 (+10,000원)</strong>
           </div>
           <div class="result-row">
-            <span data-i18n="res_label_duration">영상 길이 / 추가 요금</span>
-            <strong id="resExtraPrice">4분 00초 (+0원)</strong>
+            <span data-i18n="res_label_duration">음원 길이 / 추가 요금</span>
+            <strong id="resExtraPrice">4분 이하 (+0원)</strong>
           </div>
           <div class="result-row">
             <span data-i18n="res_label_days">예상 작업 기간</span>
@@ -2569,7 +2935,7 @@
   </section>
 
   <!-- SECTION 5: NOTICE -->
-  <section id="notice">
+  <section id="notice" class="fade-section">
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Notice</span>
@@ -2589,15 +2955,15 @@
           </li>
           <li>
             <span class="notice-num">3</span>
-            <span data-i18n="notice_3">작업 시작 후 단순 변심으로 인한 환불은 불가능합니다!</span>
+            <span data-i18n-html="notice_3">작업 기간은 <strong>입금 완료일 다음 날</strong>부터 카운트됩니다!<br>(단, 일러스트 및 음원 등 작업 자료 전달이 지연될 경우 일정이 조정될 수 있습니다.)</span>
           </li>
           <li>
             <span class="notice-num">4</span>
-            <span data-i18n-html="notice_4">작업 기간은 <strong>입금 완료일 다음 날</strong>부터 카운트됩니다!<br>(단, 일러스트 및 음원 등 작업 자료 전달이 지연될 경우 일정이 조정될 수 있습니다.)</span>
+            <span data-i18n="notice_4">작업 시작 후 단순 변심으로 인한 환불은 불가능합니다!</span>
           </li>
           <li>
             <span class="notice-num">5</span>
-            <span data-i18n-html="notice_5">일러스트는 반드시 <strong>배경 투명화 PNG</strong> 또는 <strong>파츠 분리가 완료된 PSD 파일</strong>로 전달해주세요!</span>
+            <span data-i18n="notice_5">일러스트는 반드시 배경 투명화 PNG, Live 2D의 경우 파츠 분리가 완료된 PSD 파일로 전달해주세요!</span>
           </li>
           <li>
             <span class="notice-num">6</span>
@@ -2609,7 +2975,7 @@
   </section>
 
   <!-- SECTION 6: APPLICATION FORM -->
-  <section id="apply">
+  <section id="apply" class="fade-section">
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Application Form</span>
@@ -2625,7 +2991,7 @@
       <div class="form-card">
         <div class="sync-banner">
           <div class="sync-banner-text">
-            <span data-i18n="sync_prefix">현재 계산기 선택값:</span> <strong id="syncStatusText">TYPE A / 4분 00초 (예상 40,000원)</strong>
+            <span data-i18n="sync_prefix">현재 계산기 선택값:</span> <strong id="syncStatusText">Simple / 4분 이하 (예상 40,000원)</strong>
           </div>
           <button type="button" class="btn-sync-load" onclick="applyCalcToForm(false)" data-i18n="btn_sync_load">계산기 선택값 불러오기</button>
         </div>
@@ -2647,32 +3013,33 @@
           <label class="form-label" data-i18n="form_label_3">3. 제작 타입</label>
           <div class="custom-dropdown" id="formTypeDropdown">
             <button type="button" class="dropdown-trigger" id="formTypeTrigger">
-              <span id="formSelectedTypeText">TYPE A</span>
+              <span id="formSelectedTypeText">Simple</span>
               <span class="dropdown-arrow">▼</span>
             </button>
             <div class="dropdown-menu" id="formTypeMenu">
-              <div class="dropdown-item selected" data-type="TYPE A"><span>TYPE A</span></div>
-              <div class="dropdown-item" data-type="TYPE B"><span>TYPE B</span></div>
-              <div class="dropdown-item" data-type="FULL QUALITY"><span>FULL QUALITY</span></div>
+              <div class="dropdown-item selected" data-type="Simple"><span>Simple</span></div>
+              <div class="dropdown-item" data-type="Standard"><span>Standard</span></div>
+              <div class="dropdown-item" data-type="Premium"><span>Premium</span></div>
               <div class="dropdown-item" data-type="원본 카피"><span data-i18n="type_copy_badge">원본 카피</span></div>
             </div>
           </div>
         </div>
 
-        <!-- 4. 영상 길이 (커스텀 드롭다운) -->
+        <!-- 4. 음원 길이 (커스텀 드롭다운) -->
         <div class="form-group">
-          <label class="form-label" data-i18n="form_label_4">4. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)</label>
+          <label class="form-label" data-i18n="form_label_4">4. 음원 길이 (기본 4분 이하 / 초과 시 30초 단위 추가)</label>
           <div class="custom-dropdown" id="formDurationDropdown">
             <button type="button" class="dropdown-trigger" id="formDurationTrigger">
-              <span id="formSelectedDurationText">4분 00초</span>
+              <span id="formSelectedDurationText">4분 이하</span>
               <span class="dropdown-arrow">▼</span>
             </button>
             <div class="dropdown-menu" id="formDurationMenu"></div>
           </div>
+          <p class="duration-basis-note" data-i18n="duration_basis_note">※ 음원 길이에 따른 추가 요금은 편집 영상의 길이가 아닌 원본 음원 길이를 기준으로 산정됩니다.</p>
         </div>
 
-        <!-- 5. 인원수 (버튼 형식) -->
-        <div class="form-group" id="formHeadcountGroup">
+        <!-- 5. 인원수 (버튼 형식 — Simple 선택 시 자동 숨김) -->
+        <div class="form-group" id="formHeadcountGroup" style="display: none;">
           <label class="form-label" data-i18n="form_label_5">5. 인원수</label>
           <div class="headcount-grid" id="formHeadcountGrid">
             <button type="button" class="headcount-btn active" data-hc="SOLO_DUET" data-i18n="hc_solo">개인/듀엣</button>
@@ -2732,6 +3099,11 @@
     </div>
   </section>
 
+  <!-- 최하단 감사 문구 -->
+  <footer class="site-closing-footer">
+    <p data-i18n="closing_thanks">감사합니다. 최선을 다해 작업하겠습니다!</p>
+  </footer>
+
   <!-- 포트폴리오 영상 재생 모달 -->
   <div class="modal-backdrop" id="videoModal" onclick="handleModalBackdropClick(event)">
     <div class="modal-dialog">
@@ -2753,6 +3125,14 @@
 
   <script>
     /* ==========================================================================
+       [개인 SNS 연결 주소 설정] — 아래 값에 실제 SNS 주소를 입력하면 바로 연결됩니다.
+       ========================================================================== */
+    const SNS_CONFIG = {
+      YOUTUBE_URL: "https://www.youtube.com/@Hyun-mv",
+      X_URL: "https://x.com/Hyun_Con"
+    };
+
+    /* ==========================================================================
        [다국어(한국어 / 일본어) 번역 데이터]
        ========================================================================== */
     let siteLang = "ko";
@@ -2773,7 +3153,7 @@
         filter_all: "전체 보기",
         filter_copy: "원본 카피",
         pricing_title: "제작 타입 및 가격 안내",
-        pricing_desc: "모든 타입은 기본 4분 기준이며, 4분 초과 시 30초 단위로 추가 요금이 발생합니다. (전체 타입 공통: 무료 수정 2회 제공, 초과 시 회당 +5,000원)",
+        pricing_desc: "모든 타입은 기본 4분 이하 기준이며, 4분 초과 시 30초 단위로 추가 요금이 발생합니다. (전체 타입 공통: 무료 수정 2회 제공, 초과 시 회당 +5,000원)",
         type_a_feat1: "자막 + 간단한 효과",
         type_a_days: "작업 기간: <strong>5일</strong>",
         type_b_feat1: "간단한 카메라 촬영 + 연출 추가",
@@ -2787,7 +3167,7 @@
         btn_calc_type: "이 타입으로 견적 계산 →",
         btn_select_copy: "원본 카피 선택하기 →",
         calc_title: "견적 계산기",
-        calc_desc: "원하시는 제작 타입과 영상 길이를 선택하시면 예상 견적이 자동으로 계산됩니다.",
+        calc_desc: "원하시는 제작 타입과 음원 길이를 선택하시면 예상 견적이 자동으로 계산됩니다.",
         calc_step1: "1. 제작 타입",
         calc_opt_a: "40,000원 · 작업 5일",
         calc_opt_b: "150,000 or 200,000원 · 작업 14일",
@@ -2798,12 +3178,14 @@
         hc_group: '단체곡 <span class="hc-group-sub">(3~4인)</span>',
         hc_over4: "4인 초과",
         hc_extra_label: "총 참여 인원수 (5인 ~ 최대 15인)",
-        calc_dur_step2: "2. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)",
-        calc_dur_step3: "3. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)",
+        calc_dur_step2: "2. 음원 길이 (기본 4분 이하 / 초과 시 30초 단위 추가)",
+        calc_dur_step3: "3. 음원 길이 (기본 4분 이하 / 초과 시 30초 단위 추가)",
+        duration_basis_note: "※ 음원 길이에 따른 추가 요금은 편집 영상의 길이가 아닌 원본 음원 길이를 기준으로 산정됩니다.",
+        duration_4min_under: "4분 이하",
         res_label_type: "선택 제작 타입",
-        res_label_base: "기본 금액 (4분 기준)",
+        res_label_base: "기본 금액 (4분 이하 기준)",
         res_label_member: "단체곡 인원 추가금",
-        res_label_duration: "영상 길이 / 추가 요금",
+        res_label_duration: "음원 길이 / 추가 요금",
         res_label_days: "예상 작업 기간",
         res_label_revisions: "무료 수정 횟수",
         res_val_revisions: "2회",
@@ -2814,9 +3196,9 @@
         notice_warning: "읽지 않아 발생하는 문제는 책임지지 않습니다",
         notice_1: "모든 작업물의 저작권은 작업자 <strong>Hyun</strong>에게 있습니다!",
         notice_2: "작업물은 포트폴리오 및 SNS 홍보용으로 업로드될 수 있습니다! (비공개 요청 시 미리 말씀해주세요!)",
-        notice_3: "작업 시작 후 단순 변심으로 인한 환불은 불가능합니다!",
-        notice_4: "작업 기간은 <strong>입금 완료일 다음 날</strong>부터 카운트됩니다!<br>(단, 일러스트 및 음원 등 작업 자료 전달이 지연될 경우 일정이 조정될 수 있습니다.)",
-        notice_5: "일러스트는 반드시 <strong>배경 투명화 PNG</strong> 또는 <strong>파츠 분리가 완료된 PSD 파일</strong>로 전달해주세요!",
+        notice_3: "작업 기간은 <strong>입금 완료일 다음 날</strong>부터 카운트됩니다!<br>(단, 일러스트 및 음원 등 작업 자료 전달이 지연될 경우 일정이 조정될 수 있습니다.)",
+        notice_4: "작업 시작 후 단순 변심으로 인한 환불은 불가능합니다!",
+        notice_5: "일러스트는 반드시 배경 투명화 PNG, Live 2D의 경우 파츠 분리가 완료된 PSD 파일로 전달해주세요!",
         notice_6: "무료 수정은 <strong>2회</strong>까지 제공되며, 초과 시 회당 <strong>5,000원</strong>의 추가금이 발생합니다!<br>(단, 자막 오타 등 제작자 실수로 인한 수정은 횟수에 포함되지 않습니다!)",
         apply_title: "신청 양식",
         apply_desc: "아래 항목을 작성하신 뒤 복사 버튼을 눌러 메일로 전송해주세요.",
@@ -2831,7 +3213,7 @@
         form_ph_1: "활동명을 입력해주세요.",
         form_label_2: "2. 원곡 주소 (YouTube 링크)",
         form_label_3: "3. 제작 타입",
-        form_label_4: "4. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)",
+        form_label_4: "4. 음원 길이 (기본 4분 이하 / 초과 시 30초 단위 추가)",
         form_label_5: "5. 인원수",
         form_sum_price: "예상 견적:",
         form_sum_days: "작업 기간:",
@@ -2844,6 +3226,7 @@
         form_ph_9: "영상 크레딧에 들어갈 작업자분들의 활동명을 자유롭게 적어주세요.\n예) Vocal: OOO / Mix: OOO / Illust: OOO / Movie: Hyun",
         btn_copy_submit: "신청양식 복사하기",
         btn_reset_form: "초기화",
+        closing_thanks: "감사합니다. 최선을 다해 작업하겠습니다!",
         modal_title: "포트폴리오 영상",
         modal_yt_link: "YouTube 새 창에서 열기 ↗",
         toast_form_copied: "신청양식이 복사되었습니다!",
@@ -2851,6 +3234,7 @@
         toast_calc_applied: "견적 계산기 선택값이 신청양식에 반영되었습니다!",
         toast_form_reset: "신청양식이 초기화되었습니다.",
         toast_copy_fail: "복사에 실패했습니다. 직접 복사해 주세요.",
+        toast_sns_empty: "SNS 링크가 아직 등록되지 않았습니다.",
         unit_won: "원",
         unit_min: "분",
         unit_sec: "초",
@@ -2870,7 +3254,7 @@
         f_channel: "채널 활동명",
         f_song: "원곡 주소",
         f_type: "제작 타입",
-        f_duration: "영상 길이",
+        f_duration: "음원 길이",
         f_members: "인원수",
         f_price: "예상 견적",
         f_days: "작업 기간",
@@ -2893,7 +3277,7 @@
         filter_all: "すべて見る",
         filter_copy: "本家再現",
         pricing_title: "制作タイプ & 料金案内",
-        pricing_desc: "すべてのタイプは基本4分基準で、4分超過時は30秒単位で追加料金が発生します。（全タイプ共通：無料修正2回まで、超過時は1回につき+5,000ウォン）",
+        pricing_desc: "すべてのタイプは基本4分以下基準で、4分超過時は30秒単位で追加料金が発生します。（全タイプ共通：無料修正2回まで、超過時は1回につき+5,000ウォン）",
         type_a_feat1: "字幕 + シンプルなエフェクト",
         type_a_days: "作業期間：<strong>5日</strong>",
         type_b_feat1: "シンプルなカメラワーク + 演出追加",
@@ -2907,7 +3291,7 @@
         btn_calc_type: "このタイプで見積もり計算 →",
         btn_select_copy: "本家再現を選択する →",
         calc_title: "見積もり計算機",
-        calc_desc: "ご希望の制作タイプと映像の長さを選択すると、予想見積もりが自動で計算されます。",
+        calc_desc: "ご希望の制作タイプと音源の長さを選択すると、予想見積もりが自動で計算されます。",
         calc_step1: "1. 制作タイプ",
         calc_opt_a: "40,000ウォン · 作業 5日",
         calc_opt_b: "150,000 or 200,000ウォン · 作業 14日",
@@ -2918,12 +3302,14 @@
         hc_group: '合唱 <span class="hc-group-sub">(3~4名)</span>',
         hc_over4: "4名超過",
         hc_extra_label: "総参加人数（5名 ~ 最大15名）",
-        calc_dur_step2: "2. 映像の長さ（基本4分 / 超過時は30秒単位で追加）",
-        calc_dur_step3: "3. 映像の長さ（基本4分 / 超過時は30秒単位で追加）",
+        calc_dur_step2: "2. 音源の長さ（基本4分以下 / 超過時は30秒単位で追加）",
+        calc_dur_step3: "3. 音源の長さ（基本4分以下 / 超過時は30秒単位で追加）",
+        duration_basis_note: "※ 音源の長さによる追加料金は、編集映像の長さではなく原曲音源の長さを基準に算定されます。",
+        duration_4min_under: "4分以下",
         res_label_type: "選択制作タイプ",
-        res_label_base: "基本料金（4分基準）",
+        res_label_base: "基本料金（4分以下基準）",
         res_label_member: "合唱人数追加料金",
-        res_label_duration: "映像の長さ / 追加料金",
+        res_label_duration: "音源の長さ / 追加料金",
         res_label_days: "予想作業期間",
         res_label_revisions: "無料修正回数",
         res_val_revisions: "2回",
@@ -2934,9 +3320,9 @@
         notice_warning: "お読みにならずに発生した問題については責任を負いかねます",
         notice_1: "すべての制作物の著作権は制作者 <strong>Hyun</strong> に帰属します！",
         notice_2: "制作物はポートフォリオおよびSNS広報用として公開される場合があります！（非公開をご希望の場合は事前にお伝えください！）",
-        notice_3: "作業開始後の自己都合による返金はいたしかねます！",
-        notice_4: "作業期間は<strong>ご入金完了日の翌日</strong>からカウントされます！<br>（ただし、イラストや音源などの作業素材の提出が遅れた場合、スケジュールが調整されることがあります。）",
-        notice_5: "イラストは必ず<strong>背景透過PNG</strong>または<strong>パーツ分けが完了したPSDファイル</strong>でお送りください！",
+        notice_3: "作業期間は<strong>ご入金完了日の翌日</strong>からカウントされます！<br>（ただし、イラストや音源などの作業素材の提出が遅れた場合、スケジュールが調整されることがあります。）",
+        notice_4: "作業開始後の自己都合による返金はいたしかねます！",
+        notice_5: "イラストは必ず背景透過PNG、Live 2Dの場合はパーツ分けが完了したPSDファイルでお送りください！",
         notice_6: "無料修正は<strong>2回</strong>まで提供され、超過時は1回につき<strong>5,000ウォン</strong>の追加料金が発生します！<br>（ただし、字幕の誤字など制作者側のミスによる修正は回数に含まれません！）",
         apply_title: "依頼フォーム",
         apply_desc: "以下の項目をご記入のうえ、コピーボタンを押してメールにてお送りください。",
@@ -2951,7 +3337,7 @@
         form_ph_1: "活動名をご入力ください。",
         form_label_2: "2. 原曲URL（YouTubeリンク）",
         form_label_3: "3. 制作タイプ",
-        form_label_4: "4. 映像の長さ（基本4分 / 超過時は30秒単位で追加）",
+        form_label_4: "4. 音源の長さ（基本4分以下 / 超過時は30秒単位で追加）",
         form_label_5: "5. 人数",
         form_sum_price: "予想見積もり：",
         form_sum_days: "作業期間：",
@@ -2964,6 +3350,7 @@
         form_ph_9: "映像のクレジットに記載する制作者様の活動名をご自由にご記入ください。\n例）Vocal: OOO / Mix: OOO / Illust: OOO / Movie: Hyun",
         btn_copy_submit: "依頼フォームをコピーする",
         btn_reset_form: "リセット",
+        closing_thanks: "ありがとうございます。心を込めて制作いたします！",
         modal_title: "ポートフォリオ映像",
         modal_yt_link: "YouTubeを新しいタブで開く ↗",
         toast_form_copied: "依頼フォームをコピーしました！",
@@ -2971,6 +3358,7 @@
         toast_calc_applied: "見積もり計算機の選択値がフォームに反映されました！",
         toast_form_reset: "依頼フォームがリセットされました。",
         toast_copy_fail: "コピーに失敗しました。手動でコピーしてください。",
+        toast_sns_empty: "SNSリンクはまだ登録されていません。",
         unit_won: "ウォン",
         unit_min: "分",
         unit_sec: "秒",
@@ -2990,7 +3378,7 @@
         f_channel: "チャンネル活動名",
         f_song: "原曲URL",
         f_type: "制作タイプ",
-        f_duration: "映像の長さ",
+        f_duration: "音源の長さ",
         f_members: "人数",
         f_price: "予想見積もり",
         f_days: "作業期間",
@@ -3176,6 +3564,9 @@
     }
 
     function formatTimeLabel(totalSec) {
+      if (totalSec <= 240) {
+        return t("duration_4min_under");
+      }
       const m = Math.floor(totalSec / 60);
       const s = totalSec % 60;
       return `${m}${t("unit_min")} ${String(s).padStart(2, "0")}${t("unit_sec")}`;
@@ -3185,9 +3576,9 @@
        1. 포트폴리오 렌더링 & 필터링
        ========================================================================== */
     const TYPE_BADGE_MAP = {
-      TYPE_A: { label: "TYPE A", cls: "badge-type-a" },
-      TYPE_B: { label: "TYPE B", cls: "badge-type-b" },
-      FULL: { label: "FULL QUALITY", cls: "badge-full" },
+      TYPE_A: { label: "Simple", cls: "badge-type-a" },
+      TYPE_B: { label: "Standard", cls: "badge-type-b" },
+      FULL: { label: "Premium", cls: "badge-full" },
       COPY: { label: "원본 카피", cls: "badge-copy" }
     };
 
@@ -3235,14 +3626,47 @@
 
     function setupPortfolioFilters() {
       const btns = document.querySelectorAll("#portfolioFilterGroup .filter-btn");
+      const allBtn = document.querySelector('#portfolioFilterGroup .filter-btn[data-filter="ALL"]');
+
       btns.forEach(btn => {
         btn.addEventListener("click", () => {
-          btns.forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentFilter = btn.getAttribute("data-filter");
+          const clickedFilter = btn.getAttribute("data-filter");
+
+          // 이미 선택된 특정 타입 버튼을 다시 클릭한 경우 선택 해제 -> 전체 보기 복귀
+          if (clickedFilter !== "ALL" && currentFilter === clickedFilter) {
+            btns.forEach(b => b.classList.remove("active"));
+            if (allBtn) allBtn.classList.add("active");
+            currentFilter = "ALL";
+          } else {
+            btns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = clickedFilter;
+          }
+
           renderPortfolio();
         });
       });
+    }
+
+    /* ==========================================================================
+       커스텀 드롭다운 유틸리티 (열릴 때 선택된 항목 위치로 스크롤 이동)
+       ========================================================================== */
+    function closeAllDropdowns(exceptDropdown) {
+      document.querySelectorAll(".custom-dropdown.open").forEach(dd => {
+        if (dd !== exceptDropdown) {
+          dd.classList.remove("open");
+        }
+      });
+    }
+
+    function scrollDropdownToSelected(menu) {
+      if (!menu) return;
+      const selectedItem = menu.querySelector(".dropdown-item.selected");
+      if (!selectedItem) return;
+
+      // 선택된 항목이 메뉴 상단에 자연스럽게 보이도록 스크롤 위치 조정
+      const targetTop = selectedItem.offsetTop - menu.offsetTop;
+      menu.scrollTop = Math.max(0, targetTop);
     }
 
     /* ==========================================================================
@@ -3284,7 +3708,7 @@
       if (!menu || !dropdown || !trigger) return;
 
       let html = "";
-      for (let sec = 60; sec <= 600; sec += 30) {
+      for (let sec = 240; sec <= 600; sec += 30) {
         const label = formatTimeLabel(sec);
         const isBase = sec <= 240;
         const extraUnits = isBase ? 0 : Math.ceil((sec - 240) / 30);
@@ -3302,28 +3726,27 @@
 
       trigger.addEventListener("click", (e) => {
         e.stopPropagation();
+        closeAllDropdowns(dropdown);
+        const isOpening = !dropdown.classList.contains("open");
         dropdown.classList.toggle("open");
-      });
-
-      menu.querySelectorAll(".dropdown-item").forEach(item => {
-        item.addEventListener("click", () => {
-          const sec = parseInt(item.getAttribute("data-sec"), 10);
-          calcState.durationSec = sec;
-
-          menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
-          item.classList.add("selected");
-
-          document.getElementById("selectedDurationText").textContent = formatTimeLabel(sec);
-
-          dropdown.classList.remove("open");
-          calculateEstimate();
-        });
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!dropdown.contains(e.target)) {
-          dropdown.classList.remove("open");
+        if (isOpening) {
+          scrollDropdownToSelected(menu);
         }
+      });
+
+      menu.addEventListener("click", (e) => {
+        const item = e.target.closest(".dropdown-item");
+        if (!item) return;
+        e.stopPropagation();
+
+        calcState.durationSec = parseInt(item.getAttribute("data-sec"), 10);
+        const selText = document.getElementById("selectedDurationText");
+        if (selText) selText.textContent = formatTimeLabel(calcState.durationSec);
+
+        menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+        item.classList.add("selected");
+        dropdown.classList.remove("open");
+        calculateEstimate();
       });
     }
 
@@ -3347,28 +3770,27 @@
 
       trigger.addEventListener("click", (e) => {
         e.stopPropagation();
+        closeAllDropdowns(dropdown);
+        const isOpening = !dropdown.classList.contains("open");
         dropdown.classList.toggle("open");
-      });
-
-      menu.querySelectorAll(".dropdown-item").forEach(item => {
-        item.addEventListener("click", () => {
-          const count = parseInt(item.getAttribute("data-count"), 10);
-          calcState.memberCount = count;
-
-          menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
-          item.classList.add("selected");
-
-          document.getElementById("selectedMemberCountText").textContent = `${count}${t("unit_person")}`;
-
-          dropdown.classList.remove("open");
-          calculateEstimate();
-        });
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!dropdown.contains(e.target)) {
-          dropdown.classList.remove("open");
+        if (isOpening) {
+          scrollDropdownToSelected(menu);
         }
+      });
+
+      menu.addEventListener("click", (e) => {
+        const item = e.target.closest(".dropdown-item");
+        if (!item) return;
+        e.stopPropagation();
+
+        calcState.memberCount = parseInt(item.getAttribute("data-count"), 10);
+        const selText = document.getElementById("selectedMemberCountText");
+        if (selText) selText.textContent = `${calcState.memberCount}${t("unit_person")}`;
+
+        menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+        item.classList.add("selected");
+        dropdown.classList.remove("open");
+        calculateEstimate();
       });
     }
 
@@ -3398,160 +3820,165 @@
       const headcountBox = document.getElementById("headcountBox");
       const extraMembersWrap = document.getElementById("extraMembersWrap");
       const durationStepLabel = document.getElementById("durationStepLabel");
-      const memberExtraRow = document.getElementById("resMemberExtraRow");
+      const resTypeName = document.getElementById("resTypeName");
+      const resBasePrice = document.getElementById("resBasePrice");
+      const resMemberExtraRow = document.getElementById("resMemberExtraRow");
+      const resMemberExtraPrice = document.getElementById("resMemberExtraPrice");
+      const resExtraPrice = document.getElementById("resExtraPrice");
+      const resDurationDays = document.getElementById("resDurationDays");
+      const resTotalPrice = document.getElementById("resTotalPrice");
+      const syncStatusText = document.getElementById("syncStatusText");
 
-      const showHeadcount = (calcState.type === "TYPE_B" || calcState.type === "FULL" || calcState.type === "COPY");
-      headcountBox.style.display = showHeadcount ? "block" : "none";
-      extraMembersWrap.style.display = (showHeadcount && calcState.headcount === "OVER_4") ? "block" : "none";
+      const extraTimeUnits = calcState.durationSec > 240
+        ? Math.ceil((calcState.durationSec - 240) / 30)
+        : 0;
+      const timeLabel = formatTimeLabel(calcState.durationSec);
 
-      durationStepLabel.textContent = showHeadcount
-        ? t("calc_dur_step3")
-        : t("calc_dur_step2");
-
-      const timeStr = formatTimeLabel(calcState.durationSec);
-      const extraTimeUnits = calcState.durationSec > 240 ? Math.ceil((calcState.durationSec - 240) / 30) : 0;
-
-      let typeDisplay = "";
-      let basePrice = 0;
-      let extraTimePerUnit = 0;
-      let extraMemberTotal = 0;
+      let typeDisplayName = "Simple";
+      let formOptionValue = "Simple";
+      let basePriceText = "";
+      let extraTimeText = "";
       let daysText = "";
-      let formOptionValue = "";
+      let totalPriceText = "";
 
       if (calcState.type === "TYPE_A") {
-        typeDisplay = "TYPE A";
-        basePrice = 40000;
-        extraTimePerUnit = 5000;
+        if (headcountBox) headcountBox.style.display = "none";
+        if (resMemberExtraRow) resMemberExtraRow.style.display = "none";
+        if (durationStepLabel) durationStepLabel.textContent = t("calc_dur_step2");
+
+        const base = 40000;
+        const extraTime = extraTimeUnits * 5000;
+        const total = base + extraTime;
+
+        typeDisplayName = "Simple";
+        formOptionValue = "Simple";
+        basePriceText = formatKRW(base);
+        extraTimeText = `${timeLabel} (+${formatKRW(extraTime)})`;
         daysText = `5${t("unit_days")}`;
-        formOptionValue = "TYPE A";
-        memberExtraRow.style.display = "none";
-      } else if (calcState.type === "TYPE_B") {
-        extraTimePerUnit = 10000;
-        daysText = `14${t("unit_days")}`;
-        formOptionValue = "TYPE B";
-        if (calcState.headcount === "SOLO_DUET") {
-          typeDisplay = `TYPE B (${t("hc_solo_label")})`;
-          basePrice = 150000;
-          memberExtraRow.style.display = "none";
-        } else if (calcState.headcount === "GROUP") {
-          typeDisplay = `TYPE B (${t("hc_group_label")})`;
-          basePrice = 200000;
-          memberExtraRow.style.display = "none";
-        } else {
-          const extraPeople = calcState.memberCount - 4;
-          typeDisplay = `TYPE B (${t("hc_group_label")} · ${calcState.memberCount}${t("unit_person")})`;
-          basePrice = 200000;
-          extraMemberTotal = extraPeople * 10000;
-          memberExtraRow.style.display = "flex";
-          document.getElementById("resMemberExtraPrice").textContent = `${calcState.memberCount}${t("unit_person")} (+${formatKRW(extraMemberTotal)})`;
-        }
-      } else if (calcState.type === "FULL") {
-        extraTimePerUnit = 20000;
-        daysText = `30${t("unit_days")}`;
-        formOptionValue = "FULL QUALITY";
-        if (calcState.headcount === "SOLO_DUET") {
-          typeDisplay = `FULL QUALITY (${t("hc_solo_label")})`;
-          basePrice = 225000;
-          memberExtraRow.style.display = "none";
-        } else if (calcState.headcount === "GROUP") {
-          typeDisplay = `FULL QUALITY (${t("hc_group_label")})`;
-          basePrice = 300000;
-          memberExtraRow.style.display = "none";
-        } else {
-          const extraPeople = calcState.memberCount - 4;
-          typeDisplay = `FULL QUALITY (${t("hc_group_label")} · ${calcState.memberCount}${t("unit_person")})`;
-          basePrice = 300000;
-          extraMemberTotal = extraPeople * 20000;
-          memberExtraRow.style.display = "flex";
-          document.getElementById("resMemberExtraPrice").textContent = `${calcState.memberCount}${t("unit_person")} (+${formatKRW(extraMemberTotal)})`;
-        }
-      } else if (calcState.type === "COPY") {
-        daysText = t("consult_days");
-        formOptionValue = "원본 카피";
-        memberExtraRow.style.display = "none";
-        const copyLabel = t("type_copy_badge");
-        if (calcState.headcount === "SOLO_DUET") {
-          typeDisplay = `${copyLabel} (${t("hc_solo_label")})`;
-        } else if (calcState.headcount === "GROUP") {
-          typeDisplay = `${copyLabel} (${t("hc_group_label")})`;
-        } else {
-          typeDisplay = `${copyLabel} (${t("hc_group_label")} · ${calcState.memberCount}${t("unit_person")})`;
-        }
-      }
+        totalPriceText = formatKRW(total);
+      } else if (calcState.type === "TYPE_B" || calcState.type === "FULL") {
+        if (headcountBox) headcountBox.style.display = "block";
+        if (durationStepLabel) durationStepLabel.textContent = t("calc_dur_step3");
 
-      document.getElementById("resTypeName").textContent = typeDisplay;
-      document.getElementById("resDurationDays").textContent = daysText;
+        const isFull = calcState.type === "FULL";
+        const isSoloDuet = calcState.headcount === "SOLO_DUET";
+        const isOver4 = calcState.headcount === "OVER_4";
 
-      if (calcState.type === "COPY") {
-        document.getElementById("resBasePrice").textContent = t("inquiry_text");
-        document.getElementById("resExtraPrice").textContent = `${timeStr} (${t("separate_calc")})`;
-        document.getElementById("resTotalPrice").textContent = t("inquiry_text");
-        document.getElementById("syncStatusText").textContent = `${typeDisplay} / ${timeStr} (${t("inquiry_text")})`;
+        if (extraMembersWrap) {
+          extraMembersWrap.style.display = isOver4 ? "block" : "none";
+        }
+
+        const base = isFull
+          ? (isSoloDuet ? 225000 : 300000)
+          : (isSoloDuet ? 150000 : 200000);
+
+        const perPersonFee = isFull ? 20000 : 10000;
+        const extraMemberFee = isOver4 ? (calcState.memberCount - 4) * perPersonFee : 0;
+
+        if (isOver4) {
+          if (resMemberExtraRow) resMemberExtraRow.style.display = "flex";
+          if (resMemberExtraPrice) {
+            resMemberExtraPrice.textContent = `${calcState.memberCount}${t("unit_person")} (+${formatKRW(extraMemberFee)})`;
+          }
+        } else {
+          if (resMemberExtraRow) resMemberExtraRow.style.display = "none";
+        }
+
+        const unitTimeFee = isFull ? 20000 : 10000;
+        const extraTime = extraTimeUnits * unitTimeFee;
+        const total = base + extraMemberFee + extraTime;
+
+        let hcSuffix = t("hc_solo_label");
+        if (calcState.headcount === "GROUP") hcSuffix = t("hc_group_34");
+        if (isOver4) hcSuffix = `${t("hc_over4_prefix")} ${calcState.memberCount}${t("unit_person")}`;
+
+        typeDisplayName = isFull ? `Premium (${hcSuffix})` : `Standard (${hcSuffix})`;
+        formOptionValue = isFull ? "Premium" : "Standard";
+        basePriceText = formatKRW(base);
+        extraTimeText = `${timeLabel} (+${formatKRW(extraTime)})`;
+        daysText = isFull ? `30${t("unit_days")}` : `14${t("unit_days")}`;
+        totalPriceText = formatKRW(total);
       } else {
-        const extraTimeTotal = extraTimeUnits * extraTimePerUnit;
-        const grandTotal = basePrice + extraMemberTotal + extraTimeTotal;
+        if (headcountBox) headcountBox.style.display = "none";
+        if (resMemberExtraRow) resMemberExtraRow.style.display = "none";
+        if (durationStepLabel) durationStepLabel.textContent = t("calc_dur_step2");
 
-        document.getElementById("resBasePrice").textContent = formatKRW(basePrice);
-        document.getElementById("resExtraPrice").textContent = `${timeStr} (+${formatKRW(extraTimeTotal)})`;
-        document.getElementById("resTotalPrice").textContent = formatKRW(grandTotal);
-        document.getElementById("syncStatusText").textContent = `${typeDisplay} / ${timeStr} (${t("est_prefix")}${formatKRW(grandTotal)})`;
+        typeDisplayName = t("type_copy_badge");
+        formOptionValue = "원본 카피";
+        basePriceText = t("inquiry_text");
+        extraTimeText = `${timeLabel} (${t("separate_calc")})`;
+        daysText = t("consult_days");
+        totalPriceText = t("inquiry_text");
       }
 
-      return { formOptionValue, typeDisplay, timeStr };
+      if (resTypeName) resTypeName.textContent = typeDisplayName;
+      if (resBasePrice) resBasePrice.textContent = basePriceText;
+      if (resExtraPrice) resExtraPrice.textContent = extraTimeText;
+      if (resDurationDays) resDurationDays.textContent = daysText;
+      if (resTotalPrice) resTotalPrice.textContent = totalPriceText;
+      if (syncStatusText) {
+        syncStatusText.textContent = `${typeDisplayName} / ${timeLabel} (${t("est_prefix")}${totalPriceText})`;
+      }
+
+      return { formOptionValue };
     }
 
-    function selectTypeAndScroll(typeKey) {
-      calcState.type = typeKey;
-      const typeBtns = document.querySelectorAll("#calcTypeGrid .type-option-btn");
-      typeBtns.forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-type") === typeKey);
+    function selectTypeAndScroll(typeCode) {
+      calcState.type = typeCode;
+      document.querySelectorAll("#calcTypeGrid .type-option-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-type") === typeCode);
       });
       calculateEstimate();
       const calcEl = document.getElementById("calculator");
       if (calcEl) calcEl.scrollIntoView({ behavior: "smooth" });
     }
 
+    function handlePriceCardKeydown(event, typeCode) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectTypeAndScroll(typeCode);
+      }
+    }
+
     /* ==========================================================================
-       4. 신청양식 연동 & 클립보드 복사 / Gmail 발송
+       4. 신청 양식 & 클립보드 복사 로직
        ========================================================================== */
-    let formSelectedType = "TYPE A";
-    let formDurationSec = 240;           // 기본 4분 = 240초
-    let formHeadcountMode = "SOLO_DUET"; // SOLO_DUET | GROUP | OVER_4
-    let formMemberCount = 5;             // 4인 초과 선택 시 5 ~ 15인
+    let formSelectedType = "Simple";
+    let formDurationSec = 240;
+    let formHeadcountMode = "SOLO_DUET";
+    let formMemberCount = 5;
 
     function initFormOptions() {
-      const typeMenu = document.getElementById("formTypeMenu");
       const typeDropdown = document.getElementById("formTypeDropdown");
       const typeTrigger = document.getElementById("formTypeTrigger");
+      const typeMenu = document.getElementById("formTypeMenu");
 
-      if (typeMenu && typeDropdown && typeTrigger) {
+      if (typeDropdown && typeTrigger && typeMenu) {
         typeTrigger.addEventListener("click", (e) => {
           e.stopPropagation();
+          closeAllDropdowns(typeDropdown);
+          const isOpening = !typeDropdown.classList.contains("open");
           typeDropdown.classList.toggle("open");
-        });
-
-        typeMenu.querySelectorAll(".dropdown-item").forEach(item => {
-          item.addEventListener("click", () => {
-            const typeVal = item.getAttribute("data-type") || "TYPE A";
-            formSelectedType = typeVal;
-
-            typeMenu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
-            item.classList.add("selected");
-
-            const typeTextEl = document.getElementById("formSelectedTypeText");
-            if (typeTextEl) {
-              typeTextEl.textContent = typeVal === "원본 카피" ? t("type_copy_badge") : typeVal;
-            }
-
-            typeDropdown.classList.remove("open");
-            updateFormEstimateUI();
-          });
-        });
-
-        document.addEventListener("click", (e) => {
-          if (!typeDropdown.contains(e.target)) {
-            typeDropdown.classList.remove("open");
+          if (isOpening) {
+            scrollDropdownToSelected(typeMenu);
           }
+        });
+
+        typeMenu.addEventListener("click", (e) => {
+          const item = e.target.closest(".dropdown-item");
+          if (!item) return;
+          e.stopPropagation();
+
+          formSelectedType = item.getAttribute("data-type");
+          const typeTextEl = document.getElementById("formSelectedTypeText");
+          if (typeTextEl) {
+            typeTextEl.textContent = formSelectedType === "원본 카피" ? t("type_copy_badge") : formSelectedType;
+          }
+
+          typeMenu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+          item.classList.add("selected");
+          typeDropdown.classList.remove("open");
+          updateFormEstimateUI();
         });
       }
 
@@ -3560,50 +3987,46 @@
       const durTrigger = document.getElementById("formDurationTrigger");
 
       if (durMenu && durDropdown && durTrigger) {
-        let durHtml = "";
-        for (let sec = 60; sec <= 600; sec += 30) {
+        let html = "";
+        for (let sec = 240; sec <= 600; sec += 30) {
           const label = formatTimeLabel(sec);
           const isBase = sec <= 240;
           const extraUnits = isBase ? 0 : Math.ceil((sec - 240) / 30);
           const tagText = isBase ? t("tag_base_fee") : `+${extraUnits * 30}${t("tag_over_sec")}`;
           const selectedClass = sec === formDurationSec ? "selected" : "";
 
-          durHtml += `
+          html += `
             <div class="dropdown-item ${selectedClass}" data-sec="${sec}">
               <span>${label}</span>
               <span class="extra-tag">${tagText}</span>
             </div>
           `;
         }
-        durMenu.innerHTML = durHtml;
+        durMenu.innerHTML = html;
 
         durTrigger.addEventListener("click", (e) => {
           e.stopPropagation();
+          closeAllDropdowns(durDropdown);
+          const isOpening = !durDropdown.classList.contains("open");
           durDropdown.classList.toggle("open");
-        });
-
-        durMenu.querySelectorAll(".dropdown-item").forEach(item => {
-          item.addEventListener("click", () => {
-            const sec = parseInt(item.getAttribute("data-sec"), 10);
-            formDurationSec = sec;
-
-            durMenu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
-            item.classList.add("selected");
-
-            const durTextEl = document.getElementById("formSelectedDurationText");
-            if (durTextEl) {
-              durTextEl.textContent = formatTimeLabel(sec);
-            }
-
-            durDropdown.classList.remove("open");
-            updateFormEstimateUI();
-          });
-        });
-
-        document.addEventListener("click", (e) => {
-          if (!durDropdown.contains(e.target)) {
-            durDropdown.classList.remove("open");
+          if (isOpening) {
+            scrollDropdownToSelected(durMenu);
           }
+        });
+
+        durMenu.addEventListener("click", (e) => {
+          const item = e.target.closest(".dropdown-item");
+          if (!item) return;
+          e.stopPropagation();
+
+          formDurationSec = parseInt(item.getAttribute("data-sec"), 10);
+          const durTextEl = document.getElementById("formSelectedDurationText");
+          if (durTextEl) durTextEl.textContent = formatTimeLabel(formDurationSec);
+
+          durMenu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+          item.classList.add("selected");
+          durDropdown.classList.remove("open");
+          updateFormEstimateUI();
         });
       }
 
@@ -3612,42 +4035,40 @@
       const trigger = document.getElementById("formMemberCountTrigger");
 
       if (menu && dropdown && trigger) {
-        let memHtml = "";
+        let html = "";
         for (let count = 5; count <= 15; count++) {
           const selectedClass = count === formMemberCount ? "selected" : "";
-          memHtml += `
+          html += `
             <div class="dropdown-item ${selectedClass}" data-count="${count}">
               <span>${count}${t("unit_person")}</span>
             </div>
           `;
         }
-        menu.innerHTML = memHtml;
+        menu.innerHTML = html;
 
         trigger.addEventListener("click", (e) => {
           e.stopPropagation();
+          closeAllDropdowns(dropdown);
+          const isOpening = !dropdown.classList.contains("open");
           dropdown.classList.toggle("open");
-        });
-
-        menu.querySelectorAll(".dropdown-item").forEach(item => {
-          item.addEventListener("click", () => {
-            const count = parseInt(item.getAttribute("data-count"), 10);
-            formMemberCount = count;
-
-            menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
-            item.classList.add("selected");
-
-            const labelEl = document.getElementById("formSelectedMemberCountText");
-            if (labelEl) labelEl.textContent = `${count}${t("unit_person")}`;
-
-            dropdown.classList.remove("open");
-            updateFormEstimateUI();
-          });
-        });
-
-        document.addEventListener("click", (e) => {
-          if (!dropdown.contains(e.target)) {
-            dropdown.classList.remove("open");
+          if (isOpening) {
+            scrollDropdownToSelected(menu);
           }
+        });
+
+        menu.addEventListener("click", (e) => {
+          const item = e.target.closest(".dropdown-item");
+          if (!item) return;
+          e.stopPropagation();
+
+          formMemberCount = parseInt(item.getAttribute("data-count"), 10);
+          const memTextEl = document.getElementById("formSelectedMemberCountText");
+          if (memTextEl) memTextEl.textContent = `${formMemberCount}${t("unit_person")}`;
+
+          menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+          item.classList.add("selected");
+          dropdown.classList.remove("open");
+          updateFormEstimateUI();
         });
       }
 
@@ -3669,37 +4090,45 @@
           selectedLanguage = btn.getAttribute("data-lang") || "한국어";
         });
       });
+
+      document.addEventListener("click", () => {
+        closeAllDropdowns(null);
+      });
     }
 
     function getFormEstimateDetails() {
-      const selectedType = formSelectedType || "TYPE A";
+      const selectedType = formSelectedType || "Simple";
       const displayType = selectedType === "원본 카피" ? t("type_copy_badge") : selectedType;
       const durationSec = formDurationSec;
       const durationText = formatTimeLabel(durationSec);
       const extraTimeUnits = durationSec > 240 ? Math.ceil((durationSec - 240) / 30) : 0;
       const over4Count = formMemberCount;
+      const usesHeadcount = selectedType === "Standard" || selectedType === "Premium";
 
-      let memberLabel = t("hc_solo_label");
-      if (formHeadcountMode === "GROUP") {
-        memberLabel = t("hc_group_34");
-      } else if (formHeadcountMode === "OVER_4") {
-        memberLabel = `${t("hc_over4_prefix")} (${over4Count}${t("unit_person")})`;
+      let memberLabel = "";
+      if (usesHeadcount) {
+        memberLabel = t("hc_solo_label");
+        if (formHeadcountMode === "GROUP") {
+          memberLabel = t("hc_group_34");
+        } else if (formHeadcountMode === "OVER_4") {
+          memberLabel = `${t("hc_over4_prefix")} (${over4Count}${t("unit_person")})`;
+        }
       }
 
       let priceText = "";
       let daysText = "";
 
-      if (selectedType === "TYPE A") {
+      if (selectedType === "Simple") {
         const total = 40000 + extraTimeUnits * 5000;
         priceText = formatKRW(total);
         daysText = `5${t("unit_days")}`;
-      } else if (selectedType === "TYPE B") {
+      } else if (selectedType === "Standard") {
         const base = formHeadcountMode === "SOLO_DUET" ? 150000 : 200000;
         const memberExtra = formHeadcountMode === "OVER_4" ? (over4Count - 4) * 10000 : 0;
         const total = base + memberExtra + extraTimeUnits * 10000;
         priceText = formatKRW(total);
         daysText = `14${t("unit_days")}`;
-      } else if (selectedType === "FULL QUALITY") {
+      } else if (selectedType === "Premium") {
         const base = formHeadcountMode === "SOLO_DUET" ? 225000 : 300000;
         const memberExtra = formHeadcountMode === "OVER_4" ? (over4Count - 4) * 20000 : 0;
         const total = base + memberExtra + extraTimeUnits * 20000;
@@ -3712,6 +4141,7 @@
 
       return {
         type: displayType,
+        usesHeadcount,
         durationSec,
         durationText,
         memberLabel,
@@ -3721,13 +4151,17 @@
     }
 
     function updateFormEstimateUI() {
-      const { price, days } = getFormEstimateDetails();
+      const { usesHeadcount, price, days } = getFormEstimateDetails();
+      const headcountGroup = document.getElementById("formHeadcountGroup");
       const extraMembersWrap = document.getElementById("formExtraMembersWrap");
       const priceEl = document.getElementById("formSummaryPrice");
       const daysEl = document.getElementById("formSummaryDays");
 
+      if (headcountGroup) {
+        headcountGroup.style.display = usesHeadcount ? "block" : "none";
+      }
       if (extraMembersWrap) {
-        extraMembersWrap.style.display = formHeadcountMode === "OVER_4" ? "block" : "none";
+        extraMembersWrap.style.display = (usesHeadcount && formHeadcountMode === "OVER_4") ? "block" : "none";
       }
       if (priceEl) priceEl.textContent = price;
       if (daysEl) daysEl.textContent = days;
@@ -3783,23 +4217,31 @@
       const songUrl = (document.getElementById("inputSongUrl")?.value || "").trim();
       const refText = (document.getElementById("inputRef")?.value || "").trim();
       const lineupText = (document.getElementById("inputLineup")?.value || "").trim();
-      const { type, durationText, memberLabel, price, days } = getFormEstimateDetails();
+      const { type, usesHeadcount, durationText, memberLabel, price, days } = getFormEstimateDetails();
       const langDisplay = selectedLanguage === "일본어" ? t("lang_ja") : t("lang_ko");
 
-      return [
+      const lines = [
         t("form_header"),
         "",
         `${t("f_channel")} : ${channel}`,
         `${t("f_song")} : ${songUrl}`,
         `${t("f_type")} : ${type}`,
-        `${t("f_duration")} : ${durationText}`,
-        `${t("f_members")} : ${memberLabel}`,
+        `${t("f_duration")} : ${durationText}`
+      ];
+
+      if (usesHeadcount) {
+        lines.push(`${t("f_members")} : ${memberLabel}`);
+      }
+
+      lines.push(
         `${t("f_price")} : ${price}`,
         `${t("f_days")} : ${days}`,
         `${t("f_ref")} : ${refText}`,
         `${t("f_lang")} : ${langDisplay}`,
         `${t("f_lineup")} : ${lineupText ? "\n" + lineupText : ""}`
-      ].join("\n");
+      );
+
+      return lines.join("\n");
     }
 
     function openGmailWithForm() {
@@ -3869,11 +4311,11 @@
       if (refEl) refEl.value = "";
       if (lineupEl) lineupEl.value = "";
 
-      formSelectedType = "TYPE A";
+      formSelectedType = "Simple";
       const formTypeTextEl = document.getElementById("formSelectedTypeText");
-      if (formTypeTextEl) formTypeTextEl.textContent = "TYPE A";
+      if (formTypeTextEl) formTypeTextEl.textContent = "Simple";
       document.querySelectorAll("#formTypeMenu .dropdown-item").forEach(item => {
-        item.classList.toggle("selected", item.getAttribute("data-type") === "TYPE A");
+        item.classList.toggle("selected", item.getAttribute("data-type") === "Simple");
       });
 
       formDurationSec = 240;
@@ -4034,7 +4476,93 @@
       updateActiveNav();
     }
 
+    function initSnsLinks() {
+      const ytEl = document.getElementById("snsYoutubeLink");
+      const xEl = document.getElementById("snsXLink");
+
+      if (ytEl) {
+        const ytUrl = (SNS_CONFIG.YOUTUBE_URL || "").trim();
+        ytEl.setAttribute("href", ytUrl || "#");
+        if (ytUrl) {
+          ytEl.setAttribute("target", "_blank");
+          ytEl.setAttribute("rel", "noopener noreferrer");
+        }
+      }
+
+      if (xEl) {
+        const xUrl = (SNS_CONFIG.X_URL || "").trim();
+        xEl.setAttribute("href", xUrl || "#");
+        if (xUrl) {
+          xEl.setAttribute("target", "_blank");
+          xEl.setAttribute("rel", "noopener noreferrer");
+        }
+      }
+    }
+
+    function handleSnsClick(event, platform) {
+      const rawUrl = platform === "YOUTUBE" ? SNS_CONFIG.YOUTUBE_URL : SNS_CONFIG.X_URL;
+      const targetUrl = (rawUrl || "").trim();
+      if (!targetUrl) {
+        event.preventDefault();
+        showToast(t("toast_sns_empty"));
+      }
+    }
+
+    function initSectionFadeIn() {
+      const sections = document.querySelectorAll(".fade-section");
+      if (!sections.length) return;
+
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced || !("IntersectionObserver" in window)) {
+        sections.forEach(sec => sec.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: "0px 0px -24px 0px"
+      });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    function initIntroLoader() {
+      const loader = document.getElementById("introLoader");
+      if (!loader) return;
+
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        loader.remove();
+        return;
+      }
+
+      let isDismissed = false;
+      const dismissLoader = () => {
+        if (isDismissed) return;
+        isDismissed = true;
+        loader.classList.add("is-hidden");
+        setTimeout(() => {
+          if (loader.parentNode) loader.remove();
+        }, 800);
+      };
+
+      // 기본 2.35초 로딩 바 완료 후 부드럽게 페이드 아웃
+      setTimeout(dismissLoader, 2350);
+      // 어떤 경우에도 3.2초 이내에는 반드시 열리도록 안전장치
+      setTimeout(dismissLoader, 3200);
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+      initIntroLoader();
+      initSnsLinks();
+      initSectionFadeIn();
       initIntroSlider();
       initNavigation();
       renderPortfolio();
