@@ -9,21 +9,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       1. 컬러 팔레트 & 디자인 토큰 (Light / Ivory & Navy-Blue Theme)
+       1. 컬러 팔레트 & 디자인 토큰 (Dark Monochrome / Soft Off-White Theme)
        ========================================================================== */
     :root {
-      --bg-base: #F2F2ED;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #E7E7E0;
-      --accent-blue: #118AB2;
-      --accent-blue-hover: #0E7394;
-      --accent-navy: #464B71;
-      --accent-mint: #7CD5C7;
-      --accent-mint-soft: rgba(124, 213, 199, 0.22);
-      --text-primary: #222638;
-      --text-secondary: #5A5F7D;
-      --text-muted: #7C819D;
-      --border-color: #DCDCD4;
+      --bg-base: #0B0B0D;
+      --bg-card: #141418;
+      --bg-subtle: #1F1F25;
+      --accent-blue: #E2E2E7;
+      --accent-blue-hover: #CFCFD6;
+      --accent-navy: #E5E5EA;
+      --accent-mint: #E2E2E7;
+      --accent-mint-soft: rgba(226, 226, 231, 0.12);
+      --text-primary: #DFDFE5;
+      --text-secondary: #9E9EA8;
+      --text-muted: #71717A;
+      --border-color: #27272E;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -43,11 +43,11 @@
       right: 0;
       width: 100%;
       z-index: 1000;
-      background-color: rgba(242, 242, 237, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background-color: rgba(11, 11, 13, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-color);
-      box-shadow: 0 2px 10px rgba(70, 75, 113, 0.06);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
       transition: transform 0.12s ease-out;
     }
 
@@ -200,13 +200,13 @@
     @media (hover: hover) and (pointer: fine) {
       .nav-links a:hover {
         background-color: var(--bg-subtle);
-        color: var(--accent-navy);
+        color: var(--accent-blue);
         transform: translateY(-1px);
       }
 
       .nav-links a.active:hover {
         background-color: var(--accent-blue-hover);
-        color: #FFFFFF;
+        color: #0B0B0D;
       }
     }
 
@@ -216,7 +216,7 @@
 
     .nav-links a.active {
       background-color: var(--accent-blue);
-      color: #FFFFFF;
+      color: #0B0B0D;
     }
 
     .nav-right-group {
@@ -256,8 +256,8 @@
 
     @media (hover: hover) and (pointer: fine) {
       .site-lang-btn:not(.active):hover {
-        color: var(--accent-navy);
-        background-color: rgba(255, 255, 255, 0.55);
+        color: var(--accent-blue);
+        background-color: rgba(255, 255, 255, 0.08);
       }
     }
 
@@ -266,8 +266,8 @@
     }
 
     .site-lang-btn.active {
-      background-color: var(--accent-navy);
-      color: #FFFFFF;
+      background-color: var(--accent-blue);
+      color: #0B0B0D;
     }
 
     /* ==========================================================================
@@ -322,10 +322,10 @@
       gap: 6px;
       margin-top: 10px;
       padding: 7px 14px;
-      background-color: #FFF2F2;
-      border: 1.5px solid #E5484D;
+      background-color: rgba(255, 77, 79, 0.12);
+      border: 1.5px solid #FF5C5C;
       border-radius: var(--radius-sm);
-      color: #C92A2A;
+      color: #FF8585;
       font-size: 14px;
       font-weight: 800;
       letter-spacing: -0.01em;
@@ -443,6 +443,7 @@
     .slider-nav-btn:hover {
       background-color: var(--accent-blue);
       border-color: var(--accent-blue);
+      color: #0B0B0D;
     }
 
     .slider-prev {
@@ -463,7 +464,7 @@
       gap: 8px;
       padding: 7px 14px;
       border-radius: 999px;
-      background-color: rgba(20, 24, 36, 0.48);
+      background-color: rgba(11, 11, 13, 0.6);
       backdrop-filter: blur(4px);
       z-index: 5;
     }
@@ -473,7 +474,7 @@
       height: 8px;
       border-radius: 999px;
       border: none;
-      background-color: rgba(255, 255, 255, 0.5);
+      background-color: rgba(226, 226, 231, 0.42);
       cursor: pointer;
       padding: 0;
       transition: width 0.25s ease, background-color 0.25s ease;
@@ -481,19 +482,28 @@
 
     .slider-dot.active {
       width: 24px;
-      background-color: var(--accent-mint);
+      background-color: var(--accent-blue);
     }
 
     .intro-title {
       font-size: clamp(26px, 4.4vw, 44px);
-      font-weight: 800;
-      color: #FFFFFF;
-      letter-spacing: -0.03em;
+      font-weight: 600;
+      color: #ECECF0;
+      letter-spacing: -0.025em;
       line-height: 1.32;
       margin-bottom: 34px;
       text-shadow:
         0 3px 14px rgba(0, 0, 0, 0.9),
         0 1px 4px rgba(0, 0, 0, 0.95);
+    }
+
+    .intro-title-sub {
+      display: block;
+      margin-top: 10px;
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: rgba(236, 236, 240, 0.85);
     }
 
     .intro-actions {
@@ -511,9 +521,9 @@
       gap: 8px;
       padding: 14px 26px;
       background-color: var(--accent-blue);
-      color: #FFFFFF;
+      color: #0B0B0D;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       border: none;
       border-radius: var(--radius-md);
       cursor: pointer;
@@ -531,19 +541,21 @@
       justify-content: center;
       gap: 8px;
       padding: 14px 26px;
-      background-color: var(--bg-card);
-      color: var(--accent-navy);
+      background-color: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #E2E2E7;
       font-size: 15px;
       font-weight: 700;
-      border: 1px solid var(--border-color);
+      border: 1px solid rgba(226, 226, 231, 0.3);
       border-radius: var(--radius-md);
       cursor: pointer;
       transition: background-color 0.2s, border-color 0.2s;
     }
 
     .btn-secondary:hover {
-      background-color: var(--bg-subtle);
-      border-color: var(--accent-navy);
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: var(--accent-blue);
     }
 
     /* ==========================================================================
@@ -553,7 +565,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at 50% 42%, #23283D 0%, #151826 100%);
+      background: radial-gradient(circle at 50% 42%, #1C1C22 0%, #09090B 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -573,10 +585,10 @@
 
     .loader-brand {
       font-size: clamp(28px, 5vw, 36px);
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #FFFFFF;
-      text-indent: 0.14em;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #E6E6EB;
+      text-indent: 0.06em;
       animation: loaderPulse 1.4s ease-in-out infinite;
     }
 
@@ -585,7 +597,7 @@
       font-weight: 700;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--accent-mint);
+      color: rgba(255, 255, 255, 0.72);
       text-indent: 0.24em;
       opacity: 0.9;
     }
@@ -603,7 +615,7 @@
       width: 100%;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-mint) 100%);
+      background: linear-gradient(90deg, #71717A 0%, #E2E2E7 100%);
       transform-origin: left center;
       animation: loaderProgress 2.35s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
     }
@@ -640,13 +652,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background-color: var(--accent-mint-soft);
-      color: var(--accent-navy);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
       font-size: 13px;
       font-weight: 700;
       padding: 8px 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--accent-mint);
+      border: 1px solid var(--border-color);
     }
 
     .filter-group {
@@ -695,8 +707,8 @@
     .filter-btn.active {
       background-color: var(--accent-blue);
       border-color: var(--accent-blue);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(17, 138, 178, 0.22);
+      color: #0B0B0D;
+      box-shadow: 0 4px 14px rgba(226, 226, 231, 0.14);
     }
 
     .portfolio-grid {
@@ -734,7 +746,7 @@
       .portfolio-card:hover {
         transform: translateY(-3px);
         border-color: var(--accent-blue);
-        box-shadow: 0 10px 24px rgba(70, 75, 113, 0.12);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
       }
 
       .portfolio-card:hover .thumb-wrap img {
@@ -758,7 +770,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background-color: #222638;
+      background-color: #09090B;
       overflow: hidden;
     }
 
@@ -789,26 +801,43 @@
       font-weight: 800;
       letter-spacing: 0.02em;
       line-height: 1.2;
-      color: #FFFFFF;
-      background-color: rgba(24, 27, 40, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #E6E6EB;
+      background-color: rgba(11, 11, 13, 0.86);
+      border: 1px solid rgba(226, 226, 231, 0.22);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
     }
 
     .thumb-type-badge.badge-full {
-      background-color: rgba(17, 138, 178, 0.92);
-      border-color: rgba(124, 213, 199, 0.55);
+      background-color: var(--accent-blue);
+      color: #0B0B0D;
+      border-color: var(--accent-blue);
     }
 
     .thumb-type-badge.badge-type-b {
-      background-color: rgba(70, 75, 113, 0.92);
+      background-color: rgba(39, 39, 46, 0.94);
     }
 
     .thumb-type-badge.badge-copy {
-      background-color: rgba(34, 38, 56, 0.9);
-      color: var(--accent-mint);
-      border-color: rgba(124, 213, 199, 0.45);
+      background-color: rgba(11, 11, 13, 0.92);
+      color: #D4D4DC;
+      border-color: rgba(226, 226, 231, 0.4);
+    }
+
+    .thumb-type-badge.badge-full {
+      background-color: #FFFFFF;
+      color: #0B0B0D;
+      border-color: #FFFFFF;
+    }
+
+    .thumb-type-badge.badge-type-b {
+      background-color: rgba(39, 39, 46, 0.94);
+    }
+
+    .thumb-type-badge.badge-copy {
+      background-color: rgba(11, 11, 13, 0.92);
+      color: #E4E4E7;
+      border-color: rgba(255, 255, 255, 0.45);
     }
 
     .play-badge {
@@ -817,7 +846,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: rgba(70, 75, 113, 0.22);
+      background-color: rgba(0, 0, 0, 0.42);
       opacity: 0;
       transition: opacity var(--motion-fast) var(--ease-smooth);
     }
@@ -827,7 +856,7 @@
       height: 46px;
       border-radius: 50%;
       background-color: var(--accent-blue);
-      color: #FFFFFF;
+      color: #0B0B0D;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -844,7 +873,7 @@
     .portfolio-title {
       font-size: 14px;
       font-weight: 700;
-      color: var(--accent-navy);
+      color: var(--text-primary);
       line-height: 1.45;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -877,7 +906,7 @@
       .price-card:hover {
         transform: scale(1.028);
         border-color: var(--accent-blue);
-        box-shadow: 0 12px 28px rgba(70, 75, 113, 0.13);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
       }
     }
 
@@ -899,7 +928,7 @@
       padding: 7px 14px;
       border-radius: 8px;
       background-color: var(--bg-subtle);
-      color: var(--accent-navy);
+      color: var(--text-primary);
       margin-left: 0;
       margin-bottom: 14px;
       width: fit-content;
@@ -907,7 +936,7 @@
 
     .price-card.featured .type-badge {
       background-color: var(--accent-blue);
-      color: #FFFFFF;
+      color: #0B0B0D;
     }
 
     .type-price {
@@ -919,7 +948,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      color: var(--accent-blue);
+      color: var(--accent-navy);
       padding-left: 4px;
       margin-bottom: 16px;
       padding-bottom: 16px;
@@ -1014,7 +1043,7 @@
     @media (hover: hover) and (pointer: fine) {
       .type-option-btn:hover {
         border-color: var(--accent-blue);
-        background-color: #FFFFFF;
+        background-color: var(--bg-subtle);
         transform: translateY(-1px);
       }
     }
@@ -1024,16 +1053,20 @@
     }
 
     .type-option-btn.active {
-      background-color: var(--accent-mint-soft);
+      background-color: var(--accent-blue);
       border-color: var(--accent-blue);
-      box-shadow: 0 4px 12px rgba(17, 138, 178, 0.12);
+      box-shadow: 0 4px 16px rgba(226, 226, 231, 0.14);
     }
 
     .type-option-btn .opt-title {
       display: block;
       font-size: 15px;
       font-weight: 800;
-      color: var(--accent-navy);
+      color: var(--text-primary);
+    }
+
+    .type-option-btn.active .opt-title {
+      color: #0B0B0D;
     }
 
     .type-option-btn .opt-sub {
@@ -1042,6 +1075,10 @@
       font-weight: 600;
       color: var(--text-secondary);
       margin-top: 2px;
+    }
+
+    .type-option-btn.active .opt-sub {
+      color: #3F3F46;
     }
 
     /* 인원수 선택 박스 */
@@ -1064,7 +1101,7 @@
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border-color);
       background-color: var(--bg-card);
-      color: var(--accent-navy);
+      color: var(--text-primary);
       font-size: 13px;
       font-weight: 700;
       line-height: 1.3;
@@ -1091,8 +1128,20 @@
     .headcount-btn.active {
       background-color: var(--accent-blue);
       border-color: var(--accent-blue);
-      color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(17, 138, 178, 0.22);
+      color: #0B0B0D;
+      box-shadow: 0 3px 12px rgba(226, 226, 231, 0.16);
+    }
+    }
+
+    .headcount-btn:active {
+      transform: scale(0.96);
+    }
+
+    .headcount-btn.active {
+      background-color: #FFFFFF;
+      border-color: #FFFFFF;
+      color: #0B0B0D;
+      box-shadow: 0 3px 12px rgba(255, 255, 255, 0.18);
     }
 
     .hc-group-sub {
@@ -1135,7 +1184,7 @@
       justify-content: space-between;
       font-size: 15px;
       font-weight: 700;
-      color: var(--accent-navy);
+      color: var(--text-primary);
       cursor: pointer;
       transition: border-color var(--motion-fast) var(--ease-smooth),
                   background-color var(--motion-fast) var(--ease-smooth),
@@ -1146,7 +1195,7 @@
     @media (hover: hover) and (pointer: fine) {
       .dropdown-trigger:hover {
         border-color: var(--accent-blue);
-        background-color: #FFFFFF;
+        background-color: var(--bg-subtle);
       }
     }
 
@@ -1156,8 +1205,8 @@
 
     .custom-dropdown.open .dropdown-trigger {
       border-color: var(--accent-blue);
-      background-color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(17, 138, 178, 0.12);
+      background-color: var(--bg-subtle);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
 
     .dropdown-arrow {
@@ -1179,7 +1228,7 @@
       background-color: var(--bg-card);
       border: 1.5px solid var(--accent-blue);
       border-radius: var(--radius-md);
-      box-shadow: 0 12px 28px rgba(34, 38, 56, 0.14);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
       z-index: 50;
       opacity: 0;
       visibility: hidden;
@@ -1205,12 +1254,12 @@
       padding: 11px 16px;
       font-size: 14px;
       font-weight: 600;
-      color: var(--accent-navy);
+      color: var(--text-primary);
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      border-bottom: 1px solid var(--bg-base);
+      border-bottom: 1px solid var(--bg-subtle);
       transition: background-color var(--motion-fast) var(--ease-smooth),
                   color var(--motion-fast) var(--ease-smooth),
                   padding-left var(--motion-fast) var(--ease-smooth);
@@ -1222,19 +1271,23 @@
 
     @media (hover: hover) and (pointer: fine) {
       .dropdown-item:hover {
-        background-color: var(--bg-base);
+        background-color: var(--bg-subtle);
         padding-left: 19px;
       }
     }
 
     .dropdown-item:active {
-      background-color: var(--accent-mint-soft);
+      background-color: rgba(255, 255, 255, 0.16);
     }
 
     .dropdown-item.selected {
-      background-color: var(--accent-mint-soft);
-      color: var(--accent-blue);
+      background-color: var(--accent-blue);
+      color: #0B0B0D;
       font-weight: 800;
+    }
+
+    .dropdown-item.selected .extra-tag {
+      color: #3F3F46;
     }
 
     .dropdown-item .extra-tag {
@@ -1267,11 +1320,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(226, 226, 231, 0.3);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      color: #FFFFFF;
+      color: var(--accent-blue);
       cursor: pointer;
       transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
@@ -1280,6 +1333,7 @@
       transform: translateY(-2px) scale(1.06);
       background-color: var(--accent-blue);
       border-color: var(--accent-blue);
+      color: #0B0B0D;
     }
 
     .intro-sns-btn svg {
@@ -1332,7 +1386,7 @@
     .site-closing-footer {
       padding: 32px 20px 48px;
       text-align: center;
-      color: var(--accent-navy);
+      color: var(--text-secondary);
       font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.01em;
@@ -1340,16 +1394,17 @@
 
     /* 우측 견적 결과 패널 */
     .result-panel {
-      background-color: var(--accent-navy);
-      color: #FFFFFF;
+      background-color: #16161B;
+      border: 1px solid rgba(226, 226, 231, 0.16);
+      color: var(--text-primary);
       border-radius: var(--radius-lg);
       padding: 28px 24px;
     }
 
     .result-badge {
       display: inline-block;
-      background-color: var(--accent-mint);
-      color: var(--accent-navy);
+      background-color: var(--accent-blue);
+      color: #0B0B0D;
       font-size: 12px;
       font-weight: 800;
       padding: 4px 10px;
@@ -1362,17 +1417,18 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 14px;
     }
 
     .result-row span:first-child {
-      color: rgba(255, 255, 255, 0.78);
+      color: var(--text-secondary);
     }
 
     .result-row strong {
       font-weight: 700;
       font-size: 15px;
+      color: var(--accent-navy);
     }
 
     .result-total-box {
@@ -1382,7 +1438,7 @@
 
     .result-total-label {
       font-size: 13px;
-      color: var(--accent-mint);
+      color: rgba(226, 226, 231, 0.82);
       font-weight: 700;
       margin-bottom: 4px;
     }
@@ -1391,7 +1447,7 @@
       font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #FFFFFF;
+      color: var(--accent-navy);
     }
 
     @keyframes dialRollDown {
@@ -1409,10 +1465,26 @@
       0% {
         opacity: 0;
         transform: translateY(-14px);
-        color: var(--accent-mint);
+        color: #8E8E98;
       }
       65% {
-        color: var(--accent-mint);
+        color: var(--accent-navy);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        color: var(--accent-navy);
+      }
+    }
+
+    @keyframes dialTotalRollDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-14px);
+        color: #A1A1AA;
+      }
+      65% {
+        color: #FFFFFF;
       }
       100% {
         opacity: 1;
@@ -1450,7 +1522,7 @@
       margin-top: 20px;
       padding: 14px;
       background-color: var(--accent-blue);
-      color: #FFFFFF;
+      color: #0B0B0D;
       font-size: 14px;
       font-weight: 800;
       border: none;
@@ -1465,7 +1537,7 @@
       .btn-apply-calc:hover {
         background-color: var(--accent-blue-hover);
         transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(17, 138, 178, 0.32);
+        box-shadow: 0 6px 18px rgba(226, 226, 231, 0.14);
       }
     }
 
@@ -1474,7 +1546,7 @@
     }
 
     /* ==========================================================================
-       8. SECTION 5: NOTICE
+       8. SECTION 5: NOTICE (차분하고 옅은 톤 + 체크 아이콘)
        ========================================================================== */
     .notice-box {
       background-color: var(--bg-card);
@@ -1487,18 +1559,24 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
     }
 
     .notice-list li {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--accent-navy);
-      padding-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      padding-bottom: 13px;
       border-bottom: 1px dashed var(--border-color);
+    }
+
+    .notice-list li strong {
+      font-weight: 500;
+      color: var(--text-primary);
     }
 
     .notice-list li:last-child {
@@ -1506,18 +1584,18 @@
       padding-bottom: 0;
     }
 
-    .notice-num {
+    .notice-check {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 22px;
+      min-width: 18px;
       height: 22px;
-      border-radius: 6px;
-      background-color: var(--accent-mint-soft);
-      color: var(--accent-blue);
-      font-size: 12px;
-      font-weight: 800;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
       margin-top: 1px;
+      user-select: none;
     }
 
     /* ==========================================================================
@@ -1531,8 +1609,8 @@
     }
 
     .sync-banner {
-      background-color: var(--accent-mint-soft);
-      border: 1px solid var(--accent-mint);
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
       padding: 12px 16px;
       margin-bottom: 24px;
@@ -1545,15 +1623,15 @@
 
     .sync-banner-text {
       font-size: 13px;
-      color: var(--accent-navy);
+      color: var(--text-primary);
     }
 
     .btn-sync-load {
       padding: 8px 14px;
-      background-color: var(--accent-navy);
-      color: #FFFFFF;
+      background-color: var(--accent-blue);
+      color: #0B0B0D;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       border: none;
       border-radius: var(--radius-sm);
       cursor: pointer;
@@ -1564,7 +1642,7 @@
 
     @media (hover: hover) and (pointer: fine) {
       .btn-sync-load:hover {
-        opacity: 0.92;
+        background-color: var(--accent-blue-hover);
         transform: translateY(-1px);
       }
     }
@@ -1585,12 +1663,12 @@
       border-left: 4px solid var(--accent-blue);
       border-radius: var(--radius-sm);
       font-size: 13.5px;
-      color: var(--accent-navy);
+      color: var(--text-primary);
     }
 
     .contact-email-box strong {
       font-weight: 800;
-      color: var(--accent-blue);
+      color: var(--accent-navy);
       user-select: all;
     }
 
@@ -1601,7 +1679,7 @@
       border-radius: 6px;
       border: 1px solid var(--border-color);
       background-color: var(--bg-base);
-      color: var(--accent-navy);
+      color: var(--text-primary);
       cursor: pointer;
       transition: background-color var(--motion-fast) var(--ease-smooth),
                   border-color var(--motion-fast) var(--ease-smooth),
@@ -1613,7 +1691,7 @@
       .btn-copy-email:hover {
         background-color: var(--accent-blue);
         border-color: var(--accent-blue);
-        color: #FFFFFF;
+        color: #0B0B0D;
         transform: translateY(-1px);
       }
     }
@@ -1628,11 +1706,11 @@
       gap: 4px;
       padding: 4px 10px;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       border-radius: 6px;
       border: 1px solid var(--accent-blue);
       background-color: var(--accent-blue);
-      color: #FFFFFF;
+      color: #0B0B0D;
       cursor: pointer;
       transition: background-color var(--motion-fast) var(--ease-smooth),
                   border-color var(--motion-fast) var(--ease-smooth),
@@ -1643,6 +1721,84 @@
       .btn-open-gmail:hover {
         background-color: var(--accent-blue-hover);
         border-color: var(--accent-blue-hover);
+        transform: translateY(-1px);
+      }
+    }
+
+    .btn-sync-load:active {
+      transform: scale(0.96);
+    }
+
+    .contact-email-box {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 9px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #FFFFFF;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: #FFFFFF;
+    }
+
+    .contact-email-box strong {
+      font-weight: 800;
+      color: #FFFFFF;
+      user-select: all;
+    }
+
+    .btn-copy-email {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-base);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background-color var(--motion-fast) var(--ease-smooth),
+                  border-color var(--motion-fast) var(--ease-smooth),
+                  color var(--motion-fast) var(--ease-smooth),
+                  transform var(--motion-fast) var(--ease-smooth);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-copy-email:hover {
+        background-color: #FFFFFF;
+        border-color: #FFFFFF;
+        color: #0B0B0D;
+        transform: translateY(-1px);
+      }
+    }
+
+    .btn-copy-email:active {
+      transform: scale(0.95);
+    }
+
+    .btn-open-gmail {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1px solid #FFFFFF;
+      background-color: #FFFFFF;
+      color: #0B0B0D;
+      cursor: pointer;
+      transition: background-color var(--motion-fast) var(--ease-smooth),
+                  border-color var(--motion-fast) var(--ease-smooth),
+                  transform var(--motion-fast) var(--ease-smooth);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-open-gmail:hover {
+        background-color: #E4E4E7;
+        border-color: #E4E4E7;
         transform: translateY(-1px);
       }
     }
@@ -1690,14 +1846,14 @@
 
     @media (hover: hover) and (pointer: fine) {
       .form-control:hover {
-        border-color: #B9BECA;
+        border-color: #52525B;
       }
     }
 
     .form-control:focus {
       border-color: var(--accent-blue);
-      background-color: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(17, 138, 178, 0.12);
+      background-color: var(--bg-subtle);
+      box-shadow: 0 0 0 3px rgba(226, 226, 231, 0.12);
     }
 
     textarea.form-control {
@@ -1741,7 +1897,7 @@
     @media (hover: hover) and (pointer: fine) {
       .lang-btn:not(.active):hover {
         border-color: var(--accent-blue);
-        background-color: #FFFFFF;
+        background-color: var(--bg-subtle);
       }
     }
 
@@ -1750,9 +1906,9 @@
     }
 
     .lang-btn.active {
-      background-color: var(--accent-mint-soft);
+      background-color: var(--accent-blue);
       border-color: var(--accent-blue);
-      color: var(--accent-blue);
+      color: #0B0B0D;
     }
 
     .form-actions {
@@ -1767,7 +1923,7 @@
       min-width: 220px;
       padding: 15px 24px;
       background-color: var(--accent-blue);
-      color: #FFFFFF;
+      color: #0B0B0D;
       font-size: 15px;
       font-weight: 800;
       border: none;
@@ -1782,7 +1938,7 @@
       .btn-copy-submit:hover {
         background-color: var(--accent-blue-hover);
         transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(17, 138, 178, 0.26);
+        box-shadow: 0 6px 18px rgba(226, 226, 231, 0.14);
       }
     }
 
@@ -1808,7 +1964,7 @@
     @media (hover: hover) and (pointer: fine) {
       .btn-reset-form:hover {
         background-color: var(--bg-subtle);
-        color: var(--accent-navy);
+        color: var(--accent-blue);
       }
     }
 
@@ -1829,7 +1985,28 @@
       align-items: center;
       gap: 10px 24px;
       font-size: 13.5px;
-      color: var(--accent-navy);
+      color: var(--text-primary);
+    }
+    }
+
+    .btn-reset-form:active {
+      transform: scale(0.97);
+    }
+
+    /* 신청 양식 내 선택 타입 가격/작업기간 안내 박스 */
+    .form-type-summary {
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 24px;
+      font-size: 13.5px;
+      color: #FFFFFF;
     }
 
     .form-type-summary-item {
@@ -1844,7 +2021,7 @@
     }
 
     .form-type-summary-value {
-      color: var(--accent-blue);
+      color: var(--accent-navy);
       font-weight: 800;
     }
 
@@ -1863,7 +2040,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(34, 38, 56, 0.8);
+      background-color: rgba(0, 0, 0, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1997,12 +2174,13 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background-color: var(--accent-navy);
-      color: #FFFFFF;
+      background-color: var(--accent-blue);
+      color: #0B0B0D;
       padding: 12px 22px;
       border-radius: var(--radius-md);
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
@@ -2210,6 +2388,11 @@
         line-height: 1.32;
         margin-bottom: 16px;
         word-break: keep-all;
+      }
+
+      .intro-title-sub {
+        margin-top: 6px;
+        font-size: clamp(13px, 3.6vw, 15px);
       }
 
       .intro-actions {
@@ -2574,21 +2757,23 @@
       }
 
       .notice-list {
-        gap: 8px;
+        gap: 9px;
       }
 
       .notice-list li {
         gap: 8px;
         font-size: 12.5px;
-        line-height: 1.48;
-        padding-bottom: 8px;
+        font-weight: 400;
+        color: var(--text-secondary);
+        line-height: 1.52;
+        padding-bottom: 9px;
         word-break: keep-all;
       }
 
-      .notice-num {
-        min-width: 19px;
+      .notice-check {
+        min-width: 16px;
         height: 19px;
-        font-size: 11px;
+        font-size: 12px;
         margin-top: 1px;
       }
 
@@ -2779,6 +2964,10 @@
         font-size: clamp(16px, 4.5vw, 21px);
         line-height: 1.42;
         margin-bottom: 14px;
+      }
+
+      html[lang="ja"] .intro-title-sub {
+        font-size: clamp(12.5px, 3.4vw, 14.5px);
       }
 
       html[lang="ja"] .intro-actions {
@@ -2978,7 +3167,7 @@
 
   <!-- 초기 진입 로딩 화면 오버레이 -->
   <div class="intro-loader-overlay" id="introLoader" aria-hidden="true">
-    <div class="loader-brand">Hyun</div>
+    <div class="loader-brand">HYUN</div>
     <div class="loader-bar-track">
       <div class="loader-bar-fill"></div>
     </div>
@@ -3048,7 +3237,7 @@
 
     <!-- 배경 슬라이드 위 중앙 오버레이 타이틀 & 버튼 -->
     <div class="intro-overlay-content">
-      <h1 class="intro-title" data-i18n="intro_title">곡에 몰입할 수 있는 영상을 디자인합니다</h1>
+      <h1 class="intro-title" data-i18n-html="intro_title">여러분의 노래에 이야기를 더하고 싶습니다<span class="intro-title-sub">-Hyun</span></h1>
       <div class="intro-actions">
         <a href="#portfolio" class="btn-primary" data-i18n="intro_btn_portfolio">포트폴리오 보러가기 ↓</a>
         <a href="#calculator" class="btn-secondary" data-i18n="intro_btn_calc">견적 계산기</a>
@@ -3240,7 +3429,6 @@
 
         <!-- 우측 견적 요약 패널 -->
         <div class="result-panel">
-          <span class="result-badge">ESTIMATE SUMMARY</span>
           <div class="result-row">
             <span data-i18n="res_label_type">선택 제작 타입</span>
             <strong id="resTypeName">Simple</strong>
@@ -3295,27 +3483,27 @@
       <div class="notice-box">
         <ul class="notice-list">
           <li>
-            <span class="notice-num">1</span>
+            <span class="notice-check" aria-hidden="true">✓</span>
             <span data-i18n-html="notice_1">모든 작업물의 저작권은 작업자 <strong>Hyun</strong>에게 있습니다!</span>
           </li>
           <li>
-            <span class="notice-num">2</span>
+            <span class="notice-check" aria-hidden="true">✓</span>
             <span data-i18n="notice_2">작업물은 포트폴리오 및 SNS 홍보용으로 업로드될 수 있습니다! (비공개 요청 시 미리 말씀해주세요!)</span>
           </li>
           <li>
-            <span class="notice-num">3</span>
+            <span class="notice-check" aria-hidden="true">✓</span>
             <span data-i18n-html="notice_3">작업 기간은 <strong>입금 완료일 다음 날</strong>부터 카운트됩니다!<br>(단, 일러스트 및 음원 등 작업 자료 전달이 지연될 경우 일정이 조정될 수 있습니다.)</span>
           </li>
           <li>
-            <span class="notice-num">4</span>
+            <span class="notice-check" aria-hidden="true">✓</span>
             <span data-i18n="notice_4">작업 시작 후 단순 변심으로 인한 환불은 불가능합니다!</span>
           </li>
           <li>
-            <span class="notice-num">5</span>
+            <span class="notice-check" aria-hidden="true">✓</span>
             <span data-i18n="notice_5">일러스트는 반드시 배경 투명화 PNG, Live 2D의 경우 파츠 분리가 완료된 PSD 파일로 전달해주세요!</span>
           </li>
           <li>
-            <span class="notice-num">6</span>
+            <span class="notice-check" aria-hidden="true">✓</span>
             <span data-i18n-html="notice_6">무료 수정은 <strong>2회</strong>까지 제공되며, 초과 시 회당 <strong>5,000원</strong>의 추가금이 발생합니다!<br>(단, 자막 오타 등 제작자 실수로 인한 수정은 횟수에 포함되지 않습니다!)</span>
           </li>
         </ul>
@@ -3494,7 +3682,7 @@
         nav_calc: "견적 계산기",
         nav_notice: "필독사항",
         nav_apply: "신청 양식",
-        intro_title: "곡에 몰입할 수 있는 영상을 디자인합니다",
+        intro_title: '여러분의 노래에 이야기를 더하고 싶습니다<span class="intro-title-sub">-Hyun</span>',
         intro_btn_portfolio: "포트폴리오 보러가기 ↓",
         intro_btn_calc: "견적 계산기",
         portfolio_title: "포트폴리오",
@@ -3618,7 +3806,7 @@
         nav_calc: "見積もり計算",
         nav_notice: "必読事項",
         nav_apply: "依頼フォーム",
-        intro_title: "楽曲に没入できる映像をデザインします",
+        intro_title: 'あなたの歌に物語を添えたいです<span class="intro-title-sub">-Hyun</span>',
         intro_btn_portfolio: "ポートフォリオを見る ↓",
         intro_btn_calc: "見積もり計算機",
         portfolio_title: "ポートフォリオ",
