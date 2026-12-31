@@ -1100,13 +1100,19 @@
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
       opacity: 0;
       transform: translateY(14px) scale(0.98);
     }
 
     #pricing.is-visible .price-card {
-      animation: portfolioItemEnter 0.55s var(--ease-smooth) var(--stagger-delay, 0ms) both;
+      animation: portfolioItemEnter 0.55s var(--ease-smooth) var(--stagger-delay, 0ms) forwards;
+    }
+
+    #pricing.is-visible .price-card.is-entered {
+      animation: none;
+      opacity: 1;
+      transform: scale(1);
     }
 
     .price-grid .price-card:nth-child(1) { --stagger-delay: 0ms; }
@@ -1122,13 +1128,15 @@
     }
 
     @media (hover: hover) and (pointer: fine) {
+      #pricing.is-visible .price-card.is-entered:hover,
       .price-card:hover {
-        transform: scale(1.028);
+        transform: scale(1.022);
         border-color: var(--accent-blue);
-        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
       }
     }
 
+    #pricing.is-visible .price-card.is-entered:active,
     .price-card:active {
       transform: scale(0.99);
     }
@@ -5402,6 +5410,13 @@
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
+            if (entry.target.id === "pricing") {
+              entry.target.querySelectorAll(".price-card").forEach((card, idx) => {
+                setTimeout(() => {
+                  card.classList.add("is-entered");
+                }, 560 + idx * 140);
+              });
+            }
             obs.unobserve(entry.target);
           }
         });
