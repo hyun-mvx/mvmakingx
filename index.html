@@ -637,6 +637,205 @@
     }
 
     /* ==========================================================================
+       4-1. SECTION 1.5: FEATURED WORKS (대표작 하이라이트 & 스토리)
+       ========================================================================== */
+    .featured-section {
+      background: linear-gradient(180deg, rgba(20, 20, 24, 0.45) 0%, rgba(11, 11, 13, 0) 100%);
+    }
+
+    .featured-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .featured-story-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .featured-main-copy {
+      font-size: clamp(22px, 2.7vw, 30px);
+      font-weight: 800;
+      color: var(--accent-navy);
+      line-height: 1.38;
+      letter-spacing: -0.025em;
+      word-break: keep-all;
+      margin-top: 4px;
+    }
+
+    .featured-review-card {
+      width: 100%;
+      margin-top: 22px;
+      padding: 20px 22px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      transition: opacity var(--motion-fast) var(--ease-smooth),
+                  transform var(--motion-fast) var(--ease-smooth);
+    }
+
+    .featured-track-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .featured-track-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--accent-blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .featured-track-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .featured-review-text {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .featured-selector-list {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .featured-selector-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--motion-fast) var(--ease-smooth),
+                  border-color var(--motion-fast) var(--ease-smooth),
+                  color var(--motion-fast) var(--ease-smooth),
+                  transform var(--motion-fast) var(--ease-smooth);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .featured-selector-btn:not(.active):hover {
+        border-color: var(--accent-blue);
+        color: var(--accent-blue);
+        transform: translateY(-1px);
+      }
+    }
+
+    .featured-selector-btn:active {
+      transform: scale(0.97);
+    }
+
+    .featured-selector-btn.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #0B0B0D;
+      font-weight: 800;
+    }
+
+    .featured-player-col {
+      width: 100%;
+    }
+
+    .featured-player-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #09090B;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .featured-player-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    @keyframes featuredSwitchFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .featured-switch-anim {
+      animation: featuredSwitchFade 0.34s var(--ease-smooth) both;
+    }
+
+    .featured-player-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 45%, #1E1E24 0%, #0C0C0E 100%);
+      color: var(--text-secondary);
+    }
+
+    .featured-placeholder-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: rgba(226, 226, 231, 0.12);
+      border: 1px solid rgba(226, 226, 231, 0.28);
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .featured-placeholder-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .featured-placeholder-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
        5. SECTION 2: PORTFOLIO
        ========================================================================== */
     .portfolio-toolbar {
@@ -720,7 +919,7 @@
     @keyframes portfolioItemEnter {
       from {
         opacity: 0;
-        transform: translateY(10px) scale(0.985);
+        transform: translateY(14px) scale(0.98);
       }
       to {
         opacity: 1;
@@ -739,7 +938,19 @@
                   box-shadow var(--motion-fast) var(--ease-smooth);
       display: flex;
       flex-direction: column;
-      animation: portfolioItemEnter var(--motion-content) var(--ease-smooth) both;
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+
+    #portfolio.is-visible .portfolio-card {
+      animation: portfolioItemEnter 0.55s var(--ease-smooth) var(--stagger-delay, 0ms) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -806,22 +1017,6 @@
       border: 1px solid rgba(226, 226, 231, 0.22);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-    }
-
-    .thumb-type-badge.badge-full {
-      background-color: var(--accent-blue);
-      color: #0B0B0D;
-      border-color: var(--accent-blue);
-    }
-
-    .thumb-type-badge.badge-type-b {
-      background-color: rgba(39, 39, 46, 0.94);
-    }
-
-    .thumb-type-badge.badge-copy {
-      background-color: rgba(11, 11, 13, 0.92);
-      color: #D4D4DC;
-      border-color: rgba(226, 226, 231, 0.4);
     }
 
     .thumb-type-badge.badge-full {
@@ -900,6 +1095,24 @@
       justify-content: space-between;
       cursor: pointer;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+
+    #pricing.is-visible .price-card {
+      animation: portfolioItemEnter 0.55s var(--ease-smooth) var(--stagger-delay, 0ms) both;
+    }
+
+    .price-grid .price-card:nth-child(1) { --stagger-delay: 0ms; }
+    .price-grid .price-card:nth-child(2) { --stagger-delay: 140ms; }
+    .price-grid .price-card:nth-child(3) { --stagger-delay: 280ms; }
+    .price-grid .price-card:nth-child(4) { --stagger-delay: 420ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .price-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -1119,18 +1332,6 @@
         color: var(--accent-blue);
         transform: translateY(-1px);
       }
-    }
-
-    .headcount-btn:active {
-      transform: scale(0.96);
-    }
-
-    .headcount-btn.active {
-      background-color: var(--accent-blue);
-      border-color: var(--accent-blue);
-      color: #0B0B0D;
-      box-shadow: 0 3px 12px rgba(226, 226, 231, 0.16);
-    }
     }
 
     .headcount-btn:active {
@@ -1364,6 +1565,7 @@
       }
       .price-card,
       .portfolio-card,
+      .featured-switch-anim,
       .dropdown-menu,
       .dropdown-arrow,
       .nav-links,
@@ -1458,22 +1660,6 @@
       100% {
         opacity: 1;
         transform: translateY(0);
-      }
-    }
-
-    @keyframes dialTotalRollDown {
-      0% {
-        opacity: 0;
-        transform: translateY(-14px);
-        color: #8E8E98;
-      }
-      65% {
-        color: var(--accent-navy);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-        color: var(--accent-navy);
       }
     }
 
@@ -1643,84 +1829,6 @@
     @media (hover: hover) and (pointer: fine) {
       .btn-sync-load:hover {
         background-color: var(--accent-blue-hover);
-        transform: translateY(-1px);
-      }
-    }
-
-    .btn-sync-load:active {
-      transform: scale(0.96);
-    }
-
-    .contact-email-box {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-      padding: 9px 14px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-left: 4px solid var(--accent-blue);
-      border-radius: var(--radius-sm);
-      font-size: 13.5px;
-      color: var(--text-primary);
-    }
-
-    .contact-email-box strong {
-      font-weight: 800;
-      color: var(--accent-navy);
-      user-select: all;
-    }
-
-    .btn-copy-email {
-      padding: 4px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: background-color var(--motion-fast) var(--ease-smooth),
-                  border-color var(--motion-fast) var(--ease-smooth),
-                  color var(--motion-fast) var(--ease-smooth),
-                  transform var(--motion-fast) var(--ease-smooth);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn-copy-email:hover {
-        background-color: var(--accent-blue);
-        border-color: var(--accent-blue);
-        color: #0B0B0D;
-        transform: translateY(-1px);
-      }
-    }
-
-    .btn-copy-email:active {
-      transform: scale(0.95);
-    }
-
-    .btn-open-gmail {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      font-size: 11.5px;
-      font-weight: 800;
-      border-radius: 6px;
-      border: 1px solid var(--accent-blue);
-      background-color: var(--accent-blue);
-      color: #0B0B0D;
-      cursor: pointer;
-      transition: background-color var(--motion-fast) var(--ease-smooth),
-                  border-color var(--motion-fast) var(--ease-smooth),
-                  transform var(--motion-fast) var(--ease-smooth);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn-open-gmail:hover {
-        background-color: var(--accent-blue-hover);
-        border-color: var(--accent-blue-hover);
         transform: translateY(-1px);
       }
     }
@@ -1976,27 +2084,6 @@
     .form-type-summary {
       background-color: var(--bg-base);
       border: 1px solid var(--border-color);
-      border-left: 4px solid var(--accent-blue);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 24px;
-      font-size: 13.5px;
-      color: var(--text-primary);
-    }
-    }
-
-    .btn-reset-form:active {
-      transform: scale(0.97);
-    }
-
-    /* 신청 양식 내 선택 타입 가격/작업기간 안내 박스 */
-    .form-type-summary {
-      background-color: var(--bg-base);
-      border: 1px solid var(--border-color);
       border-left: 4px solid #FFFFFF;
       border-radius: var(--radius-md);
       padding: 12px 16px;
@@ -2233,6 +2320,11 @@
         gap: 16px;
       }
 
+      .featured-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
       .calc-wrapper {
         grid-template-columns: 1fr;
         gap: 20px;
@@ -2443,6 +2535,47 @@
 
       .slider-dot.active {
         width: 14px;
+      }
+
+      /* 3-1. 대표작(Featured Works) 모바일 레이아웃 */
+      .featured-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .featured-main-copy {
+        font-size: clamp(19px, 5.2vw, 22px);
+        line-height: 1.35;
+      }
+
+      .featured-review-card {
+        margin-top: 12px;
+        padding: 13px 14px;
+        border-radius: 10px;
+      }
+
+      .featured-track-title {
+        font-size: 13.5px;
+        margin-bottom: 5px;
+      }
+
+      .featured-review-text {
+        font-size: 12px;
+        line-height: 1.52;
+      }
+
+      .featured-selector-list {
+        margin-top: 12px;
+        gap: 6px;
+      }
+
+      .featured-selector-btn {
+        padding: 6px 10px;
+        font-size: 11.5px;
+      }
+
+      .featured-player-frame {
+        border-radius: 12px;
       }
 
       /* 4. 포트폴리오 (360px 포함 모든 모바일 2열 그리드 유지) */
@@ -2970,6 +3103,12 @@
         font-size: clamp(12.5px, 3.4vw, 14.5px);
       }
 
+      html[lang="ja"] .featured-main-copy,
+      html[lang="ja"] .featured-review-text {
+        word-break: normal;
+        overflow-wrap: anywhere;
+      }
+
       html[lang="ja"] .intro-actions {
         flex-wrap: wrap;
         justify-content: center;
@@ -3193,6 +3332,7 @@
       </button>
       <nav class="nav-links" id="topNavLinks">
         <a href="#intro" data-i18n="nav_home">홈</a>
+        <a href="#featured" data-i18n="nav_featured">대표작</a>
         <a href="#portfolio" data-i18n="nav_portfolio">포트폴리오</a>
         <a href="#pricing" data-i18n="nav_pricing">타입 &amp; 가격</a>
         <a href="#calculator" data-i18n="nav_calc">견적 계산기</a>
@@ -3237,7 +3377,7 @@
 
     <!-- 배경 슬라이드 위 중앙 오버레이 타이틀 & 버튼 -->
     <div class="intro-overlay-content">
-      <h1 class="intro-title" data-i18n-html="intro_title">여러분의 노래에 이야기를 더하고 싶습니다<span class="intro-title-sub">-Hyun</span></h1>
+      <h1 class="intro-title" data-i18n-html="intro_title">HYUN<span class="intro-title-sub">Motion Graphics Designer</span></h1>
       <div class="intro-actions">
         <a href="#portfolio" class="btn-primary" data-i18n="intro_btn_portfolio">포트폴리오 보러가기 ↓</a>
         <a href="#calculator" class="btn-secondary" data-i18n="intro_btn_calc">견적 계산기</a>
@@ -3261,6 +3401,32 @@
     <button type="button" class="slider-nav-btn slider-prev" id="sliderPrevBtn" aria-label="이전 슬라이드">‹</button>
     <button type="button" class="slider-nav-btn slider-next" id="sliderNextBtn" aria-label="다음 슬라이드">›</button>
     <div class="slider-dots" id="sliderDots"></div>
+  </section>
+
+  <!-- SECTION 1.5: FEATURED WORKS (대표작 & 제작 후기) -->
+  <section id="featured" class="featured-section fade-section">
+    <div class="container">
+      <div class="featured-layout">
+        <!-- 좌측: 메인 메시지 + 선택 곡 제작 후기 + 대표작 선택 버튼 -->
+        <div class="featured-story-col">
+          <h2 class="featured-main-copy" data-i18n-html="featured_main_copy">여러분의 목소리가 노래를 넘어,<br>하나의 이야기가 되었으면 합니다</h2>
+
+          <div class="featured-review-card" id="featuredReviewCard">
+            <h3 class="featured-track-title" id="featuredTrackTitle">Booo! Cover | 지우너×김오월×유나스타×넵튜나이프</h3>
+            <p class="featured-review-text" id="featuredReviewText">전체적으로 밝고 따뜻한 색감을 살려 곡의 귀여운 분위기를 더하고, 캐릭터가 튀어오르는 듯한 모션으로 통통 튀는 곡의 멜로디를 살리고자 했습니다.</p>
+          </div>
+
+          <div class="featured-selector-list" id="featuredSelectorList" role="tablist" aria-label="대표작 선택"></div>
+        </div>
+
+        <!-- 우측: 유튜브 영상 재생 공간 -->
+        <div class="featured-player-col">
+          <div class="featured-player-frame" id="featuredPlayerFrame">
+            <iframe src="https://www.youtube.com/embed/0lWYAVV39rQ?rel=0" title="Booo! Cover | 지우너×김오월×유나스타×넵튜나이프" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- SECTION 2: PORTFOLIO -->
@@ -3677,14 +3843,18 @@
     const I18N = {
       ko: {
         nav_home: "홈",
+        nav_featured: "대표작",
         nav_portfolio: "포트폴리오",
         nav_pricing: "타입 & 가격",
         nav_calc: "견적 계산기",
         nav_notice: "필독사항",
         nav_apply: "신청 양식",
-        intro_title: '여러분의 노래에 이야기를 더하고 싶습니다<span class="intro-title-sub">-Hyun</span>',
+        intro_title: 'HYUN<span class="intro-title-sub">Motion Graphics Designer</span>',
         intro_btn_portfolio: "포트폴리오 보러가기 ↓",
         intro_btn_calc: "견적 계산기",
+        featured_main_copy: "여러분의 목소리가 노래를 넘어,<br>하나의 이야기가 되었으면 합니다",
+        featured_placeholder_title: "YouTube 대표작 영상 재생 영역",
+        featured_placeholder_sub: "유튜브 링크를 연결하시면 이곳에서 바로 영상이 재생됩니다.",
         portfolio_title: "포트폴리오",
         portfolio_guide: "↓ 왼쪽 상단일수록 최신 영상입니다! ↓",
         filter_all: "전체 보기",
@@ -3801,14 +3971,18 @@
       },
       ja: {
         nav_home: "ホーム",
+        nav_featured: "代表作",
         nav_portfolio: "ポートフォリオ",
         nav_pricing: "タイプ & 料金",
         nav_calc: "見積もり計算",
         nav_notice: "必読事項",
         nav_apply: "依頼フォーム",
-        intro_title: 'あなたの歌に物語を添えたいです<span class="intro-title-sub">-Hyun</span>',
+        intro_title: 'HYUN<span class="intro-title-sub">Motion Graphics Designer</span>',
         intro_btn_portfolio: "ポートフォリオを見る ↓",
         intro_btn_calc: "見積もり計算機",
+        featured_main_copy: "あなたの声が歌を超えて、<br>ひとつの物語になりますように",
+        featured_placeholder_title: "YouTube 代表作映像再生エリア",
+        featured_placeholder_sub: "YouTubeリンクを設定すると、ここで直接映像が再生されます。",
         portfolio_title: "ポートフォリオ",
         portfolio_guide: "↓ 左上にあるほど最新の映像です！ ↓",
         filter_all: "すべて見る",
@@ -3953,6 +4127,7 @@
       });
 
       renderPortfolio();
+      renderFeaturedWorks();
       refreshDropdownLabels();
       calculateEstimate();
       updateFormEstimateUI();
@@ -4015,6 +4190,113 @@
       }
       const formMemText = document.getElementById("formSelectedMemberCountText");
       if (formMemText) formMemText.textContent = `${formMemberCount}${t("unit_person")}`;
+    }
+
+    /* ==========================================================================
+       [대표작(Featured Works) 데이터 설정]
+       ========================================================================== */
+    const FEATURED_ITEMS = [
+      {
+        labelKo: "Booo!",
+        labelJa: "Booo!",
+        titleKo: "Booo! Cover | 지우너×김오월×유나스타×넵튜나이프",
+        titleJa: "Booo! Cover | 지우너×김오월×유나스타×넵튜나이프",
+        reviewKo: "전체적으로 밝고 따뜻한 색감을 살려 곡의 귀여운 분위기를 더하고, 캐릭터가 튀어오르는 듯한 모션으로 통통 튀는 곡의 멜로디를 살리고자 했습니다.",
+        reviewJa: "全体的に明るく温かみのある色合いを活かして楽曲の可愛らしい雰囲気を引き立て、キャラクターが跳ねるようなモーションで弾むようなメロディを表現しました。",
+        youtubeId: "0lWYAVV39rQ"
+      },
+      {
+        labelKo: "Supernova",
+        labelJa: "Supernova",
+        titleKo: "Supernova Cover | 보라멜×소랑×시안×루나×리야×넵튜나이프",
+        titleJa: "Supernova Cover | 보라멜×소랑×시안×루나×리야×넵튜나이프",
+        reviewKo: "크리스탈 요소를 활용해 화려한 느낌을 주었고, 곡의 비트에 맞게 모션감을 극대화했습니다. 전반적으로 곡의 싱크에 맞춰 화면 전환을 신경썼습니다.",
+        reviewJa: "クリスタル要素を活用して華やかな印象を与え、楽曲のビートに合わせてモーション感を最大化しました。全体的に曲のシンクに合わせた画面転換にこだわりました。",
+        youtubeId: "rJyubVtB6UM"
+      },
+      {
+        labelKo: "Fusion",
+        labelJa: "Fusion",
+        titleKo: "퓨전 (Fusion) Cover | 김날쥐×유나스타×송한라×시안×아인즈×지우너×만아×보라멜",
+        titleJa: "Fusion Cover | 김날쥐×유나스타×송한라×시안×아인즈×지우너×만아×보라멜",
+        reviewKo: "원본 영상과 비슷한 연출을 중간중간 자연스럽게 녹이면서 아이돌 스테이지라는 특징을 살리고자 했습니다.",
+        reviewJa: "原曲映像と似た演出を随所に自然に取り入れながら、アイドルステージならではの特徴を活かしました。",
+        youtubeId: "afrUWvG_r74"
+      },
+      {
+        labelKo: "혼돈부기",
+        labelJa: "混沌ブギ",
+        titleKo: "혼돈부기 【混沌ブギ】 ⭐ Cover - YunaStar",
+        titleJa: "混沌ブギ 【混沌ブギ】 ⭐ Cover - YunaStar",
+        reviewKo: "원본 영상을 최대한 재연하고자 노력했습니다. 제작하면서 모션이라는 개념이라는 개념에 대해 많이 깨우치게 된 영상입니다.",
+        reviewJa: "原曲映像を最大限に再現できるよう努力しました。制作を通じてモーションという概念について多くを学んだ映像です。",
+        youtubeId: "mJRoxRGDSwA"
+      }
+    ];
+
+    let currentFeaturedIdx = 0;
+
+    function renderFeaturedWorks(animate = false) {
+      const selectorList = document.getElementById("featuredSelectorList");
+      const reviewCard = document.getElementById("featuredReviewCard");
+      const titleEl = document.getElementById("featuredTrackTitle");
+      const reviewEl = document.getElementById("featuredReviewText");
+      const playerFrame = document.getElementById("featuredPlayerFrame");
+
+      if (!selectorList || !FEATURED_ITEMS.length) return;
+
+      const item = FEATURED_ITEMS[currentFeaturedIdx] || FEATURED_ITEMS[0];
+      const isJa = siteLang === "ja";
+
+      if (titleEl) titleEl.textContent = isJa ? item.titleJa : item.titleKo;
+      if (reviewEl) reviewEl.textContent = isJa ? item.reviewJa : item.reviewKo;
+
+      if (animate && reviewCard) {
+        reviewCard.classList.remove("featured-switch-anim");
+        void reviewCard.offsetWidth;
+        reviewCard.classList.add("featured-switch-anim");
+      }
+
+      selectorList.innerHTML = FEATURED_ITEMS.map((entry, idx) => {
+        const activeCls = idx === currentFeaturedIdx ? "active" : "";
+        const btnLabel = isJa ? entry.labelJa : entry.labelKo;
+        return `<button type="button" class="featured-selector-btn ${activeCls}" data-featured-idx="${idx}" role="tab" aria-selected="${idx === currentFeaturedIdx}">${btnLabel}</button>`;
+      }).join("");
+
+      if (playerFrame) {
+        if (animate) {
+          playerFrame.classList.remove("featured-switch-anim");
+          void playerFrame.offsetWidth;
+          playerFrame.classList.add("featured-switch-anim");
+        }
+
+        if (item.youtubeId) {
+          playerFrame.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.youtubeId}?rel=0" title="${escapeHtml(isJa ? item.titleJa : item.titleKo)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        } else {
+          playerFrame.innerHTML = `
+            <div class="featured-player-placeholder">
+              <div class="featured-placeholder-icon">▶</div>
+              <div class="featured-placeholder-title">${t("featured_placeholder_title")}</div>
+              <div class="featured-placeholder-sub">${t("featured_placeholder_sub")}</div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function setupFeaturedWorks() {
+      const selectorList = document.getElementById("featuredSelectorList");
+      if (!selectorList) return;
+
+      selectorList.addEventListener("click", (e) => {
+        const btn = e.target.closest(".featured-selector-btn");
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute("data-featured-idx"), 10);
+        if (!Number.isNaN(idx) && idx !== currentFeaturedIdx) {
+          currentFeaturedIdx = idx;
+          renderFeaturedWorks(true);
+        }
+      });
     }
 
     /* ==========================================================================
@@ -4127,8 +4409,9 @@
         ? PORTFOLIO_ITEMS
         : PORTFOLIO_ITEMS.filter(item => item.types.includes(currentFilter));
 
-      grid.innerHTML = filtered.map((item) => {
+      grid.innerHTML = filtered.map((item, idx) => {
         const thumbUrl = `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`;
+        const delayMs = Math.min(idx * 120, 1200);
         const badgesHtml = (item.types || []).map(typeKey => {
           const info = TYPE_BADGE_MAP[typeKey] || { label: typeKey, cls: "" };
           const labelText = typeKey === "COPY" ? t("type_copy_badge") : info.label;
@@ -4136,7 +4419,7 @@
         }).join("");
 
         return `
-          <article class="portfolio-card" onclick="openVideoModal('${item.youtubeId}', '${escapeHtml(item.title)}', '${item.url}')">
+          <article class="portfolio-card" style="--stagger-delay: ${delayMs}ms;" onclick="openVideoModal('${item.youtubeId}', '${escapeHtml(item.title)}', '${item.url}')">
             <div class="thumb-wrap">
               <img src="${thumbUrl}" alt="${escapeHtml(item.title)}" loading="lazy" />
               <div class="thumb-type-badges">${badgesHtml}</div>
@@ -5077,7 +5360,7 @@
           }
         });
       }, {
-        threshold: 0.08,
+        threshold: 0.2,
         rootMargin: "0px 0px -24px 0px"
       });
 
@@ -5116,6 +5399,8 @@
       initSectionFadeIn();
       initIntroSlider();
       initNavigation();
+      renderFeaturedWorks();
+      setupFeaturedWorks();
       renderPortfolio();
       setupPortfolioFilters();
       initDurationDropdown();
