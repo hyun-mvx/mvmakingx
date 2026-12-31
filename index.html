@@ -780,21 +780,27 @@
       height: 100%;
       border: none;
       display: block;
+      opacity: 0;
+      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .featured-player-frame iframe.is-loaded {
+      opacity: 1;
     }
 
     @keyframes featuredSwitchFade {
-      from {
+      0% {
         opacity: 0;
-        transform: translateY(8px) scale(0.99);
+        transform: translateY(10px);
       }
-      to {
+      100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
     .featured-switch-anim {
-      animation: featuredSwitchFade 1.25s var(--ease-smooth) both;
+      animation: featuredSwitchFade 1.55s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .featured-player-placeholder {
@@ -3421,7 +3427,7 @@
         <!-- 우측: 유튜브 영상 재생 공간 -->
         <div class="featured-player-col">
           <div class="featured-player-frame" id="featuredPlayerFrame">
-            <iframe src="https://www.youtube.com/embed/0lWYAVV39rQ?rel=0" title="Booo! Cover | 지우너×김오월×유나스타×넵튜나이프" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe class="is-loaded" src="https://www.youtube.com/embed/0lWYAVV39rQ?rel=0" title="Booo! Cover | 지우너×김오월×유나스타×넵튜나이프" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
         </div>
       </div>
@@ -4284,7 +4290,25 @@
         }
 
         if (item.youtubeId) {
-          playerFrame.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.youtubeId}?rel=0" title="${escapeHtml(isJa ? item.titleJa : item.titleKo)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          const iframe = document.createElement("iframe");
+          iframe.src = `https://www.youtube.com/embed/${item.youtubeId}?rel=0`;
+          iframe.title = isJa ? item.titleJa : item.titleKo;
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.allowFullscreen = true;
+
+          // iframe 로드 완료 시 부드럽게 페이드 인 (초기 렌더링 시에는 즉시 표시)
+          if (!animate) {
+            iframe.classList.add("is-loaded");
+          } else {
+            const revealIframe = () => {
+              requestAnimationFrame(() => iframe.classList.add("is-loaded"));
+            };
+            iframe.addEventListener("load", revealIframe, { once: true });
+            setTimeout(revealIframe, 900);
+          }
+
+          playerFrame.innerHTML = "";
+          playerFrame.appendChild(iframe);
         } else {
           playerFrame.innerHTML = `
             <div class="featured-player-placeholder">
