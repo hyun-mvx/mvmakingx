@@ -3332,7 +3332,6 @@
       </button>
       <nav class="nav-links" id="topNavLinks">
         <a href="#intro" data-i18n="nav_home">홈</a>
-        <a href="#featured" data-i18n="nav_featured">대표작</a>
         <a href="#portfolio" data-i18n="nav_portfolio">포트폴리오</a>
         <a href="#pricing" data-i18n="nav_pricing">타입 &amp; 가격</a>
         <a href="#calculator" data-i18n="nav_calc">견적 계산기</a>
@@ -3409,7 +3408,7 @@
       <div class="featured-layout">
         <!-- 좌측: 메인 메시지 + 선택 곡 제작 후기 + 대표작 선택 버튼 -->
         <div class="featured-story-col">
-          <h2 class="featured-main-copy" data-i18n-html="featured_main_copy">여러분의 목소리가 노래를 넘어,<br>하나의 이야기가 되었으면 합니다</h2>
+          <h2 class="featured-main-copy" data-i18n-html="featured_main_copy">여러분의 노래에 몰입을<br>더하고 싶습니다</h2>
 
           <div class="featured-review-card" id="featuredReviewCard">
             <h3 class="featured-track-title" id="featuredTrackTitle">Booo! Cover | 지우너×김오월×유나스타×넵튜나이프</h3>
@@ -3843,7 +3842,6 @@
     const I18N = {
       ko: {
         nav_home: "홈",
-        nav_featured: "대표작",
         nav_portfolio: "포트폴리오",
         nav_pricing: "타입 & 가격",
         nav_calc: "견적 계산기",
@@ -3852,7 +3850,7 @@
         intro_title: 'HYUN<span class="intro-title-sub">Motion Graphics Designer</span>',
         intro_btn_portfolio: "포트폴리오 보러가기 ↓",
         intro_btn_calc: "견적 계산기",
-        featured_main_copy: "여러분의 목소리가 노래를 넘어,<br>하나의 이야기가 되었으면 합니다",
+        featured_main_copy: "여러분의 노래에 몰입을<br>더하고 싶습니다",
         featured_placeholder_title: "YouTube 대표작 영상 재생 영역",
         featured_placeholder_sub: "유튜브 링크를 연결하시면 이곳에서 바로 영상이 재생됩니다.",
         portfolio_title: "포트폴리오",
@@ -3971,7 +3969,6 @@
       },
       ja: {
         nav_home: "ホーム",
-        nav_featured: "代表作",
         nav_portfolio: "ポートフォリオ",
         nav_pricing: "タイプ & 料金",
         nav_calc: "見積もり計算",
@@ -3980,7 +3977,7 @@
         intro_title: 'HYUN<span class="intro-title-sub">Motion Graphics Designer</span>',
         intro_btn_portfolio: "ポートフォリオを見る ↓",
         intro_btn_calc: "見積もり計算機",
-        featured_main_copy: "あなたの声が歌を超えて、<br>ひとつの物語になりますように",
+        featured_main_copy: "あなたの歌に没入感を<br>添えたいです",
         featured_placeholder_title: "YouTube 代表作映像再生エリア",
         featured_placeholder_sub: "YouTubeリンクを設定すると、ここで直接映像が再生されます。",
         portfolio_title: "ポートフォリオ",
@@ -5323,7 +5320,7 @@
         let activeId = "intro";
         sections.forEach(sec => {
           if (scrollPos >= sec.offsetTop) {
-            activeId = sec.id;
+            activeId = sec.id === "featured" ? "intro" : sec.id;
           }
         });
         navAnchors.forEach(a => {
