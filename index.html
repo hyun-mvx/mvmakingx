@@ -1086,6 +1086,7 @@
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
       padding: 24px 20px;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1198,6 +1199,40 @@
       content: "•";
       color: var(--accent-blue);
       font-weight: 800;
+    }
+
+    html[lang="ja"] .type-price {
+      font-size: 19px;
+      line-height: 1.32;
+      word-break: keep-all;
+    }
+
+    html[lang="ja"] .type-features {
+      font-size: 13px;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    html[lang="ja"] .type-features li {
+      gap: 6px;
+    }
+
+    html[lang="ja"] .type-features li span {
+      word-break: keep-all;
+    }
+
+    html[lang="ja"] .type-hover-detail {
+      font-size: 12px;
+      line-height: 1.5;
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      html[lang="ja"] .price-card:hover .type-hover-detail,
+      html[lang="ja"] .price-card:focus-visible .type-hover-detail {
+        max-height: 150px;
+      }
     }
 
     .type-hover-detail {
@@ -3516,7 +3551,7 @@
         <div class="price-card" role="button" tabindex="0" onclick="selectTypeAndScroll('TYPE_A')" onkeydown="handlePriceCardKeydown(event, 'TYPE_A')">
           <div>
             <span class="type-badge">Simple</span>
-            <div class="type-price">
+            <div class="type-price" data-i18n-html="type_a_price">
               40,000
             </div>
             <ul class="type-features">
@@ -3531,7 +3566,7 @@
         <div class="price-card" role="button" tabindex="0" onclick="selectTypeAndScroll('TYPE_B')" onkeydown="handlePriceCardKeydown(event, 'TYPE_B')">
           <div>
             <span class="type-badge">Standard</span>
-            <div class="type-price">
+            <div class="type-price" data-i18n-html="type_b_price">
               <span>150,000</span>
               <span class="price-second-line"><span class="price-or">or</span>200,000</span>
             </div>
@@ -3547,7 +3582,7 @@
         <div class="price-card featured" role="button" tabindex="0" onclick="selectTypeAndScroll('FULL')" onkeydown="handlePriceCardKeydown(event, 'FULL')">
           <div>
             <span class="type-badge">Premium</span>
-            <div class="type-price">
+            <div class="type-price" data-i18n-html="type_full_price">
               <span>225,000</span>
               <span class="price-second-line"><span class="price-or">or</span>300,000</span>
             </div>
@@ -3918,12 +3953,15 @@
         filter_copy: "원본 카피",
         pricing_title: "제작 타입 및 가격 안내",
         pricing_desc: "모든 타입은 기본 4분 이하, 초과인원 0명 기준이며, 초과 시 추가금이 발생합니다. (전체 타입 공통: 무료 수정 2회 제공, 초과 시 회당 +5,000원)",
+        type_a_price: "40,000",
         type_a_feat1: "간단한 자막",
         type_a_days: "작업 기간: <strong>5일</strong>",
         type_a_detail: "자막과 가벼운 효과만 들어가 깔끔한 입문형 타입입니다. 일러스트 중심의 영상을 원하시는 분께 추천드립니다.",
+        type_b_price: '<span>150,000</span><span class="price-second-line"><span class="price-or">or</span>200,000</span>',
         type_b_feat1: "깔끔한 영상 선호",
         type_b_days: "작업 기간: <strong>14일</strong>",
         type_b_detail: "간단한 카메라워킹과 색보정이 추가된 가벼운 타입입니다. 깔끔한 영상을 원하시는 분께 추천드립니다.",
+        type_full_price: '<span>225,000</span><span class="price-second-line"><span class="price-or">or</span>300,000</span>',
         type_full_feat1: "고퀄리티 MV",
         type_full_days: "작업 기간: <strong>30일</strong>",
         type_full_detail: "Live 2D, 별도의 연출과 모션 등이 추가된 타입입니다. 높은 퀄리티의 영상을 원하시는 분께 추천드립니다.",
@@ -4050,13 +4088,16 @@
         filter_all: "すべて見る",
         filter_copy: "本家再現",
         pricing_title: "制作タイプ & 料金案内",
-        pricing_desc: "すべてのタイプは基本4分以下・超過人数0名基準で、超過時は追加料金が発生します。（全タイプ共通：無料修正2回まで、超過時は1回につき+5,000ウォン）",
+        pricing_desc: "すべてのタイプは基本4分以下・超過人数0名基準で、超過時は追加料金が発生します。（全タイプ共通：無料修正2回まで、超過時は1回につき+500円）",
+        type_a_price: "4,000円",
         type_a_feat1: "シンプルな字幕",
         type_a_days: "作業期間：<strong>5日</strong>",
         type_a_detail: "字幕と軽いエフェクトのみを取り入れたすっきりとした入門向けタイプです。イラスト中心の映像をご希望の方におすすめです。",
+        type_b_price: '<span>15,000円</span><span class="price-second-line"><span class="price-or">or</span>20,000円</span>',
         type_b_feat1: "すっきりとした映像向け",
         type_b_days: "作業期間：<strong>14日</strong>",
         type_b_detail: "シンプルなカメラワークと色調補正が加わった軽快なタイプです。すっきりとした映像をご希望の方におすすめです。",
+        type_full_price: '<span>22,500円</span><span class="price-second-line"><span class="price-or">or</span>30,000円</span>',
         type_full_feat1: "ハイクオリティMV",
         type_full_days: "作業期間：<strong>30日</strong>",
         type_full_detail: "Live 2Dや独自の演出・モーションなどが追加されたタイプです。ハイクオリティな映像をご希望の方におすすめです。",
@@ -4070,9 +4111,9 @@
         calc_title: "見積もり計算機",
         calc_desc: "ご希望の制作タイプと音源の長さを選択すると、予想見積もりが自動で計算されます。",
         calc_step1: "1. 制作タイプ",
-        calc_opt_a: "40,000ウォン · 作業 5日",
-        calc_opt_b: "150,000 or 200,000ウォン · 作業 14日",
-        calc_opt_full: "225,000 or 300,000ウォン · 作業 30日",
+        calc_opt_a: "4,000円 · 作業 5日",
+        calc_opt_b: "15,000 or 20,000円 · 作業 14日",
+        calc_opt_full: "22,500 or 30,000円 · 作業 30日",
         calc_opt_copy: "別途お問い合わせ · 個別見積もり",
         calc_step2_hc: "2. 参加人数構成（合唱4名超過時は1名ごとに追加料金）",
         hc_solo: "ソロ/デュエット",
@@ -4102,7 +4143,7 @@
         notice_3: "作業期間は<strong>ご入金完了日の翌日</strong>からカウントされます！<br>（ただし、イラストや音源などの作業素材の提出が遅れた場合、スケジュールが調整されることがあります。）",
         notice_4: "作業開始後の自己都合による返金はいたしかねます！",
         notice_5: "イラストは必ず背景透過PNG、Live 2Dの場合はパーツ分けが完了したPSDファイルでお送りください！",
-        notice_6: "無料修正は<strong>2回</strong>まで提供され、超過時は1回につき<strong>5,000ウォン</strong>の追加料金が発生します！<br>（ただし、字幕の誤字など制作者側のミスによる修正は回数に含まれません！）",
+        notice_6: "無料修正は<strong>2回</strong>まで提供され、超過時は1回につき<strong>500円</strong>の追加料金が発生します！<br>（ただし、字幕の誤字など制作者側のミスによる修正は回数に含まれません！）",
         apply_title: "依頼フォーム",
         apply_desc: "以下の項目をご記入のうえ、コピーボタンを押してメールにてお送りください。",
         apply_email_label: "ご依頼・お問い合わせ",
@@ -4138,7 +4179,7 @@
         toast_form_reset: "依頼フォームがリセットされました。",
         toast_copy_fail: "コピーに失敗しました。手動でコピーしてください。",
         toast_sns_empty: "SNSリンクはまだ登録されていません。",
-        unit_won: "ウォン",
+        unit_won: "円",
         unit_min: "分",
         unit_sec: "秒",
         unit_person: "名",
@@ -4490,7 +4531,8 @@
     let selectedLanguage = "한국어";
 
     function formatKRW(num) {
-      return num.toLocaleString("ko-KR") + t("unit_won");
+      const converted = siteLang === "ja" ? Math.round(num / 10) : num;
+      return converted.toLocaleString(siteLang === "ja" ? "ja-JP" : "ko-KR") + t("unit_won");
     }
 
     function formatTimeLabel(totalSec) {
