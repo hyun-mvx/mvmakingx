@@ -1336,7 +1336,7 @@
 
     .headcount-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
@@ -1393,6 +1393,23 @@
       font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 8px;
+    }
+
+    .custom-member-input-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .custom-member-input-wrap .form-control {
+      background-color: var(--bg-card);
+      color-scheme: dark;
+    }
+
+    .custom-member-input-wrap input[type="number"]::-webkit-inner-spin-button,
+    .custom-member-input-wrap input[type="number"]::-webkit-outer-spin-button {
+      background: transparent;
+      opacity: 0.7;
+      cursor: pointer;
     }
 
     #memberCountTrigger {
@@ -2830,7 +2847,7 @@
       }
 
       .headcount-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 6px;
       }
 
@@ -3599,19 +3616,21 @@
             <label class="calc-label" data-i18n="calc_step2_hc">2. 참여 인원 구성 (단체곡 4인 초과 시 인당 추가금)</label>
             <div class="headcount-grid">
               <button type="button" class="headcount-btn active" data-hc="SOLO_DUET" data-i18n="hc_solo">개인/듀엣</button>
-              <button type="button" class="headcount-btn" data-hc="GROUP" data-i18n-html="hc_group">단체곡 <span class="hc-group-sub">(3~4인)</span></button>
-              <button type="button" class="headcount-btn" data-hc="OVER_4" data-i18n="hc_over4">4인 초과</button>
+              <button type="button" class="headcount-btn" data-hc="GROUP" data-i18n="hc_group_btn">단체곡 (3인 이상)</button>
             </div>
 
-            <!-- 4인 초과 선택 시 노출되는 5~15인 드롭다운 -->
+            <!-- 단체곡 선택 시 노출되는 4인 이하 ~ 10인 이상 드롭다운 -->
             <div class="extra-members-wrap" id="extraMembersWrap">
-              <span class="extra-members-label" data-i18n="hc_extra_label">총 참여 인원수 (5인 ~ 최대 15인)</span>
+              <span class="extra-members-label" data-i18n="hc_extra_label">단체곡 총 참여 인원수 (4인 이하 ~ 10인 이상)</span>
               <div class="custom-dropdown" id="memberCountDropdown">
                 <button type="button" class="dropdown-trigger" id="memberCountTrigger">
-                  <span id="selectedMemberCountText">5인</span>
+                  <span id="selectedMemberCountText">4인 이하</span>
                   <span class="dropdown-arrow">▼</span>
                 </button>
                 <div class="dropdown-menu" id="memberCountMenu"></div>
+              </div>
+              <div class="custom-member-input-wrap" id="calcCustomMemberWrap">
+                <input type="number" id="calcCustomMemberInput" class="form-control" min="10" step="1" value="10" data-i18n-placeholder="hc_custom_ph" placeholder="총 참여 인원수를 입력해주세요. (10 이상)" />
               </div>
             </div>
           </div>
@@ -3783,17 +3802,19 @@
           <label class="form-label" data-i18n="form_label_5">5. 인원수</label>
           <div class="headcount-grid" id="formHeadcountGrid">
             <button type="button" class="headcount-btn active" data-hc="SOLO_DUET" data-i18n="hc_solo">개인/듀엣</button>
-            <button type="button" class="headcount-btn" data-hc="GROUP" data-i18n-html="hc_group">단체곡 <span class="hc-group-sub">(3~4인)</span></button>
-            <button type="button" class="headcount-btn" data-hc="OVER_4" data-i18n="hc_over4">4인 초과</button>
+            <button type="button" class="headcount-btn" data-hc="GROUP" data-i18n="hc_group_btn">단체곡 (3인 이상)</button>
           </div>
           <div class="extra-members-wrap" id="formExtraMembersWrap" style="margin-top: 10px; padding-top: 10px;">
-            <span class="extra-members-label" data-i18n="hc_extra_label">총 참여 인원수 (5인 ~ 최대 15인)</span>
+            <span class="extra-members-label" data-i18n="hc_extra_label">단체곡 총 참여 인원수 (4인 이하 ~ 10인 이상)</span>
             <div class="custom-dropdown" id="formMemberCountDropdown">
               <button type="button" class="dropdown-trigger" id="formMemberCountTrigger">
-                <span id="formSelectedMemberCountText">5인</span>
+                <span id="formSelectedMemberCountText">4인 이하</span>
                 <span class="dropdown-arrow">▼</span>
               </button>
               <div class="dropdown-menu" id="formMemberCountMenu"></div>
+            </div>
+            <div class="custom-member-input-wrap" id="formCustomMemberWrap">
+              <input type="number" id="formCustomMemberInput" class="form-control" min="10" step="1" value="10" data-i18n-placeholder="hc_custom_ph" placeholder="총 참여 인원수를 입력해주세요. (10 이상)" />
             </div>
           </div>
         </div>
@@ -3922,9 +3943,11 @@
         calc_opt_copy: "별도 문의 · 개별 견적",
         calc_step2_hc: "2. 참여 인원 구성 (단체곡 4인 초과 시 인당 추가금)",
         hc_solo: "개인/듀엣",
-        hc_group: '단체곡 <span class="hc-group-sub">(3~4인)</span>',
-        hc_over4: "4인 초과",
-        hc_extra_label: "총 참여 인원수 (5인 ~ 최대 15인)",
+        hc_group_btn: "단체곡 (3인 이상)",
+        hc_under4: "4인 이하",
+        hc_over10: "10인 이상",
+        hc_custom_ph: "총 참여 인원수를 입력해주세요. (10 이상)",
+        hc_extra_label: "단체곡 총 참여 인원수 (4인 이하 ~ 10인 이상)",
         calc_dur_step2: "2. 음원 길이 (기본 4분 이하 / 초과 시 30초 단위 추가)",
         calc_dur_step3: "3. 음원 길이 (기본 4분 이하 / 초과 시 30초 단위 추가)",
         duration_basis_note: "※ 음원 길이에 따른 추가 요금은 편집 영상의 길이가 아닌 원본 음원 길이를 기준으로 산정됩니다.",
@@ -3995,8 +4018,8 @@
         est_prefix: "예상 ",
         hc_solo_label: "개인/듀엣",
         hc_group_label: "단체곡",
-        hc_group_34: "단체곡 (3~4인)",
-        hc_over4_prefix: "4인 초과",
+        hc_group_34: "단체곡 (4인 이하)",
+        hc_over4_prefix: "단체곡",
         form_header: "[신청 양식]",
         f_channel: "채널 활동명",
         f_song: "원곡 주소",
@@ -4053,9 +4076,11 @@
         calc_opt_copy: "別途お問い合わせ · 個別見積もり",
         calc_step2_hc: "2. 参加人数構成（合唱4名超過時は1名ごとに追加料金）",
         hc_solo: "ソロ/デュエット",
-        hc_group: '合唱 <span class="hc-group-sub">(3~4名)</span>',
-        hc_over4: "4名超過",
-        hc_extra_label: "総参加人数（5名 ~ 最大15名）",
+        hc_group_btn: "合唱 (3名以上)",
+        hc_under4: "4名以下",
+        hc_over10: "10名以上",
+        hc_custom_ph: "総参加人数を入力してください。（10以上）",
+        hc_extra_label: "合唱総参加人数（4名以下 ~ 10名以上）",
         calc_dur_step2: "2. 音源の長さ（基本4分以下 / 超過時は30秒単位で追加）",
         calc_dur_step3: "3. 音源の長さ（基本4分以下 / 超過時は30秒単位で追加）",
         duration_basis_note: "※ 音源の長さによる追加料金は、編集映像の長さではなく原曲音源の長さを基準に算定されます。",
@@ -4126,8 +4151,8 @@
         est_prefix: "予想 ",
         hc_solo_label: "ソロ/デュエット",
         hc_group_label: "合唱",
-        hc_group_34: "合唱 (3~4名)",
-        hc_over4_prefix: "4名超過",
+        hc_group_34: "合唱 (4名以下)",
+        hc_over4_prefix: "合唱",
         form_header: "[依頼フォーム]",
         f_channel: "チャンネル活動名",
         f_song: "原曲URL",
@@ -4197,11 +4222,15 @@
         memMenu.querySelectorAll(".dropdown-item").forEach(item => {
           const count = parseInt(item.getAttribute("data-count"), 10);
           const span = item.querySelector("span");
-          if (span) span.textContent = `${count}${t("unit_person")}`;
+          if (span) {
+            span.textContent = count === 4 ? t("hc_under4") : (count === 10 ? t("hc_over10") : `${count}${t("unit_person")}`);
+          }
         });
       }
       const selMemText = document.getElementById("selectedMemberCountText");
-      if (selMemText) selMemText.textContent = `${calcState.memberCount}${t("unit_person")}`;
+      if (selMemText) {
+        selMemText.textContent = calcState.memberCount === 4 ? t("hc_under4") : (calcState.memberCount === 10 ? t("hc_over10") : `${calcState.memberCount}${t("unit_person")}`);
+      }
 
       const formTypeText = document.getElementById("formSelectedTypeText");
       if (formTypeText) {
@@ -4228,11 +4257,15 @@
         formMemMenu.querySelectorAll(".dropdown-item").forEach(item => {
           const count = parseInt(item.getAttribute("data-count"), 10);
           const span = item.querySelector("span");
-          if (span) span.textContent = `${count}${t("unit_person")}`;
+          if (span) {
+            span.textContent = count === 4 ? t("hc_under4") : (count === 10 ? t("hc_over10") : `${count}${t("unit_person")}`);
+          }
         });
       }
       const formMemText = document.getElementById("formSelectedMemberCountText");
-      if (formMemText) formMemText.textContent = `${formMemberCount}${t("unit_person")}`;
+      if (formMemText) {
+        formMemText.textContent = formMemberCount === 4 ? t("hc_under4") : (formMemberCount === 10 ? t("hc_over10") : `${formMemberCount}${t("unit_person")}`);
+      }
     }
 
     /* ==========================================================================
@@ -4243,37 +4276,28 @@
         labelKo: "Booo!",
         labelJa: "Booo!",
         titleKo: "Booo! Cover | 지우너×김오월×유나스타×넵튜나이프",
-        titleJa: "Booo! Cover | 지우너×김오월×유나스타×넵튜나이프",
+        titleJa: "Booo! Cover | ジウォノ×キムオウォル×ユナスタ×ネプチューナイフ",
         reviewKo: "전체적으로 밝고 따뜻한 색감을 살려 귀여운 느낌을 살렸습니다. 일러스트가 튀어오르는 듯한 모션과 중간중간 움직임을 주어 2D 만화같은 영상을 연출했습니다.",
-        reviewJa: "全体的に明るく温かみのある色合いを活かして可愛らしい雰囲気を引き立てました。イラストが跳ねるようなモーションと随所の動きを加え、2Dアニメのような映像を演出しました。",
+        reviewJa: "全体的に明るく温かみのある色合いを活かし、可愛らしい雰囲気に仕上げました。イラストが弾むようなモーションや随所の動きを取り入れ、2D漫画のような映像を演出しました。",
         youtubeId: "0lWYAVV39rQ"
-      },
-      {
-        labelKo: "Supernova",
-        labelJa: "Supernova",
-        titleKo: "Supernova Cover | 보라멜×소랑×시안×루나×리야×넵튜나이프",
-        titleJa: "Supernova Cover | 보라멜×소랑×시안×루나×리야×넵튜나이프",
-        reviewKo: "크리스탈 요소를 활용해 화려한 느낌을 주었고, 곡의 비트에 맞게 모션감을 극대화했습니다. 전반적으로 곡의 싱크에 맞춰 화면 전환을 신경썼습니다.",
-        reviewJa: "クリスタル要素を活用して華やかな印象を与え、楽曲のビートに合わせてモーション感を最大化しました。全体的に曲のシンクに合わせた画面転換にこだわりました。",
-        youtubeId: "rJyubVtB6UM"
-      },
-      {
-        labelKo: "Fusion",
-        labelJa: "Fusion",
-        titleKo: "퓨전 (Fusion) Cover | 김날쥐×유나스타×송한라×시안×아인즈×지우너×만아×보라멜",
-        titleJa: "Fusion Cover | 김날쥐×유나스타×송한라×시안×아인즈×지우너×만아×보라멜",
-        reviewKo: "원본 영상과 비슷한 연출을 중간중간 자연스럽게 녹이면서 아이돌 스테이지라는 특징을 살리고자 했습니다.",
-        reviewJa: "原曲映像と似た演出を随所に自然に取り入れながら、アイドルステージならではの特徴を活かしました。",
-        youtubeId: "afrUWvG_r74"
       },
       {
         labelKo: "혼돈부기",
         labelJa: "混沌ブギ",
         titleKo: "혼돈부기 【混沌ブギ】 ⭐ Cover - YunaStar",
-        titleJa: "混沌ブギ 【混沌ブギ】 ⭐ Cover - YunaStar",
+        titleJa: "混沌ブギ ⭐ Cover - YunaStar",
         reviewKo: "원본 영상 카피 요청을 받아, 최대한 위화감이 적도록 자연스러운 캐릭터 모션에 신경썼습니다.",
-        reviewJa: "原曲映像の再現リクエストをいただき、できる限り違和感が少なくなるよう自然なキャラクターモーションにこだわりました。",
+        reviewJa: "本家映像の再現（コピー）のご依頼を受け、違和感ができるだけ少なくなるよう自然なキャラクターモーションにこだわりました。",
         youtubeId: "mJRoxRGDSwA"
+      },
+      {
+        labelKo: "아이돌",
+        labelJa: "アイドル",
+        titleKo: "아이돌 「アイドル」 ⭐ cover - YunaStar",
+        titleJa: "アイドル ⭐ cover - YunaStar",
+        reviewKo: "원곡의 화려한 무대 연출과 속도감을 살리면서도 보컬의 매력이 돋보이도록 디테일한 타이포와 트랜지션을 구성했습니다.",
+        reviewJa: "原曲の華やかなステージ演出とスピード感を活かしつつ、ボーカルの魅力が引き立つよう繊細なタイポグラフィとトランジションを構成しました。",
+        youtubeId: "DLp_nRr5V9k"
       }
     ];
 
@@ -4285,7 +4309,7 @@
       featuredAutoTimer = setInterval(() => {
         currentFeaturedIdx = (currentFeaturedIdx + 1) % FEATURED_ITEMS.length;
         renderFeaturedWorks(true);
-      }, 5000);
+      }, 7500);
     }
 
     function stopFeaturedAutoSlide() {
@@ -4456,8 +4480,9 @@
        ========================================================================== */
     const calcState = {
       type: "TYPE_A",           // TYPE_A | TYPE_B | FULL | COPY
-      headcount: "SOLO_DUET",   // SOLO_DUET | GROUP | OVER_4
-      memberCount: 5,           // 4인 초과 선택 시 5 ~ 15인
+      headcount: "SOLO_DUET",   // SOLO_DUET | GROUP
+      memberCount: 4,           // 단체곡 선택 시 4(4인 이하) ~ 10(10인 이상)
+      customMemberCount: 10,    // 10인 이상 선택 시 직접 입력 인원수
       durationSec: 240          // 기본 4분 = 240초
     };
 
@@ -4664,15 +4689,18 @@
       const menu = document.getElementById("memberCountMenu");
       const dropdown = document.getElementById("memberCountDropdown");
       const trigger = document.getElementById("memberCountTrigger");
+      const customWrap = document.getElementById("calcCustomMemberWrap");
+      const customInput = document.getElementById("calcCustomMemberInput");
 
       if (!menu || !dropdown || !trigger) return;
 
       let html = "";
-      for (let count = 5; count <= 15; count++) {
+      for (let count = 4; count <= 10; count++) {
         const selectedClass = count === calcState.memberCount ? "selected" : "";
+        const label = count === 4 ? t("hc_under4") : (count === 10 ? t("hc_over10") : `${count}${t("unit_person")}`);
         html += `
           <div class="dropdown-item ${selectedClass}" data-count="${count}">
-            <span>${count}${t("unit_person")}</span>
+            <span>${label}</span>
           </div>
         `;
       }
@@ -4695,13 +4723,39 @@
 
         calcState.memberCount = parseInt(item.getAttribute("data-count"), 10);
         const selText = document.getElementById("selectedMemberCountText");
-        if (selText) selText.textContent = `${calcState.memberCount}${t("unit_person")}`;
+        if (selText) {
+          selText.textContent = calcState.memberCount === 4 ? t("hc_under4") : (calcState.memberCount === 10 ? t("hc_over10") : `${calcState.memberCount}${t("unit_person")}`);
+        }
+
+        if (customWrap) {
+          customWrap.style.display = calcState.memberCount === 10 ? "block" : "none";
+          if (calcState.memberCount === 10 && customInput) {
+            customInput.value = calcState.customMemberCount;
+            customInput.focus();
+          }
+        }
 
         menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
         item.classList.add("selected");
         dropdown.classList.remove("open");
         calculateEstimate();
       });
+
+      if (customInput) {
+        customInput.addEventListener("input", () => {
+          const parsed = parseInt(customInput.value, 10);
+          calcState.customMemberCount = (!Number.isNaN(parsed) && parsed >= 10) ? parsed : 10;
+          calculateEstimate();
+        });
+        customInput.addEventListener("blur", () => {
+          const parsed = parseInt(customInput.value, 10);
+          if (Number.isNaN(parsed) || parsed < 10) {
+            calcState.customMemberCount = 10;
+            customInput.value = "10";
+            calculateEstimate();
+          }
+        });
+      }
     }
 
     function setupCalculatorControls() {
@@ -4784,22 +4838,26 @@
 
         const isFull = calcState.type === "FULL";
         const isSoloDuet = calcState.headcount === "SOLO_DUET";
-        const isOver4 = calcState.headcount === "OVER_4";
+        const isGroup = calcState.headcount === "GROUP";
 
         if (extraMembersWrap) {
-          extraMembersWrap.style.display = isOver4 ? "block" : "none";
+          extraMembersWrap.style.display = isGroup ? "block" : "none";
         }
 
         const base = isFull
           ? (isSoloDuet ? 225000 : 300000)
           : (isSoloDuet ? 150000 : 200000);
 
+        const actualMemberCount = calcState.memberCount === 10
+          ? Math.max(10, calcState.customMemberCount || 10)
+          : calcState.memberCount;
         const perPersonFee = isFull ? 20000 : 10000;
-        const extraMemberFee = isOver4 ? (calcState.memberCount - 4) * perPersonFee : 0;
+        const extraMemberFee = (isGroup && actualMemberCount > 4) ? (actualMemberCount - 4) * perPersonFee : 0;
+        const memberCountLabel = `${actualMemberCount}${t("unit_person")}`;
 
-        if (isOver4) {
+        if (isGroup && actualMemberCount > 4) {
           if (resMemberExtraRow) resMemberExtraRow.style.display = "flex";
-          updateDialText(resMemberExtraPrice, `${calcState.memberCount}${t("unit_person")} (+${formatKRW(extraMemberFee)})`, false);
+          updateDialText(resMemberExtraPrice, `${memberCountLabel} (+${formatKRW(extraMemberFee)})`, false);
         } else {
           if (resMemberExtraRow) resMemberExtraRow.style.display = "none";
         }
@@ -4809,8 +4867,11 @@
         const total = base + extraMemberFee + extraTime;
 
         let hcSuffix = t("hc_solo_label");
-        if (calcState.headcount === "GROUP") hcSuffix = t("hc_group_34");
-        if (isOver4) hcSuffix = `${t("hc_over4_prefix")} ${calcState.memberCount}${t("unit_person")}`;
+        if (isGroup) {
+          hcSuffix = calcState.memberCount === 4
+            ? t("hc_group_34")
+            : `${t("hc_over4_prefix")} ${memberCountLabel}`;
+        }
 
         typeDisplayName = isFull ? `Premium (${hcSuffix})` : `Standard (${hcSuffix})`;
         formOptionValue = isFull ? "Premium" : "Standard";
@@ -4866,7 +4927,8 @@
     let formSelectedType = "Simple";
     let formDurationSec = 240;
     let formHeadcountMode = "SOLO_DUET";
-    let formMemberCount = 5;
+    let formMemberCount = 4;
+    let formCustomMemberCount = 10;
 
     function initFormOptions() {
       const typeDropdown = document.getElementById("formTypeDropdown");
@@ -4953,14 +5015,17 @@
       const menu = document.getElementById("formMemberCountMenu");
       const dropdown = document.getElementById("formMemberCountDropdown");
       const trigger = document.getElementById("formMemberCountTrigger");
+      const formCustomWrap = document.getElementById("formCustomMemberWrap");
+      const formCustomInput = document.getElementById("formCustomMemberInput");
 
       if (menu && dropdown && trigger) {
         let html = "";
-        for (let count = 5; count <= 15; count++) {
+        for (let count = 4; count <= 10; count++) {
           const selectedClass = count === formMemberCount ? "selected" : "";
+          const label = count === 4 ? t("hc_under4") : (count === 10 ? t("hc_over10") : `${count}${t("unit_person")}`);
           html += `
             <div class="dropdown-item ${selectedClass}" data-count="${count}">
-              <span>${count}${t("unit_person")}</span>
+              <span>${label}</span>
             </div>
           `;
         }
@@ -4983,12 +5048,38 @@
 
           formMemberCount = parseInt(item.getAttribute("data-count"), 10);
           const memTextEl = document.getElementById("formSelectedMemberCountText");
-          if (memTextEl) memTextEl.textContent = `${formMemberCount}${t("unit_person")}`;
+          if (memTextEl) {
+            memTextEl.textContent = formMemberCount === 4 ? t("hc_under4") : (formMemberCount === 10 ? t("hc_over10") : `${formMemberCount}${t("unit_person")}`);
+          }
+
+          if (formCustomWrap) {
+            formCustomWrap.style.display = formMemberCount === 10 ? "block" : "none";
+            if (formMemberCount === 10 && formCustomInput) {
+              formCustomInput.value = formCustomMemberCount;
+              formCustomInput.focus();
+            }
+          }
 
           menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
           item.classList.add("selected");
           dropdown.classList.remove("open");
           updateFormEstimateUI();
+        });
+      }
+
+      if (formCustomInput) {
+        formCustomInput.addEventListener("input", () => {
+          const parsed = parseInt(formCustomInput.value, 10);
+          formCustomMemberCount = (!Number.isNaN(parsed) && parsed >= 10) ? parsed : 10;
+          updateFormEstimateUI();
+        });
+        formCustomInput.addEventListener("blur", () => {
+          const parsed = parseInt(formCustomInput.value, 10);
+          if (Number.isNaN(parsed) || parsed < 10) {
+            formCustomMemberCount = 10;
+            formCustomInput.value = "10";
+            updateFormEstimateUI();
+          }
         });
       }
 
@@ -5022,16 +5113,19 @@
       const durationSec = formDurationSec;
       const durationText = formatTimeLabel(durationSec);
       const extraTimeUnits = durationSec > 240 ? Math.ceil((durationSec - 240) / 30) : 0;
-      const over4Count = formMemberCount;
+      const over4Count = formMemberCount === 10
+        ? Math.max(10, formCustomMemberCount || 10)
+        : formMemberCount;
       const usesHeadcount = selectedType === "Standard" || selectedType === "Premium";
 
       let memberLabel = "";
       if (usesHeadcount) {
         memberLabel = t("hc_solo_label");
         if (formHeadcountMode === "GROUP") {
-          memberLabel = t("hc_group_34");
-        } else if (formHeadcountMode === "OVER_4") {
-          memberLabel = `${t("hc_over4_prefix")} (${over4Count}${t("unit_person")})`;
+          const formMemberDisplay = `${over4Count}${t("unit_person")}`;
+          memberLabel = over4Count === 4
+            ? t("hc_group_34")
+            : `${t("hc_over4_prefix")} (${formMemberDisplay})`;
         }
       }
 
@@ -5044,13 +5138,13 @@
         daysText = `5${t("unit_days")}`;
       } else if (selectedType === "Standard") {
         const base = formHeadcountMode === "SOLO_DUET" ? 150000 : 200000;
-        const memberExtra = formHeadcountMode === "OVER_4" ? (over4Count - 4) * 10000 : 0;
+        const memberExtra = (formHeadcountMode === "GROUP" && over4Count > 4) ? (over4Count - 4) * 10000 : 0;
         const total = base + memberExtra + extraTimeUnits * 10000;
         priceText = formatKRW(total);
         daysText = `14${t("unit_days")}`;
       } else if (selectedType === "Premium") {
         const base = formHeadcountMode === "SOLO_DUET" ? 225000 : 300000;
-        const memberExtra = formHeadcountMode === "OVER_4" ? (over4Count - 4) * 20000 : 0;
+        const memberExtra = (formHeadcountMode === "GROUP" && over4Count > 4) ? (over4Count - 4) * 20000 : 0;
         const total = base + memberExtra + extraTimeUnits * 20000;
         priceText = formatKRW(total);
         daysText = `30${t("unit_days")}`;
@@ -5081,7 +5175,7 @@
         headcountGroup.style.display = usesHeadcount ? "block" : "none";
       }
       if (extraMembersWrap) {
-        extraMembersWrap.style.display = (usesHeadcount && formHeadcountMode === "OVER_4") ? "block" : "none";
+        extraMembersWrap.style.display = (usesHeadcount && formHeadcountMode === "GROUP") ? "block" : "none";
       }
       if (priceEl) priceEl.textContent = price;
       if (daysEl) daysEl.textContent = days;
@@ -5109,13 +5203,22 @@
       });
 
       formMemberCount = calcState.memberCount;
+      formCustomMemberCount = calcState.customMemberCount;
       const formMemberLabel = document.getElementById("formSelectedMemberCountText");
       if (formMemberLabel) {
-        formMemberLabel.textContent = `${formMemberCount}${t("unit_person")}`;
+        formMemberLabel.textContent = formMemberCount === 4 ? t("hc_under4") : (formMemberCount === 10 ? t("hc_over10") : `${formMemberCount}${t("unit_person")}`);
       }
       document.querySelectorAll("#formMemberCountMenu .dropdown-item").forEach(item => {
         item.classList.toggle("selected", parseInt(item.getAttribute("data-count"), 10) === formMemberCount);
       });
+      const formCustomWrap = document.getElementById("formCustomMemberWrap");
+      const formCustomInput = document.getElementById("formCustomMemberInput");
+      if (formCustomWrap) {
+        formCustomWrap.style.display = formMemberCount === 10 ? "block" : "none";
+      }
+      if (formCustomInput) {
+        formCustomInput.value = formCustomMemberCount;
+      }
 
       formHeadcountMode = calcState.headcount;
       const hcBtns = document.querySelectorAll("#formHeadcountGrid .headcount-btn");
@@ -5245,12 +5348,17 @@
         item.classList.toggle("selected", parseInt(item.getAttribute("data-sec"), 10) === 240);
       });
 
-      formMemberCount = 5;
+      formMemberCount = 4;
+      formCustomMemberCount = 10;
       const formMemberLabel = document.getElementById("formSelectedMemberCountText");
-      if (formMemberLabel) formMemberLabel.textContent = `5${t("unit_person")}`;
+      if (formMemberLabel) formMemberLabel.textContent = t("hc_under4");
       document.querySelectorAll("#formMemberCountMenu .dropdown-item").forEach(item => {
-        item.classList.toggle("selected", parseInt(item.getAttribute("data-count"), 10) === 5);
+        item.classList.toggle("selected", parseInt(item.getAttribute("data-count"), 10) === 4);
       });
+      const formCustomWrap = document.getElementById("formCustomMemberWrap");
+      const formCustomInput = document.getElementById("formCustomMemberInput");
+      if (formCustomWrap) formCustomWrap.style.display = "none";
+      if (formCustomInput) formCustomInput.value = "10";
 
       formHeadcountMode = "SOLO_DUET";
       document.querySelectorAll("#formHeadcountGrid .headcount-btn").forEach(btn => {
