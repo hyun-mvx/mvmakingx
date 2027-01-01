@@ -354,12 +354,14 @@
 
     .intro-slider-bg {
       position: absolute;
-      inset: 0;
+      top: -35%;
+      left: 0;
+      right: 0;
+      bottom: 0;
       width: 100%;
-      height: 100%;
+      height: 135%;
       z-index: 1;
-      transform: translate3d(0, 0, 0) scale(1.22);
-      transform-origin: center center;
+      transform: translate3d(0, 0, 0);
       will-change: transform;
     }
 
@@ -5339,12 +5341,11 @@
           const rect = introSection.getBoundingClientRect();
           const sectionHeight = introSection.offsetHeight || 1;
 
-          // 인트로 섹션이 화면에 보이는 동안에만 위치 갱신
+          // 인트로 섹션이 화면에 보이는 동안에만 위치 갱신 (원본 배율 유지, 상단 여유분만큼만 이동)
           if (rect.bottom > 0 && rect.top < window.innerHeight) {
             const scrolledInside = Math.max(0, -rect.top);
-            // 스크롤 이동량의 55%만큼 아래로 보정하여 배경 이미지의 실제 스크롤 속도가 훨씬 느려 보이도록 연출
             const offsetY = Math.min(scrolledInside * 0.55, sectionHeight * 0.35);
-            sliderBg.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0) scale(1.22)`;
+            sliderBg.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0)`;
           }
           ticking = false;
         };
